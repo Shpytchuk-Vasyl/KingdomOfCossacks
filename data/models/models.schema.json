@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Моделі з файлів",
+  "description": "data/models/models.json — читає ModelsDef (scripts/visual/ModelLibrary.cs) раз за запуск. Файли моделей будівель, природи, жителів і вантажів. Назва файлу — повний шлях \"res://...\" або шлях від kaykit_root без розширення (брили й пеньки набору KayKit). Моделі масштабуються однаково (scale), а завеликі — зменшуються, щоб уміститися в клітинку (footprint). Як підключити модель — __docs/extending/add-a-model.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "kaykit_root": { "type": "string", "description": "Тека набору KayKit: від неї рахуються назви без \"res://\" (брили, пеньок), без розширення." },
+    "scale": { "type": "number", "exclusiveMinimum": 0, "default": 2, "description": "Спільний масштаб моделей будівель." },
+    "footprint": { "type": "number", "exclusiveMinimum": 0, "default": 1.9, "description": "Завелика модель будівлі зменшується, щоб її найбільший бік по землі був не більший за це, м (клітинка — 2 м)." },
+    "buildings": {
+      "description": "Файли моделей будівлі за рівнями: id будівлі → [файл 1-го рівня, 2-го…]. Будівля без запису — коробка її кольору з коду (scripts/visual/BuildingModels.cs), як і частокіл, брама й вал: вони змикаються з сусідами, тож файлу на них немає.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "building_scale": {
+      "description": "Множник розміру окремих будівель за рівнями, поверх scale і footprint: id будівлі → [1-й рівень, 2-й…]; бракує рівня — як останній.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 } }
+    },
+    "front_yaw": {
+      "description": "Поворот моделі навколо Y (градуси; + — проти годинникової стрілки, якщо дивитись згори), щоб її перед дивився в +Z: для берегових будівель — бік до води. Ключ — id будівлі (усі рівні) або назва файлу моделі без розширення (лише цей рівень; важить більше).",
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "attachments": {
+      "description": "Сцени, вкладені в модель, за назвою її файлу без розширення: вода на дні криниці.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/attachment" } }
+    },
+    "spots": {
+      "description": "Де стоять жителі біля будівлі: door — двері, work — робочі місця. Ключ — назва файлу моделі без розширення (один рівень) або id будівлі (усі рівні). Немає запису — двері посередині переду (+Z), працюють біля них. Підібрати: вітрина моделей, кнопка «Місця» (або -- --spots-grid: сітка 0,1 одиниці, осі +X / +Z підписані).",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/spots" }
+    },
+    "enter": {
+      "description": "У які будівлі жителі заходять крізь двері (id будівлі або назва файлу): носій товарів заходить у склад і виходить, господиня — у хату, працівник без робочих місць (корчма, школа, курінь) працює всередині. Решта — лише ззовні.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "character_height": { "type": "number", "exclusiveMinimum": 0, "default": 1.75, "description": "Зріст жителя з файлу, м." },
+    "characters": {
+      "description": "Жителі з файлів: townie — житель, townette — жителька; немає запису — збирається кодом. Воїни — сцени scenes/units.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "carry_size": { "type": "number", "exclusiveMinimum": 0, "default": 0.3, "description": "Розмір вантажу в руках по найбільшому боку, м." },
+    "carry": {
+      "description": "Вантаж у руках жителя за id ресурсу (як значки assets/icons; water — вода з криниці): модель перед грудьми, розміром carry_size. Файлу ще немає — житель несе значок ресурсу над головою.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "trees": {
+      "description": "Дерева за породою: форма з файлу, кольори — палітра породи (Nature.Tree). Немає запису — дерево збирається кодом.",
+      "type": "object",
+      "propertyNames": { "enum": ["oak", "birch", "pine", "spruce"] },
+      "additionalProperties": { "$ref": "#/definitions/tree" }
+    },
+    "stump": { "type": "string", "description": "Модель пенька на місці зрубаного дерева (від kaykit_root або \"res://...\")." },
+    "rocks": { "type": "array", "items": { "type": "string" }, "description": "Моделі брил на скелях (від kaykit_root або \"res://...\")." }
+  },
+  "definitions": {
+    "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": { "type": "string", "description": "Файл моделі дерева." },
+        "height": { "type": "number", "exclusiveMinimum": 0, "default": 3, "description": "Висота в метрах до масштабу рослин карти (дерево коду — 2,7–3,3)." },
+        "width": { "type": "number", "exclusiveMinimum": 0, "default": 1, "description": "Множник ширини крони (вужча ялина з набору стає пухкішою, як у лісі)." }
+      }
+    },
+    "attachment": {
+      "description": "Сцена, вкладена в модель будівлі: позиція й масштаб — в одиницях самої моделі (Tripo: найбільший бік = 1, низ на 0), тож вона йде за моделлю за будь-якого масштабу й повороту.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene"],
+      "properties": {
+        "scene": { "type": "string", "description": "Сцена (res://….tscn)." },
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "default": [0, 0, 0], "description": "[x, y, z] в одиницях моделі." },
+        "scale": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "default": [1, 1, 1], "description": "[x, y, z] в одиницях моделі." }
+      }
+    },
+    "spots": {
+      "description": "Двері й робочі місця будівлі.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "door": {
+          "anyOf": [{ "$ref": "#/definitions/spot" }, { "type": "null" }],
+          "description": "Двері: сюди несуть товари й матеріали, сюди заходять мешканці (склад, дім). Немає — посередині переду (+Z)."
+        },
+        "work": {
+          "type": "array", "items": { "$ref": "#/definitions/spot" },
+          "description": "Робочі місця: n-й працівник стає на n-те (по колу). Немає — працюють біля дверей."
+        }
+      }
+    },
+    "spot": {
+      "description": "Місце біля будівлі.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "anyOf": [{ "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }, { "type": "null" }],
+          "description": "[x, z] або [x, y, z] — в одиницях моделі (найбільший бік = 1) від середини її основи, у рамці файлу моделі (до front_yaw: у повернутих моделей осі теж повернуті); y — над землею (поміст). Без position — уздовж дверей."
+        },
+        "facing": { "type": "number", "description": "Куди обличчям, градуси навколо Y: 0 — у +Z моделі, 90 — у +X, 180 — у −Z." },
+        "clip": {
+          "type": "string", "default": "idle",
+          "examples": ["idle", "chop", "dig", "lift_heavy"],
+          "description": "Кліп жителя на місці: idle, chop (рубає, кує), dig (копає), lift_heavy (тягне, підіймає). Кліп має бути і в жителя, і в жительки (SpotsTest)."
+        }
+      }
+    }
+  }
+}

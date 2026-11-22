@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/generated/instrument_kobza.glb" id="1_weapon"]
+
+[node name="ViewModel" type="Node3D"]
+
+[node name="Weapon" parent="." instance=ExtResource("1_weapon")]
+transform = Transform3D(0.2000, 0.0618, 0.1439, 0.1375, 0.0425, -0.2093, -0.0750, 0.2427, 0.0000, 0.1600, -0.1987, -0.4225)

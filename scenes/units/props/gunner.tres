@@ -1,0 +1,515 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Animation_pc5s4"]
+length = 0.9583333
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/RightHand/Linstock")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.06408024, 0.2503597, 0.15010536)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/RightHand/Linstock")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.8391669, -0.11302317, 0.5241371, -0.09113229)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/RightHand/Linstock")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.68027204, 0.680272, 0.680272)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/RightHand/LinstockAim")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.19079344, -0.0069060437, 0.17849289, 0.06666667, 1, -0.16674991, -0.023270212, 0.20161813, 0.13333334, 1, -0.12860928, -0.028884884, 0.23239574, 0.2, 1, -0.105239406, -0.04491963, 0.23845199, 0.26666668, 1, -0.09764873, -0.086287744, 0.27604973, 0.33333334, 1, -0.112865776, -0.09654251, 0.34914953, 0.4, 1, -0.1507782, -0.13135459, 0.3278321, 0.46666667, 1, -0.1957549, -0.13572884, 0.20675372, 0.53333336, 1, -0.22540976, -0.06681469, 0.104929835, 0.6, 1, -0.22076567, -0.100825876, 0.056653053, 0.6666667, 1, -0.19506653, -0.13734609, 0.05190134, 0.73333335, 1, -0.17837027, -0.15179184, 0.06133008, 0.8, 1, -0.16985731, -0.1593895, 0.061972976, 0.8666667, 1, -0.15648979, -0.17144082, 0.058221996, 0.93333334, 1, -0.13939956, -0.18463045, 0.053344846, 0.9583333, 1, -0.13443682, -0.18772113, 0.05330974)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/RightHand/LinstockAim")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.26032037, 0.82969415, -0.4929034, -0.029785087, 0.06666667, 1, 0.23546945, 0.8399107, -0.48206323, -0.081971, 0.13333334, 1, 0.21817274, 0.8287982, -0.4884769, -0.16396494, 0.2, 1, 0.10399087, 0.8331547, -0.5343039, -0.0977676, 0.26666668, 1, -0.019537611, 0.8362439, -0.5470686, -0.032098006, 0.33333334, 1, 0.058023304, 0.8314754, -0.5370069, -0.13002147, 0.4, 1, 0.11156352, 0.8619724, -0.47873858, -0.12396204, 0.46666667, 1, 0.16649435, 0.9054746, -0.38980725, -0.02111105, 0.53333336, 1, 0.2592748, 0.8756167, -0.38740325, 0.12645392, 0.6, 1, 0.237652, 0.89520717, -0.3148388, 0.2073696, 0.6666667, 1, 0.16130099, 0.9087339, -0.29488766, 0.2474389, 0.73333335, 1, 0.10586845, 0.89331657, -0.3236836, 0.2932683, 0.8, 1, 0.07878235, 0.8787877, -0.33519676, 0.33040676, 0.8666667, 1, 0.052820522, 0.88514316, -0.31466898, 0.33869612, 0.93333334, 1, 0.024879383, 0.903239, -0.2787076, 0.32536504, 0.9583333, 1, 0.01706471, 0.9114324, -0.26740572, 0.31224024)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/RightHand/LinstockAim")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.6802721, 0.6802721, 0.68027186, 0.06666667, 1, 0.6802721, 0.68027204, 0.680272, 0.13333334, 1, 0.6802719, 0.6802721, 0.6802718, 0.2, 1, 0.68027204, 0.6802721, 0.6802718, 0.26666668, 1, 0.6802719, 0.6802718, 0.68027186, 0.33333334, 1, 0.68027186, 0.68027204, 0.68027174, 0.4, 1, 0.6802719, 0.6802719, 0.6802719, 0.46666667, 1, 0.6802718, 0.6802719, 0.6802719, 0.53333336, 1, 0.6802721, 0.6802719, 0.68027186, 0.6, 1, 0.680272, 0.6802717, 0.68027204, 0.6666667, 1, 0.6802719, 0.6802717, 0.6802719, 0.73333335, 1, 0.68027216, 0.68027186, 0.680272, 0.8, 1, 0.68027204, 0.6802721, 0.6802721, 0.8666667, 1, 0.6802721, 0.68027216, 0.6802719, 0.93333334, 1, 0.6802723, 0.680272, 0.6802721, 0.9583333, 1, 0.68027216, 0.6802719, 0.6802721)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/RightHand/Linstock:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/RightHand/LinstockAim:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cannon/Body")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.08, 1, 0, 0, 0, 0.15, 1, 0, 0, -0.1, 0.68, 1, 0, 0, 0)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cannon/Smoke")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.08, 1, 0.3, 0.3, 0.3, 0.33, 1, 0.8, 0.8, 0.8, 0.9583333, 1, 1.2, 1.2, 1.2)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cannon/Flash")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.08, 1, 0.6, 0.6, 0.6, 0.13, 1, 1.2, 1.2, 1.2, 0.2, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cannon/Smoke/Puff:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.91041666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.55, 1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cannon/Smoke/Puff2:transparency")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.91041666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.62, 1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cannon/Smoke/Puff3:transparency")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.91041666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.7, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_msp0f"]
+length = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/RightHand/Linstock")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.03799124, 0.28631842, 0.091444135)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/RightHand/Linstock")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.6018196, 0.013390331, 0.798281, -0.019528193)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/RightHand/Linstock")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.6802721, 0.6802718, 0.6802719)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/RightHand/LinstockAim")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.19079344, -0.0069060437, 0.17849289)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/RightHand/LinstockAim")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.26032037, 0.82969415, -0.4929034, -0.029785087)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/RightHand/LinstockAim")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.6802721, 0.6802721, 0.68027186)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/RightHand/Linstock:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/RightHand/LinstockAim:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cannon/Body")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cannon/Smoke")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cannon/Flash")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cannon/Smoke/Puff:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cannon/Smoke/Puff2:transparency")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cannon/Smoke/Puff3:transparency")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_yj4bu"]
+length = 2.3333333
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/RightHand/Linstock")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.022967964, 0.25995848, 0.14788565, 0.06666667, 1, 0.02271612, 0.24791119, 0.1648455, 0.13333334, 1, 0.022157967, 0.2316784, 0.1840409, 0.2, 1, 0.024115384, 0.21744448, 0.19798285, 0.26666668, 1, 0.02605106, 0.21203244, 0.2026163, 0.33333334, 1, 0.02864106, 0.2131395, 0.2012881, 0.4, 1, 0.03176722, 0.22547506, 0.18911201, 0.46666667, 1, 0.039931834, 0.24645215, 0.16345257, 0.53333336, 1, 0.03351797, 0.26920718, 0.13043895, 0.6, 1, 0.014035165, 0.287283, 0.09550536, 0.6666667, 1, -0.0017473996, 0.29956076, 0.054331973, 0.73333335, 1, -0.009340048, 0.3041538, 0.020243764, 0.8, 1, -0.008636057, 0.30491766, -0.003100723, 0.8666667, 1, -0.0032623708, 0.30490226, -0.0090487, 0.93333334, 1, 0.0028996766, 0.30500594, 0.0052916706, 1, 1, 0.008032173, 0.30217415, 0.03869307, 1.0666667, 1, 0.012644216, 0.29132473, 0.08424333, 1.1333333, 1, 0.0115733445, 0.27345368, 0.12645397, 1.2, 1, 0.0151640475, 0.2482029, 0.16533408, 1.2666667, 1, 0.030971974, 0.2240764, 0.19064659, 1.3333334, 1, 0.04114996, 0.20905127, 0.20270565, 1.4, 1, 0.038140714, 0.20431113, 0.20727412, 1.4666667, 1, 0.044932574, 0.20374466, 0.20637499, 1.5333333, 1, 0.05384174, 0.21449484, 0.19481182, 1.6, 1, 0.049449697, 0.23772815, 0.17173165, 1.6666666, 1, 0.035707816, 0.26259932, 0.14115147, 1.7333333, 1, 0.013761044, 0.28259102, 0.10714934, 1.8, 1, -0.0009571314, 0.29665178, 0.06700006, 1.8666667, 1, -0.010055304, 0.3034708, 0.027642503, 1.9333333, 1, -0.019485354, 0.30437076, -0.00050115585, 2, 1, -0.025257677, 0.30353007, -0.013977081, 2.0666666, 1, -0.025893748, 0.30383182, 0.0005015135, 2.1333334, 1, -0.016625166, 0.30267358, 0.031896025, 2.2, 1, 0.00025054812, 0.2944671, 0.0750429, 2.2666667, 1, 0.013101891, 0.2800281, 0.11298173, 2.3333333, 1, 0.022967964, 0.25995848, 0.14788565)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/RightHand/Linstock")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.80295444, -0.06015138, 0.5836996, -0.10459788, 0.06666667, 1, 0.79356134, -0.08532184, 0.58774674, -0.13241768, 0.13333334, 1, 0.7811743, -0.11559903, 0.5906712, -0.16586484, 0.2, 1, 0.770284, -0.14407288, 0.5920016, -0.18825418, 0.26666668, 1, 0.7668377, -0.1559355, 0.59135383, -0.19479395, 0.33333334, 1, 0.77041847, -0.1561373, 0.5878531, -0.1910635, 0.4, 1, 0.7837217, -0.13683026, 0.582144, -0.16782784, 0.46666667, 1, 0.8115536, -0.10205211, 0.56211317, -0.12245361, 0.53333336, 1, 0.82922053, -0.043740254, 0.5519042, -0.07669308, 0.6, 1, 0.8294896, 0.026898194, 0.55664265, -0.037047107, 0.6666667, 1, 0.8236216, 0.094300166, 0.55907583, 0.013754937, 0.73333335, 1, 0.8212366, 0.14170252, 0.549691, 0.057711814, 0.8, 1, 0.8194343, 0.1644596, 0.5410528, 0.09350026, 0.8666667, 1, 0.8203259, 0.1623121, 0.5376852, 0.107771926, 0.93333334, 1, 0.82097536, 0.13796817, 0.5461477, 0.09320389, 1, 1, 0.81722164, 0.09354237, 0.56640995, 0.05077769, 1.0666667, 1, 0.80746615, 0.032357316, 0.58894813, -0.009568113, 1.1333333, 1, 0.79373455, -0.021172296, 0.6034109, -0.07370563, 1.2, 1, 0.7839356, -0.07921158, 0.600503, -0.13625948, 1.2666667, 1, 0.78348255, -0.1374179, 0.58101094, -0.17233026, 1.3333334, 1, 0.78275555, -0.17078331, 0.5672622, -0.1906317, 1.4, 1, 0.77520317, -0.17685112, 0.5725675, -0.19987562, 1.4666667, 1, 0.779702, -0.18463646, 0.56611127, -0.19362897, 1.5333333, 1, 0.79582113, -0.17454436, 0.5551325, -0.16742443, 1.6, 1, 0.8122723, -0.12791072, 0.55388063, -0.13064736, 1.6666666, 1, 0.8257939, -0.061107844, 0.55299044, -0.09236769, 1.7333333, 1, 0.8231251, 0.011844177, 0.565188, -0.053733602, 1.8, 1, 0.81754154, 0.07721829, 0.570663, -0.0026368476, 1.8666667, 1, 0.81348604, 0.13291942, 0.56413954, 0.04816051, 1.9333333, 1, 0.8090583, 0.17667216, 0.5547672, 0.080280714, 2, 1, 0.8052235, 0.19918722, 0.55046934, 0.09446186, 2.0666666, 1, 0.80926067, 0.18574779, 0.5526733, 0.07174436, 2.1333334, 1, 0.8155255, 0.13940938, 0.5606572, 0.03386404, 2.2, 1, 0.816095, 0.06594342, 0.5739897, -0.013276516, 2.2666667, 1, 0.81289697, 0.0015064661, 0.5794107, -0.058987536, 2.3333333, 1, 0.80295444, -0.06015138, 0.5836996, -0.10459788)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/RightHand/Linstock")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.68027216, 0.68027204, 0.6802722, 0.06666667, 1, 0.6802719, 0.6802719, 0.6802722, 0.13333334, 1, 0.680272, 0.68027186, 0.680272, 0.2, 1, 0.6802721, 0.680272, 0.68027216, 0.26666668, 1, 0.6802719, 0.680272, 0.68027204, 0.33333334, 1, 0.68027204, 0.6802718, 0.68027204, 0.4, 1, 0.68027204, 0.68027174, 0.6802721, 0.46666667, 1, 0.68027216, 0.68027186, 0.6802723, 0.53333336, 1, 0.68027204, 0.68027186, 0.6802723, 0.6, 1, 0.6802721, 0.6802718, 0.6802721, 0.6666667, 1, 0.680272, 0.6802719, 0.68027234, 0.73333335, 1, 0.680272, 0.6802718, 0.68027204, 0.8, 1, 0.6802721, 0.68027174, 0.6802721, 0.8666667, 1, 0.680272, 0.68027174, 0.68027204, 0.93333334, 1, 0.68027204, 0.68027174, 0.68027216, 1, 1, 0.68027204, 0.6802718, 0.6802721, 1.0666667, 1, 0.68027204, 0.68027186, 0.6802722, 1.1333333, 1, 0.6802721, 0.68027186, 0.68027216, 1.2, 1, 0.68027204, 0.68027186, 0.680272, 1.2666667, 1, 0.68027186, 0.68027174, 0.6802721, 1.3333334, 1, 0.6802719, 0.68027174, 0.68027216, 1.4, 1, 0.6802718, 0.6802719, 0.6802721, 1.4666667, 1, 0.68027186, 0.6802719, 0.68027204, 1.5333333, 1, 0.68027186, 0.680272, 0.6802721, 1.6, 1, 0.6802719, 0.68027174, 0.680272, 1.6666666, 1, 0.6802721, 0.68027186, 0.6802722, 1.7333333, 1, 0.680272, 0.68027174, 0.68027216, 1.8, 1, 0.68027204, 0.68027186, 0.6802722, 1.8666667, 1, 0.680272, 0.6802716, 0.680272, 1.9333333, 1, 0.68027204, 0.6802719, 0.6802721, 2, 1, 0.6802719, 0.6802718, 0.6802721, 2.0666666, 1, 0.68027204, 0.6802716, 0.68027204, 2.1333334, 1, 0.680272, 0.6802716, 0.680272, 2.2, 1, 0.6802721, 0.68027186, 0.68027216, 2.2666667, 1, 0.680272, 0.6802718, 0.6802721, 2.3333333, 1, 0.68027216, 0.68027204, 0.6802722)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/RightHand/LinstockAim")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.19079344, -0.0069060437, 0.17849289)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/RightHand/LinstockAim")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.26032037, 0.82969415, -0.4929034, -0.029785087)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/RightHand/LinstockAim")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.6802721, 0.6802721, 0.68027186)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/RightHand/Linstock:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/RightHand/LinstockAim:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cannon/Body")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cannon/Smoke")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cannon/Flash")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cannon/Smoke/Puff:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cannon/Smoke/Puff2:transparency")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cannon/Smoke/Puff3:transparency")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ds8hh"]
+length = 15.333333
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/RightHand/Linstock")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.06408024, 0.2503597, 0.15010536, 0.2, 1, 0.06422526, 0.24620901, 0.15585096, 0.4, 1, 0.064276725, 0.24842846, 0.1527653, 0.6, 1, 0.0664791, 0.24941175, 0.15042344, 0.8, 1, 0.06645489, 0.24892232, 0.1511316, 1, 1, 0.0656777, 0.24873576, 0.15173501, 1.2, 1, 0.064709365, 0.24837437, 0.15265849, 1.4, 1, 0.0637701, 0.24811992, 0.15340856, 1.6, 1, 0.06333618, 0.24825367, 0.15340178, 1.8, 1, 0.06300825, 0.24808218, 0.15377556, 2, 1, 0.062347487, 0.2468693, 0.15571427, 2.2, 1, 0.061468855, 0.24537483, 0.15807857, 2.4, 1, 0.060699224, 0.24391115, 0.16030802, 2.6, 1, 0.06029044, 0.24202302, 0.16289926, 2.8, 1, 0.05904931, 0.24003217, 0.16585377, 3, 1, 0.057561666, 0.2385525, 0.16818924, 3.2, 1, 0.0549538, 0.23715019, 0.17073949, 3.4, 1, 0.051207736, 0.23583463, 0.1734406, 3.6, 1, 0.048106894, 0.23459095, 0.17575382, 3.8, 1, 0.043799102, 0.2337107, 0.17786847, 4, 1, 0.038958564, 0.2333723, 0.17936729, 4.2, 1, 0.033566326, 0.23337308, 0.18045327, 4.4, 1, 0.025997654, 0.23357965, 0.1814716, 4.6, 1, 0.021452412, 0.23408735, 0.1815075, 4.8, 1, 0.018455774, 0.23271437, 0.18333404, 5, 1, 0.011164367, 0.23021895, 0.18657821, 5.2, 1, 0.0075570345, 0.2261467, 0.19094014, 5.4, 1, 0.0067159086, 0.22338527, 0.19370626, 5.6, 1, 0.006401792, 0.22297935, 0.19411239, 5.8, 1, 0.0063684434, 0.22468999, 0.1924358, 6, 1, 0.007912159, 0.22826096, 0.18877742, 6.2, 1, 0.0095817745, 0.2303137, 0.18656656, 6.4, 1, 0.0068267584, 0.23064724, 0.18633695, 6.6, 1, 0.004067406, 0.23429218, 0.18250135, 6.8, 1, -0.00012643635, 0.23624937, 0.18037882, 7, 1, -0.0012123436, 0.23783112, 0.17858805, 7.2, 1, 0.0047041476, 0.24003205, 0.17598924, 7.4, 1, 0.012026101, 0.24291249, 0.17220962, 7.6, 1, 0.01667519, 0.24459974, 0.1697523, 7.8, 1, 0.020521656, 0.24198613, 0.17252621, 8, 1, 0.0263661, 0.2425138, 0.17108992, 8.2, 1, 0.031231314, 0.25084108, 0.15954384, 8.4, 1, 0.030518815, 0.2611689, 0.1446323, 8.6, 1, 0.023490787, 0.26807827, 0.13459216, 8.8, 1, 0.02158399, 0.27275848, 0.12645465, 9, 1, 0.02509287, 0.27189577, 0.12742719, 9.2, 1, 0.024525285, 0.26746815, 0.13546337, 9.4, 1, 0.02241455, 0.2590665, 0.14932182, 9.6, 1, 0.021350518, 0.24906124, 0.16352823, 9.8, 1, 0.020904154, 0.24027112, 0.17452475, 10, 1, 0.021056488, 0.23721191, 0.17805459, 10.2, 1, 0.022330165, 0.23841408, 0.17651871, 10.4, 1, 0.025283232, 0.23902522, 0.17540917, 10.6, 1, 0.025076762, 0.24033636, 0.173897, 10.8, 1, 0.025407583, 0.24161237, 0.17232522, 11, 1, 0.026025489, 0.24235788, 0.17133176, 11.2, 1, 0.025180385, 0.24288583, 0.17081532, 11.4, 1, 0.02789317, 0.2432824, 0.16990656, 11.6, 1, 0.03144811, 0.24370271, 0.16876432, 11.8, 1, 0.034381226, 0.24350137, 0.16844174, 12, 1, 0.033434033, 0.24331813, 0.16885933, 12.2, 1, 0.03177637, 0.24239708, 0.17031088, 12.4, 1, 0.03152868, 0.24160674, 0.17131782, 12.6, 1, 0.0359025, 0.24266592, 0.16915846, 12.8, 1, 0.03877811, 0.24531141, 0.1651977, 13, 1, 0.04064578, 0.24538362, 0.16465563, 13.2, 1, 0.04257016, 0.24475613, 0.16497234, 13.4, 1, 0.04536839, 0.24454074, 0.16450058, 13.6, 1, 0.04876262, 0.24543315, 0.16237254, 13.8, 1, 0.05053626, 0.24598348, 0.16110876, 14, 1, 0.052722603, 0.24668495, 0.15947646, 14.2, 1, 0.05272074, 0.24993084, 0.15505993, 14.4, 1, 0.05853495, 0.25375986, 0.14741325, 14.6, 1, 0.06092532, 0.25764805, 0.14043951, 14.8, 1, 0.068618715, 0.2582048, 0.13593222, 15, 1, 0.066663936, 0.25898755, 0.13561277, 15.2, 1, 0.06537512, 0.25307053, 0.14555141, 15.333333, 1, 0.06408024, 0.2503597, 0.15010536)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/RightHand/Linstock")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.8391669, -0.11302317, 0.5241371, -0.09113229, 0.2, 1, 0.83499, -0.122060776, 0.52721447, -0.099688016, 0.4, 1, 0.8378561, -0.117049724, 0.52457565, -0.09548221, 0.6, 1, 0.84142625, -0.116346285, 0.51971406, -0.09144812, 0.8, 1, 0.84096146, -0.11734353, 0.52004164, -0.09258006, 1, 1, 0.840164, -0.11707271, 0.521149, -0.0939267, 1.2, 1, 0.83887964, -0.117100015, 0.52288127, -0.09572752, 1.4, 1, 0.837445, -0.11708856, 0.5249436, -0.0970067, 1.6, 1, 0.83736473, -0.116350755, 0.52517205, -0.097350426, 1.8, 1, 0.83701116, -0.11638253, 0.5255757, -0.09817151, 2, 1, 0.835617, -0.118157916, 0.5267053, -0.10180583, 2.2, 1, 0.8338871, -0.1202289, 0.52808297, -0.10632822, 2.4, 1, 0.83259773, -0.12209076, 0.5287531, -0.110882945, 2.6, 1, 0.83178335, -0.12470357, 0.5282474, -0.11636222, 2.8, 1, 0.8297809, -0.12698637, 0.5294607, -0.12251318, 3, 1, 0.82706255, -0.12865031, 0.5322643, -0.12693042, 3.2, 1, 0.8233665, -0.12922096, 0.5365584, -0.1321915, 3.4, 1, 0.81828886, -0.12891217, 0.54292595, -0.13790005, 3.6, 1, 0.81350005, -0.12922354, 0.5488437, -0.14244153, 3.8, 1, 0.80746454, -0.12809284, 0.5567781, -0.14694017, 4, 1, 0.8017004, -0.12520595, 0.5646001, -0.15108478, 4.2, 1, 0.79509294, -0.12154622, 0.57374233, -0.15451048, 4.4, 1, 0.7865669, -0.11542804, 0.58532697, -0.15931454, 4.6, 1, 0.78160304, -0.11102923, 0.59224015, -0.1613095, 4.8, 1, 0.7776936, -0.11077269, 0.5960284, -0.16634953, 5, 1, 0.7713276, -0.10652762, 0.60149837, -0.1786206, 5.2, 1, 0.7674872, -0.108259946, 0.60235065, -0.19083183, 5.4, 1, 0.7684581, -0.10921822, 0.59816957, -0.19934066, 5.6, 1, 0.7700447, -0.107832834, 0.59549594, -0.20195992, 5.8, 1, 0.77342546, -0.10311752, 0.5924426, -0.20047858, 6, 1, 0.7784215, -0.09776894, 0.589158, -0.19337523, 6.2, 1, 0.77945715, -0.09746437, 0.58998644, -0.18671708, 6.4, 1, 0.7726927, -0.097527206, 0.59937906, -0.18487641, 6.6, 1, 0.76827216, -0.09148503, 0.6083927, -0.17676722, 6.8, 1, 0.76124793, -0.08679871, 0.61888003, -0.17307526, 7, 1, 0.7583861, -0.084796414, 0.62382185, -0.16883859, 7.2, 1, 0.7638023, -0.08788378, 0.61942434, -0.15873262, 7.4, 1, 0.77001375, -0.09143882, 0.6145362, -0.14513113, 7.6, 1, 0.7719267, -0.094996035, 0.6138542, -0.13523263, 7.8, 1, 0.77258086, -0.10456374, 0.6112062, -0.13642696, 8, 1, 0.77729255, -0.109647155, 0.60587215, -0.12927784, 8.2, 1, 0.7847419, -0.09883353, 0.6028192, -0.104981795, 8.4, 1, 0.78616726, -0.07821784, 0.60801685, -0.07834891, 8.6, 1, 0.7808588, -0.05695571, 0.61861813, -0.065780975, 8.8, 1, 0.7832087, -0.04260706, 0.6178152, -0.055435564, 9, 1, 0.78667754, -0.047778104, 0.6130749, -0.054725077, 9.2, 1, 0.7863067, -0.056971554, 0.6112938, -0.06925299, 9.4, 1, 0.7818427, -0.073082305, 0.6119413, -0.09438634, 9.6, 1, 0.777486, -0.09158154, 0.6104462, -0.12034803, 9.8, 1, 0.7729905, -0.10745609, 0.6092778, -0.1404259, 10, 1, 0.77090675, -0.11354011, 0.60943574, -0.14628568, 10.2, 1, 0.77160776, -0.11331133, 0.60964257, -0.14183785, 10.4, 1, 0.77514124, -0.11462457, 0.60573095, -0.13822919, 10.6, 1, 0.7759744, -0.11182717, 0.6057196, -0.1358757, 10.8, 1, 0.7755445, -0.110691115, 0.60737073, -0.1318295, 11, 1, 0.7755345, -0.11049172, 0.60803586, -0.12895821, 11.2, 1, 0.7763002, -0.107920624, 0.6074046, -0.12950246, 11.4, 1, 0.7784288, -0.11003202, 0.6050962, -0.12569839, 11.6, 1, 0.78197575, -0.11241679, 0.6009391, -0.12144379, 11.8, 1, 0.7867919, -0.11401993, 0.5944657, -0.120699584, 12, 1, 0.78890556, -0.11158478, 0.5913768, -0.12429956, 12.2, 1, 0.788145, -0.11099546, 0.59153295, -0.12882626, 12.4, 1, 0.7877589, -0.11204811, 0.59137446, -0.13098617, 12.6, 1, 0.7891506, -0.11604032, 0.5906454, -0.12212303, 12.8, 1, 0.7925505, -0.113993324, 0.5883173, -0.1129246, 13, 1, 0.79519725, -0.11492511, 0.58481133, -0.11157632, 13.2, 1, 0.7951716, -0.118636854, 0.58441204, -0.10995416, 13.4, 1, 0.7978151, -0.12128505, 0.5806663, -0.10773911, 13.6, 1, 0.80542624, -0.120015346, 0.57077724, -0.10534769, 13.8, 1, 0.8126348, -0.11727078, 0.56083834, -0.10645469, 14, 1, 0.8196436, -0.114967115, 0.5510589, -0.10630606, 14.2, 1, 0.8248917, -0.10678022, 0.5458034, -0.101243906, 14.4, 1, 0.83595175, -0.10207261, 0.53194535, -0.088317804, 14.6, 1, 0.8433205, -0.09458463, 0.5232841, -0.07770557, 14.8, 1, 0.8527897, -0.09832536, 0.50824445, -0.06906157, 15, 1, 0.8506317, -0.09565548, 0.51243824, -0.06843089, 15.2, 1, 0.8439987, -0.10762095, 0.51860666, -0.084445834, 15.333333, 1, 0.8391669, -0.11302317, 0.5241371, -0.09113229)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/RightHand/Linstock")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.68027204, 0.680272, 0.680272, 0.2, 1, 0.68027186, 0.6802718, 0.6802719, 0.4, 1, 0.680272, 0.68027174, 0.6802719, 0.6, 1, 0.68027204, 0.6802719, 0.6802722, 0.8, 1, 0.6802719, 0.68027186, 0.6802719, 1, 1, 0.68027216, 0.68027186, 0.6802722, 1.2, 1, 0.68027186, 0.6802716, 0.68027186, 1.4, 1, 0.680272, 0.6802718, 0.68027204, 1.6, 1, 0.6802719, 0.6802717, 0.6802721, 1.8, 1, 0.68027204, 0.68027186, 0.6802721, 2, 1, 0.6802722, 0.68027204, 0.68027216, 2.2, 1, 0.6802721, 0.68027186, 0.68027204, 2.4, 1, 0.6802721, 0.68027186, 0.6802722, 2.6, 1, 0.6802721, 0.68027186, 0.680272, 2.8, 1, 0.680272, 0.6802718, 0.68027204, 3, 1, 0.680272, 0.6802718, 0.68027204, 3.2, 1, 0.6802719, 0.68027186, 0.68027204, 3.4, 1, 0.6802719, 0.68027174, 0.680272, 3.6, 1, 0.6802719, 0.6802718, 0.6802721, 3.8, 1, 0.680272, 0.68027186, 0.6802722, 4, 1, 0.68027186, 0.6802717, 0.6802719, 4.2, 1, 0.68027186, 0.6802717, 0.68027186, 4.4, 1, 0.680272, 0.68027186, 0.680272, 4.6, 1, 0.680272, 0.68027174, 0.6802721, 4.8, 1, 0.6802719, 0.6802719, 0.6802721, 5, 1, 0.6802719, 0.6802719, 0.6802719, 5.2, 1, 0.680272, 0.68027186, 0.6802719, 5.4, 1, 0.6802719, 0.6802717, 0.6802719, 5.6, 1, 0.6802719, 0.6802719, 0.6802721, 5.8, 1, 0.68027186, 0.6802719, 0.68027216, 6, 1, 0.680272, 0.6802719, 0.6802721, 6.2, 1, 0.68027204, 0.68027174, 0.6802721, 6.4, 1, 0.6802721, 0.680272, 0.6802721, 6.6, 1, 0.68027186, 0.6802717, 0.6802718, 6.8, 1, 0.68027204, 0.68027174, 0.680272, 7, 1, 0.680272, 0.68027186, 0.680272, 7.2, 1, 0.68027216, 0.680272, 0.680272, 7.4, 1, 0.68027204, 0.680272, 0.680272, 7.6, 1, 0.68027186, 0.68027186, 0.68027186, 7.8, 1, 0.6802721, 0.6802719, 0.68027216, 8, 1, 0.68027204, 0.6802718, 0.6802721, 8.2, 1, 0.680272, 0.6802718, 0.6802721, 8.4, 1, 0.6802719, 0.6802717, 0.68027204, 8.6, 1, 0.68027216, 0.6802717, 0.68027186, 8.8, 1, 0.6802721, 0.6802719, 0.68027204, 9, 1, 0.68027204, 0.68027186, 0.68027186, 9.2, 1, 0.6802721, 0.6802718, 0.680272, 9.4, 1, 0.6802718, 0.6802715, 0.6802719, 9.6, 1, 0.6802719, 0.68027186, 0.68027204, 9.8, 1, 0.6802719, 0.6802718, 0.6802721, 10, 1, 0.6802719, 0.6802717, 0.68027216, 10.2, 1, 0.680272, 0.68027186, 0.680272, 10.4, 1, 0.68027204, 0.6802719, 0.68027216, 10.6, 1, 0.68027204, 0.68027186, 0.68027204, 10.8, 1, 0.6802719, 0.6802718, 0.680272, 11, 1, 0.6802721, 0.680272, 0.68027204, 11.2, 1, 0.6802721, 0.68027204, 0.68027216, 11.4, 1, 0.68027186, 0.68027174, 0.6802719, 11.6, 1, 0.6802719, 0.6802717, 0.68027204, 11.8, 1, 0.6802721, 0.68027186, 0.68027204, 12, 1, 0.680272, 0.68027174, 0.6802719, 12.2, 1, 0.6802719, 0.6802718, 0.68027204, 12.4, 1, 0.6802719, 0.68027186, 0.680272, 12.6, 1, 0.6802721, 0.6802719, 0.6802721, 12.8, 1, 0.680272, 0.6802717, 0.6802719, 13, 1, 0.68027216, 0.68027186, 0.6802721, 13.2, 1, 0.6802719, 0.68027186, 0.68027186, 13.4, 1, 0.68027204, 0.6802719, 0.6802719, 13.6, 1, 0.6802719, 0.68027174, 0.6802721, 13.8, 1, 0.6802719, 0.68027186, 0.6802721, 14, 1, 0.68027186, 0.6802716, 0.68027186, 14.2, 1, 0.68027204, 0.68027186, 0.6802719, 14.4, 1, 0.6802721, 0.680272, 0.68027204, 14.6, 1, 0.680272, 0.6802718, 0.68027186, 14.8, 1, 0.680272, 0.6802717, 0.68027216, 15, 1, 0.6802719, 0.6802716, 0.68027186, 15.2, 1, 0.6802721, 0.6802719, 0.68027204, 15.333333, 1, 0.68027204, 0.680272, 0.680272)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/RightHand/LinstockAim")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.19079344, -0.0069060437, 0.17849289)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/RightHand/LinstockAim")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.26032037, 0.82969415, -0.4929034, -0.029785087)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/RightHand/LinstockAim")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.6802721, 0.6802721, 0.68027186)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/RightHand/Linstock:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/RightHand/LinstockAim:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cannon/Body")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cannon/Smoke")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cannon/Flash")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cannon/Smoke/Puff:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cannon/Smoke/Puff2:transparency")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cannon/Smoke/Puff3:transparency")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[resource]
+_data = {
+&"attack": SubResource("Animation_pc5s4"),
+&"die": SubResource("Animation_msp0f"),
+&"moving": SubResource("Animation_yj4bu"),
+&"still": SubResource("Animation_ds8hh")
+}

@@ -1,0 +1,160 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/campaign/CampaignMap.cs" id="1_map"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaRoot.cs" id="2_safe"]
+[ext_resource type="Texture2D" path="res://assets/icons/close.svg" id="3_close"]
+[ext_resource type="Texture2D" path="res://assets/icons/caret_up.svg" id="5_caret"]
+[ext_resource type="PackedScene" path="res://scenes/confirm_dialog.tscn" id="6_confirm"]
+
+[node name="CampaignMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_map")
+
+[node name="Regions" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+focus_mode = 0
+theme_override_constants/icon_max_width = 34
+icon = ExtResource("3_close")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+
+[node name="Panel" type="PanelContainer" parent="Safe"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Safe/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Safe/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+autowrap_mode = 3
+
+[node name="Year" type="Label" parent="Safe/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 17
+
+[node name="Scroll" type="ScrollContainer" parent="Safe/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Details" type="Label" parent="Safe/Panel/Box/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Play" type="Button" parent="Safe/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+
+[node name="Caret" type="TextureRect" parent="Safe/Panel/Box/Play"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_right = -18.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_caret")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayMenuLayer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayMenu" type="PanelContainer" parent="PlayMenuLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 200.0
+
+[node name="Items" type="VBoxContainer" parent="PlayMenuLayer/PlayMenu"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Continue" type="Button" parent="PlayMenuLayer/PlayMenu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+
+[node name="Restart" type="Button" parent="PlayMenuLayer/PlayMenu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+
+[node name="NewCampaign" type="Button" parent="PlayMenuLayer/PlayMenu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 19
+
+[node name="Confirm" parent="." instance=ExtResource("6_confirm")]
+unique_name_in_owner = true
+layout_mode = 1

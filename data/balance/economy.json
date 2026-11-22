@@ -1,0 +1,443 @@
+{
+  "$schema": "./economy.schema.json",
+  "day_seconds": 72,
+  "base_storage_cap": 10,
+  "forest_radius": 6,
+  "max_builders": 3,
+  "meal_interval_seconds": 36,
+  "well_reach": 12,
+  "horses": { "grain_per_horse": 1, "runaway_chance": 0.35 },
+  "max_research_level": 12,
+  "research_points_per_level": 2,
+  "research_cost_max_level": 6,
+
+  "start": {
+    "resources": { "wood": 5, "stone": 4, "fish": 5, "gold": 5 },
+    "townies": 3
+  },
+
+  "happiness": {
+    "start": 80,
+    "homeless_per_day": -6,
+    "no_food": -3,
+    "monotonous_meal": null,
+    "no_well": -2,
+    "sunny": 2,
+    "rain": -5,
+    "storm": -10,
+    "strike_threshold": 50,
+    "strike_seconds_per_point": 0.1,
+    "strike_food_factor": 0.5,
+    "strike_rest_seconds": 45
+  },
+
+  "weather": { "rain_chance": 0.15, "storm_chance": 0.05 },
+
+  "merchant": {
+    "first_day": 3,
+    "interval_min": 3,
+    "interval_max": 5,
+    "stay_days": 2,
+    "volume_per_storage": 0.03,
+    "goods": {
+      "wood":    { "price": 1,  "supply": 6, "demand": 10 },
+      "fish":    { "price": 1,  "supply": 6, "demand": 10 },
+      // Зерно купець бере без обмежень, як мед (demand −1).
+      "grain":   { "price": 2,  "supply": 5, "demand": -1 },
+      "meat":    { "price": 2,  "supply": 4, "demand": 6 },
+      "stone":   { "price": 3,  "supply": 6, "demand": 8 },
+      "flour":   { "price": 4,  "supply": 3, "demand": 5 },
+      "steel":   { "price": 4,  "supply": 5, "demand": 5 },
+      "tools":   { "price": 8,  "supply": 3, "demand": 4 },
+      "bread":   { "price": 8,  "supply": 2, "demand": 6 },
+      // Питний мед — головний товар на вивіз, по 10 золотих: купець бере його скільки завгодно.
+      "mead":    { "price": 10, "supply": 4, "demand": -1 },
+      "weapons": { "price": 10, "supply": 1, "demand": 3 },
+      "saltpeter": { "price": 3, "supply": 4, "demand": 4 },
+      "gunpowder": { "price": 6, "supply": 3, "demand": 4 },
+      "horse":   { "price": 15, "supply": 1, "demand": 2 },
+      "cannon":  { "price": 25, "supply": 0, "demand": 1 }
+    }
+  },
+
+  "military": {
+    "defense_radius": 30,
+    "arrive_radius": 10,
+    "engage_radius": 8,
+    "siege_seconds": 24,
+    "propaganda_siege_seconds": 12,
+    "kobzar_damage_bonus": 0.15,
+    "kobzar_health_bonus": 0.15,
+    "persuade_chance": 0.1,
+    "persuade_interval": 10,
+    "max_per_attack": 5,
+    "landing_reach": 30,
+    "boarding_seconds": 40,
+    "chaika_names": [
+      "Покрова", "Святий Миколай", "Ластівка", "Мартин", "Сокіл", "Чорногуз", "Буревій", "Хвиля", "Низовка",
+      "Хортиця", "Дніпрянка", "Запорожанка", "Байда", "Кішка", "Сагайдак", "Синоп", "Кафа", "Трапезунт",
+      "Самара", "Тясмин", "Рось", "Сула", "Ворскла", "Інгул", "Нетяга", "Сіромаха", "Козацька Слава", "Бистрина"
+    ],
+    "cossack_strength": [100, 150, 200],
+    "royal_strength": [100, 125, 150],
+    // Піхота з самопалами б'є кінноту, кіннота — гармашів, гармаші — стіни, вежі й скупчення піхоти.
+    // Здоров'я й шкода: козакові треба 5 пострілів (175 / 35). З 4 бій минає раніше, ніж гравець устигне втрутитися;
+    // з 7 (~17 с на одного) тягнеться без видимого результату. Самопал проти кінноти ×2 — козак перемагає вершника.
+    // Кінні б'ють раз на 1,6–1,7 с, щоб удар устиг дограти й було видно, коли вони атакують.
+    // Рух і кулі повільні, щоб від кулі можна було ухилитися: козак 2,3 м/с — ненабагато швидше за жителя (1,8),
+    // кулі 18, ядра 12 м/с. Чайка 2,6 м/с: швидша пливе під табір за лічені секунди.
+    // Кіннота лише трохи швидша за піхоту (вершник 2,8, гусар 2,6 м/с): швидша пролітала крізь бій, і її не встигали
+    // ні перехопити, ні навіть розгледіти.
+    // Укріплення: гармаш ламає частокіл (880) за 3 ядра, піхота без гармат — довго.
+    // Дальність: вежа (10/12) трохи перестрілює самопал (9), а гармаш (15; зупиняється на 0,85 дальності = 12,75 м) —
+    // обидві вежі, тож лишається тим, хто їх ламає.
+    // Шабля вершника 1,0 м, спис гусара 1,3 м: кінь ~0,9 м завдовжки, і удар не має бути довшим за коня.
+    "units": {
+      "cossack": { "name": "Козак", "role": "soldier", "max_hp": 175, "damage": 35, "range": 9, "reload_time": 2.5, "move_speed": 2.3, "bullet_speed": 18, "ai_spread_degrees": 5,
+                   "structure_multiplier": 0.5, "bonus_vs": { "cavalry": 2, "hussar": 2 }, "boat_slots": 1 },
+      "gunner":  { "name": "Гармаш", "role": "soldier", "max_hp": 140, "damage": 50, "range": 15, "reload_time": 6, "move_speed": 1.45, "bullet_speed": 12, "ai_spread_degrees": 8,
+                   "artillery": true, "splash_radius": 2.5, "structure_multiplier": 8, "boat_slots": 2, "turn_speed": 45, "aim_arc": 15 },
+      "cavalry": { "name": "Вершник", "role": "soldier", "max_hp": 230, "damage": 30, "range": 1.0, "reload_time": 1.6, "move_speed": 2.8, "bullet_speed": 0, "ai_spread_degrees": 0,
+                   "melee": true, "structure_multiplier": 0.6, "bonus_vs": { "gunner": 2.5, "royal_gunner": 2.5 }, "steer_by_movement": true },
+      // Чайка пливе лише водою й стріляє бортовим залпом. Везе десант на 4 місця: козак і кобзар — по місцю,
+      // гармаш з гарматою — два, кінь у чайку не влазить.
+      "chaika":  { "name": "Чайка", "role": "soldier", "domain": "water", "max_hp": 385, "damage": 25, "range": 10, "reload_time": 3, "move_speed": 2.6, "bullet_speed": 18, "ai_spread_degrees": 6,
+                   "volley": 2, "capacity": 4, "structure_multiplier": 0.8, "steer_by_movement": true },
+      // Характерник: козак-чаклун, один на Курінь. Пістоль на 6 м, а впритул — шабля. «Заговорений»: половина куль
+      // його не бере, ядро й шабля — повністю, тож гусар і гармаш — його контра.
+      "kharakternyk": { "name": "Характерник", "role": "soldier", "max_hp": 175, "damage": 30, "range": 6, "reload_time": 2, "move_speed": 2.3, "bullet_speed": 18, "ai_spread_degrees": 4,
+                   "structure_multiplier": 0.5, "boat_slots": 1, "bullet_ward": 0.5, "melee_range": 1.2, "melee_damage": 40,
+                   "ability": "morok", "ability_seconds": 4, "ability_cooldown": 20 },
+      "kobzar":  { "name": "Кобзар", "role": "kobzar", "max_hp": 90, "damage": 0, "range": 3, "reload_time": 1, "move_speed": 2.0, "bullet_speed": 0, "ai_spread_degrees": 0, "boat_slots": 1 },
+      "royal":   { "name": "Жовнір", "role": "soldier", "max_hp": 175, "damage": 35, "range": 9, "reload_time": 2.5, "move_speed": 2.3, "bullet_speed": 18, "ai_spread_degrees": 5,
+                   "structure_multiplier": 0.5, "bonus_vs": { "cavalry": 2 } },
+      "hussar":  { "name": "Гусар", "role": "soldier", "max_hp": 300, "damage": 38, "range": 1.3, "reload_time": 1.7, "move_speed": 2.6, "bullet_speed": 0, "ai_spread_degrees": 0,
+                   "melee": true, "structure_multiplier": 0.6, "bonus_vs": { "gunner": 2.5 }, "steer_by_movement": true },
+      "royal_gunner": { "name": "Коронний гармаш", "role": "soldier", "max_hp": 140, "damage": 50, "range": 15, "reload_time": 6, "move_speed": 1.45, "bullet_speed": 12, "ai_spread_degrees": 8,
+                   "artillery": true, "splash_radius": 2.5, "structure_multiplier": 8, "turn_speed": 45, "aim_arc": 15 }
+    },
+    "happiness": { "royal_killed": 1, "cossack_died": -2, "kobzar_died": 2, "converted": 5, "propaganda_capture": 5 }
+  },
+
+  "king": {
+    "every_days": 60,
+    "army_factor": 1.5,
+    "min_army": 6,
+    "max_army": 90,
+    "max_targets": 3,
+    "targets": [ "market", "forge", "farm", "bakery", "barracks" ]
+  },
+
+  "royal": {
+    "first_attack_day": 12,
+    "attack_interval_days": 5,
+    "attackers_per_wave": 1,
+    "wave_growth": 1,
+    "troop_limit": 6,
+    "spawn_interval_days": 2,
+    "start_troops": 2,
+    "keep_home": 1,
+    "camp": [ "royal_barracks", "watchtower", "settlement", "farm", "royal_barracks", "watchtower", "settlement" ],
+    "palisade": true,
+    "recruit": { "royal": 4, "hussar": 1, "royal_gunner": 1 },
+    "outpost_levels": [1]
+  },
+
+  "categories": [
+    { "id": "town", "name": "Місто й наука", "icon": "house" },
+    { "id": "food", "name": "Їжа", "icon": "bread" },
+    { "id": "materials", "name": "Сировина", "icon": "wood" },
+    { "id": "crafts", "name": "Ремесла", "icon": "tools" },
+    { "id": "military", "name": "Військо", "icon": "battle" },
+    { "id": "defense", "name": "Укріплення", "icon": "fortification" }
+  ],
+
+  "build_first": [ "settlement", "lumberman", "fishing_hut", "farm", "well", "storage_shed", "quarry" ],
+
+  "buildings": [
+    {
+      "id": "guild_hall", "category": "town", "placement": "grass", "max_count": [1],
+      "is_storage": true, "color": "#8c6a48",
+      "levels": [
+        { "name": "Ратуша", "cost": {}, "build_seconds": 0, "height": 2.4 },
+        { "name": "Магістрат", "research": 5, "cost": { "stone": 15, "steel": 10, "tools": 5, "gold": 25 }, "build_seconds": 30, "height": 3.0, "trade_volume": 1.5 },
+        { "name": "Гетьманський двір", "research": 11, "cost": { "stone": 10, "steel": 15, "tools": 10, "gold": 50 }, "build_seconds": 42, "height": 3.6, "trade_volume": 2 }
+      ]
+    },
+    {
+      "id": "settlement", "category": "town", "placement": "grass", "max_count": [4, 7, 10],
+      "color": "#e8dcb0",
+      // Що багатша хата, то вибагливіші мешканці: їжа з кінця списку радує менше.
+      "levels": [
+        {
+          "name": "Хата", "cost": { "wood": 3 }, "build_seconds": 18, "height": 1.4,
+          "housing": 2, "townettes": 1,
+          "meals": [ { "food": "fish", "happiness": 1 }, { "food": "meat", "happiness": 2 }, { "food": "bread", "happiness": 3 } ]
+        },
+        {
+          "name": "Подвір'я", "research": 3, "cost": { "wood": 4, "stone": 4, "steel": 2 }, "build_seconds": 24, "height": 1.8,
+          "housing": 4, "townettes": 2,
+          "meals": [ { "food": "meat", "happiness": 1 }, { "food": "fish", "happiness": 0 }, { "food": "bread", "happiness": 2 } ]
+        },
+        {
+          "name": "Садиба", "research": 11, "cost": { "wood": 6, "stone": 10, "steel": 6, "tools": 4 }, "build_seconds": 30, "height": 2.2,
+          "housing": 6, "townettes": 3,
+          "meals": [ { "food": "bread", "happiness": 1 }, { "food": "meat", "happiness": 0 }, { "food": "fish", "happiness": -1 } ]
+        }
+      ]
+    },
+    {
+      "id": "lumberman", "category": "materials", "placement": "near_forest", "max_count": [2, 4, 6],
+      "color": "#70502c",
+      "levels": [
+        { "name": "Лісоруб", "cost": { "wood": 2 }, "build_seconds": 15, "height": 1.3, "workers": 1,
+          "productions": [ { "output": "wood", "amount": 2, "work_seconds": 12, "source": "forest" } ] },
+        { "name": "Дім лісоруба", "research": 1, "cost": { "wood": 6, "stone": 2 }, "build_seconds": 18, "height": 1.6, "workers": 2,
+          "productions": [ { "output": "wood", "amount": 4, "work_seconds": 15, "source": "forest" } ] },
+        { "name": "Тартак", "research": 7, "cost": { "wood": 12, "stone": 5, "steel": 4, "tools": 4 }, "build_seconds": 24, "height": 2.0, "workers": 4,
+          "productions": [ { "output": "wood", "amount": 6, "work_seconds": 18, "source": "forest" } ] }
+      ]
+    },
+    {
+      "id": "quarry", "category": "materials", "placement": "rock", "max_count": [2, 4, 6],
+      "color": "#707070",
+      // З 2-го рівня частина працівників добуває руду, яка одразу йде на склад як залізо (ресурс steel).
+      "levels": [
+        { "name": "Каменоломня", "cost": { "wood": 3 }, "build_seconds": 15, "height": 1.2, "workers": 1,
+          "productions": [ { "output": "stone", "amount": 1, "work_seconds": 15 } ] },
+        { "name": "Рудня", "research": 2, "cost": { "wood": 8, "stone": 2 }, "build_seconds": 18, "height": 1.5, "workers": 2,
+          "productions": [ { "output": "stone", "amount": 2, "work_seconds": 24 }, { "output": "steel", "amount": 1, "work_seconds": 21 } ] },
+        { "name": "Копальня", "research": 9, "cost": { "wood": 10, "steel": 6, "tools": 5 }, "build_seconds": 24, "height": 1.8, "workers": 4,
+          "productions": [ { "output": "stone", "amount": 4, "work_seconds": 36 }, { "output": "steel", "amount": 2, "work_seconds": 36 } ] }
+      ]
+    },
+    {
+      "id": "fishing_hut", "category": "food", "placement": "shore", "max_count": [2, 4, 6],
+      // Рибалка 30 с, м'ясо 45 с: у референсі (заміряно там) одна рибальня не годує 2 хати, рибальня + ферма — ледь
+      // годують. У нас харчова будівля 1-го рівня годує одну-дві хати (__docs/game-design/economy.md, «Їжа»).
+      "color": "#4a90a8",
+      "levels": [
+        { "name": "Рибальська хата", "cost": { "wood": 5 }, "build_seconds": 15, "height": 1.2, "workers": 1,
+          "productions": [ { "output": "fish", "amount": 1, "work_seconds": 30 } ] },
+        { "name": "Рибальський дім", "research": 1, "cost": { "wood": 5, "stone": 5, "tools": 2 }, "build_seconds": 18, "height": 1.5, "workers": 2,
+          "productions": [ { "output": "fish", "amount": 2, "work_seconds": 45 } ] },
+        { "name": "Рибальня", "research": 7, "cost": { "wood": 8, "stone": 10, "tools": 5 }, "build_seconds": 24, "height": 1.8, "workers": 3,
+          "productions": [ { "output": "fish", "amount": 4, "work_seconds": 60 } ] }
+      ]
+    },
+    {
+      "id": "farm", "category": "food", "placement": "grass", "max_count": [2, 4, 6],
+      "color": "#c8a040",
+      // Поле після спустошення відростає 2 дні. М'ясо — першим (як у референсі): єдиний працівник доглядає худобу,
+      // другий іде в поле.
+      "levels": [
+        { "name": "Обійстя", "cost": { "wood": 3, "stone": 1 }, "build_seconds": 15, "height": 1.2, "workers": 2,
+          "field_capacity": 10, "field_regrow_seconds": 144,
+          "productions": [ { "output": "meat", "amount": 1, "work_seconds": 45 }, { "output": "grain", "amount": 2, "work_seconds": 15, "source": "field" } ] },
+        { "name": "Обора", "research": 2, "cost": { "wood": 5, "stone": 3, "tools": 2 }, "build_seconds": 18, "height": 1.5, "workers": 4,
+          "field_capacity": 15, "field_regrow_seconds": 144,
+          "productions": [ { "output": "meat", "amount": 2, "work_seconds": 45 }, { "output": "grain", "amount": 3, "work_seconds": 15, "source": "field" } ] },
+        { "name": "Хутір", "research": 8, "cost": { "wood": 10, "stone": 6, "steel": 4, "tools": 4 }, "build_seconds": 24, "height": 1.8, "workers": 6,
+          "field_capacity": 20, "field_regrow_seconds": 144,
+          "productions": [ { "output": "meat", "amount": 3, "work_seconds": 45 }, { "output": "grain", "amount": 4, "work_seconds": 15, "source": "field" } ] }
+      ]
+    },
+    {
+      "id": "windmill", "category": "food", "placement": "grass", "max_count": [2, 4, 6],
+      "color": "#d8d0c0",
+      "levels": [
+        { "name": "Вітряк", "cost": { "wood": 4, "stone": 4 }, "build_seconds": 18, "height": 2.6, "workers": 2,
+          "productions": [ { "inputs": { "grain": 2, "stone": 1 }, "output": "flour", "amount": 3, "work_seconds": 15 } ] }
+      ]
+    },
+    {
+      "id": "bakery", "category": "food", "placement": "grass", "max_count": [2, 4, 6],
+      "color": "#b05030",
+      "levels": [
+        { "name": "Пекарня", "cost": { "wood": 4, "stone": 6 }, "build_seconds": 18, "height": 1.4, "workers": 1,
+          "productions": [ { "inputs": { "flour": 4, "wood": 1 }, "needs_water": true, "output": "bread", "amount": 2, "work_seconds": 15 } ] },
+        { "name": "Міська пекарня", "research": 4, "cost": { "wood": 6, "stone": 8, "tools": 2 }, "build_seconds": 24, "height": 1.7, "workers": 2,
+          "productions": [ { "inputs": { "flour": 6, "wood": 2 }, "needs_water": true, "output": "bread", "amount": 4, "work_seconds": 15 } ] },
+        { "name": "Калачня", "research": 10, "cost": { "wood": 8, "stone": 8, "steel": 6, "tools": 5 }, "build_seconds": 30, "height": 2.0, "workers": 4,
+          "productions": [ { "inputs": { "flour": 8, "wood": 3 }, "needs_water": true, "output": "bread", "amount": 6, "work_seconds": 15 } ] }
+      ]
+    },
+    {
+      "id": "forge", "category": "crafts", "placement": "grass", "max_count": [2, 4, 6],
+      "production_mode": "choice", "color": "#404048",
+      "levels": [
+        { "name": "Кузня", "cost": { "wood": 5, "stone": 5 }, "build_seconds": 18, "height": 1.4, "workers": 1,
+          "productions": [
+            { "inputs": { "steel": 1, "wood": 1 }, "needs_water": true, "output": "tools", "amount": 2, "work_seconds": 18 },
+            { "inputs": { "steel": 2, "wood": 1 }, "needs_water": true, "output": "weapons", "amount": 1, "work_seconds": 18 }
+          ] },
+        { "name": "Міська кузня", "research": 4, "cost": { "wood": 8, "stone": 8, "steel": 4, "tools": 2 }, "build_seconds": 24, "height": 1.7, "workers": 2,
+          "productions": [
+            { "inputs": { "steel": 2, "wood": 2 }, "needs_water": true, "output": "tools", "amount": 4, "work_seconds": 18 },
+            { "inputs": { "steel": 4, "wood": 2 }, "needs_water": true, "output": "weapons", "amount": 2, "work_seconds": 18 }
+          ] },
+        { "name": "Зброярня", "research": 10, "cost": { "wood": 10, "stone": 12, "steel": 6, "tools": 4 }, "build_seconds": 30, "height": 2.0, "workers": 4,
+          "productions": [
+            { "inputs": { "steel": 3, "wood": 3 }, "needs_water": true, "output": "tools", "amount": 6, "work_seconds": 18 },
+            { "inputs": { "steel": 8, "wood": 4 }, "needs_water": true, "output": "weapons", "amount": 4, "work_seconds": 18 }
+          ] }
+      ]
+    },
+    {
+      "id": "school", "category": "town", "placement": "grass", "max_count": [1],
+      "color": "#5a6a9a",
+      // Кожне очко науки коштує 5 золота й 1 медовуху (медовуха — від купця або з повної корчми).
+      // Очко — за 24 с: з повільнішою наукою гравцеві надто важко.
+      "levels": [
+        { "name": "Братська школа", "cost": { "wood": 8, "stone": 15, "tools": 5, "gold": 10 }, "build_seconds": 30, "height": 2.2, "workers": 4,
+          "productions": [ { "inputs": { "gold": 5, "mead": 1 }, "output": "research", "amount": 1, "work_seconds": 24 } ] }
+      ]
+    },
+    {
+      "id": "market", "category": "town", "placement": "grass", "max_count": [1],
+      "is_market": true, "color": "#c06040",
+      "levels": [
+        { "name": "Ринок", "cost": { "wood": 8, "stone": 8, "gold": 20 }, "build_seconds": 24, "height": 1.0 }
+      ]
+    },
+    {
+      "id": "well", "category": "town", "placement": "grass", "max_count": [2, 4, 6],
+      "is_well": true, "color": "#6080a0",
+      "levels": [
+        { "name": "Криниця", "cost": { "wood": 2, "stone": 2 }, "build_seconds": 12, "height": 0.8, "drink": 0, "pump_seconds": 3 },
+        { "name": "Криниця з журавлем", "research": 3, "cost": { "wood": 2, "stone": 6, "steel": 2, "tools": 2 }, "build_seconds": 15, "height": 1.0, "drink": 1, "pump_seconds": 2 },
+        { "name": "Водогін", "research": 8, "cost": { "wood": 6, "stone": 12, "steel": 4, "tools": 5 }, "build_seconds": 21, "height": 1.2, "drink": 2, "pump_seconds": 1 }
+      ]
+    },
+    {
+      "id": "storage_shed", "category": "town", "placement": "grass", "max_count": [2, 4, 6],
+      "is_storage": true, "color": "#a07850",
+      "levels": [
+        { "name": "Комора", "cost": { "wood": 5, "gold": 2 }, "build_seconds": 18, "height": 1.6, "storage_bonus": 5 },
+        { "name": "Склад", "research": 5, "cost": { "wood": 8, "stone": 4, "steel": 2, "gold": 5 }, "build_seconds": 24, "height": 2.0, "storage_bonus": 10 },
+        { "name": "Великий склад", "research": 9, "cost": { "wood": 10, "stone": 8, "tools": 6, "gold": 10 }, "build_seconds": 30, "height": 2.4, "storage_bonus": 15 }
+      ]
+    },
+    {
+      "id": "barracks", "category": "military", "placement": "grass", "max_count": [2, 4, 6],
+      "production_mode": "choice", "color": "#3a4a8a",
+      "levels": [
+        { "name": "Табір", "cost": { "wood": 4, "stone": 2 }, "build_seconds": 18, "height": 1.2, "workers": 1, "garrison": 1,
+          "productions": [
+            { "inputs": { "weapons": 1, "bread": 2, "gold": 5 }, "unit": "cossack", "amount": 1, "work_seconds": 20 },
+            { "inputs": { "cannon": 1, "gunpowder": 2, "bread": 2, "gold": 5 }, "unit": "gunner", "amount": 1, "work_seconds": 24 },
+            { "inputs": { "weapons": 1, "horse": 1, "bread": 2, "gold": 5 }, "unit": "cavalry", "amount": 1, "work_seconds": 22 }
+          ] },
+        { "name": "Курінь", "research": 6, "cost": { "wood": 6, "stone": 6, "steel": 4, "tools": 2 }, "build_seconds": 24, "height": 1.6, "workers": 2, "garrison": 2,
+          "productions": [
+            { "inputs": { "weapons": 1, "bread": 2, "gold": 5 }, "unit": "cossack", "amount": 1, "work_seconds": 18 },
+            { "inputs": { "cannon": 1, "gunpowder": 2, "bread": 2, "gold": 5 }, "unit": "gunner", "amount": 1, "work_seconds": 22 },
+            { "inputs": { "weapons": 1, "horse": 1, "bread": 2, "gold": 5 }, "unit": "cavalry", "amount": 1, "work_seconds": 20 },
+            { "inputs": { "weapons": 1, "bread": 2, "mead": 1, "gold": 20 }, "unit": "kharakternyk", "max_per_home": 1, "amount": 1, "work_seconds": 30 }
+          ] },
+        { "name": "Фортеця", "research": 12, "cost": { "wood": 8, "stone": 12, "steel": 8, "tools": 5 }, "build_seconds": 30, "height": 2.2, "workers": 3, "garrison": 3,
+          "productions": [
+            { "inputs": { "weapons": 1, "bread": 2, "gold": 5 }, "unit": "cossack", "amount": 1, "work_seconds": 16 },
+            { "inputs": { "cannon": 1, "gunpowder": 2, "bread": 2, "gold": 5 }, "unit": "gunner", "amount": 1, "work_seconds": 20 },
+            { "inputs": { "weapons": 1, "horse": 1, "bread": 2, "gold": 5 }, "unit": "cavalry", "amount": 1, "work_seconds": 18 },
+            { "inputs": { "weapons": 1, "bread": 2, "mead": 1, "gold": 20 }, "unit": "kharakternyk", "max_per_home": 1, "amount": 1, "work_seconds": 26 }
+          ] }
+      ]
+    },
+    {
+      "id": "saltpeter_works", "category": "crafts", "placement": "near_forest", "max_count": [1, 2, 3],
+      "color": "#c8c0a0",
+      // Буда: із деревного попелу й води виварюють селітру.
+      "levels": [
+        { "name": "Селітроварня", "research": 2, "cost": { "wood": 6, "stone": 2 }, "build_seconds": 18, "height": 1.3, "workers": 2,
+          "productions": [ { "inputs": { "wood": 2 }, "needs_water": true, "output": "saltpeter", "amount": 1, "work_seconds": 21 } ] }
+      ]
+    },
+    {
+      "id": "powder_mill", "category": "crafts", "placement": "grass", "max_count": [1, 2, 3],
+      "color": "#505050",
+      "levels": [
+        { "name": "Порохівня", "research": 3, "cost": { "wood": 6, "stone": 6, "tools": 2 }, "build_seconds": 21, "height": 1.4, "workers": 1,
+          "productions": [ { "inputs": { "saltpeter": 2, "wood": 1 }, "output": "gunpowder", "amount": 2, "work_seconds": 21 } ] }
+      ]
+    },
+    {
+      "id": "foundry", "category": "crafts", "placement": "grass", "max_count": [1, 2, 2],
+      "color": "#8a4a2a",
+      "levels": [
+        { "name": "Ливарня", "research": 4, "cost": { "wood": 8, "stone": 10, "steel": 4, "tools": 3 }, "build_seconds": 27, "height": 1.8, "workers": 2,
+          // Гармата потребує й пороху: ствол пробують пострілом.
+          "productions": [ { "inputs": { "steel": 3, "wood": 2, "gunpowder": 1 }, "needs_water": true, "output": "cannon", "amount": 1, "work_seconds": 45 } ] }
+      ]
+    },
+    {
+      "id": "stud_farm", "category": "crafts", "placement": "grass", "max_count": [1, 2, 3], "keeps": "horse",
+      "color": "#9a7040",
+      "levels": [
+        { "name": "Стайня", "research": 2, "cost": { "wood": 8, "stone": 2, "tools": 1 }, "build_seconds": 21, "height": 1.3, "workers": 2,
+          "storage_bonus": 4,
+          "productions": [ { "output": "horse", "amount": 1, "work_seconds": 45, "source": "wild", "chance_per_day": 0.1 } ] }
+      ]
+    },
+    {
+      "id": "shipyard", "category": "military", "placement": "shore", "max_count": [1, 2, 3],
+      "color": "#6a4a2a",
+      // Чайка = 6 дерева + 1 порох + 1 гармата + 10 золота. Спускається на воду поруч із верф'ю.
+      "levels": [
+        { "name": "Верф", "research": 2, "cost": { "wood": 10, "stone": 4, "tools": 2 }, "build_seconds": 24, "height": 1.4, "workers": 2, "garrison": 2,
+          // Чайка — з гарматою на борту: верф відкривається на науці 2, але без ливарні (наука 4) чайок не буде.
+          "productions": [ { "inputs": { "wood": 6, "gunpowder": 1, "cannon": 1, "gold": 10 }, "unit": "chaika", "amount": 1, "work_seconds": 40 } ] }
+      ]
+    },
+    {
+      "id": "palisade", "category": "defense", "placement": "grass", "max_count": [20, 40, 60],
+      "color": "#7a5a30",
+      // Ставиться підряд, поки не натиснеш ПКМ/Esc.
+      "levels": [
+        { "name": "Частокіл", "cost": { "wood": 2 }, "build_seconds": 6, "height": 1.8, "structure_hp": 880, "blocking": true }
+      ]
+    },
+    {
+      "id": "gate", "category": "defense", "placement": "grass", "max_count": [4, 8, 12],
+      "color": "#5a4020",
+      "levels": [
+        { "name": "Брама", "cost": { "wood": 4, "stone": 1 }, "build_seconds": 8, "height": 2.0, "structure_hp": 1050, "gate": true }
+      ]
+    },
+    {
+      "id": "watchtower", "category": "defense", "placement": "grass", "max_count": [2, 4, 6],
+      "color": "#6a5a4a",
+      "levels": [
+        { "name": "Вежа", "research": 1, "cost": { "wood": 6, "stone": 4 }, "build_seconds": 18, "height": 3.2,
+          "structure_hp": 1400, "blocking": true, "tower": { "range": 10, "damage": 45, "reload_time": 3 } },
+        { "name": "Кам'яна вежа", "research": 6, "cost": { "stone": 10, "steel": 2, "tools": 2 }, "build_seconds": 24, "height": 3.8,
+          "structure_hp": 2450, "blocking": true, "tower": { "range": 12, "damage": 60, "reload_time": 3 } }
+      ]
+    },
+    {
+      "id": "tavern", "category": "military", "placement": "grass", "max_count": [1],
+      "color": "#8a5a2a",
+      // Кобзар = 1 медовуха + 2 хліби + вода.
+      // Працівників 2 / 3 / 3 (залога кобзарів — 2 / 4 / 6): що менше працівників, то легше корчмі стати повною.
+      "levels": [
+        { "name": "Корчма", "cost": { "wood": 6, "stone": 4 }, "build_seconds": 18, "height": 1.4, "workers": 2, "garrison": 2, "mead_chance": 0.35, "mead_amount": 1,
+          "productions": [ { "inputs": { "mead": 1, "bread": 2 }, "needs_water": true, "unit": "kobzar", "amount": 1, "work_seconds": 20 } ] },
+        { "name": "Велика корчма", "research": 6, "cost": { "wood": 10, "stone": 10, "steel": 4, "tools": 2 }, "build_seconds": 24, "height": 1.7, "workers": 3, "garrison": 4, "mead_chance": 0.5, "mead_amount": 2,
+          "productions": [ { "inputs": { "mead": 1, "bread": 2 }, "needs_water": true, "unit": "kobzar", "amount": 1, "work_seconds": 18 } ] },
+        { "name": "Славна корчма", "research": 12, "cost": { "wood": 8, "stone": 14, "steel": 10, "tools": 6 }, "build_seconds": 30, "height": 2.0, "workers": 3, "garrison": 6, "mead_chance": 0.65, "mead_amount": 3,
+          "productions": [ { "inputs": { "mead": 1, "bread": 2 }, "needs_water": true, "unit": "kobzar", "amount": 1, "work_seconds": 16 } ] }
+      ]
+    },
+    {
+      "id": "royal_barracks", "category": "royal", "placement": "grass", "max_count": [0],
+      "royal_only": true, "color": "#6a2a2a",
+      // Рівні: модель та сама, лише трохи більша (building_scale у models.json). Рівень задає місія
+      // (royal.outpost_levels), гравець застав не покращує. Сила жовнірів за рівнем — military.royal_strength (100 / 125 / 150 %).
+      "levels": [
+        { "name": "Коронна застава", "cost": {}, "build_seconds": 0, "height": 2.0, "garrison": 4, "emergency": 1 },
+        { "name": "Коронний шанець", "cost": {}, "build_seconds": 0, "height": 2.0, "garrison": 5, "emergency": 2 },
+        { "name": "Коронна фортеця", "cost": {}, "build_seconds": 0, "height": 2.0, "garrison": 6, "emergency": 2 }
+      ]
+    }
+  ]
+}

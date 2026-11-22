@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Кампанія 1648 року",
+  "description": "data/campaign/campaign.json — читає CampaignDef (scripts/campaign/CampaignData.cs) раз за запуск. Регіон доступний, якщо межує зі звільненим (або він стартовий). Опис — __docs/game-design/campaign.md; як додати місію — __docs/extending/add-a-mission.md. Тут же — спільні для інших файлів форми: ціль (goal) і місія (mission).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "regions": {
+      "description": "Регіони карти України, кожен зі своєю місією.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/region" }
+    },
+    "epilogue": {
+      "description": "Фінал кампанії: заголовок, абзац-підсумок і прощальна репліка Ганни (усе — ключі перекладу).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "heading": { "type": "string", "description": "Заголовок фіналу." },
+        "text": { "type": "string", "description": "Абзац-підсумок; \\n — перенос рядка." },
+        "farewell": { "type": "string", "description": "Прощальна репліка Ганни." }
+      }
+    }
+  },
+  "definitions": {
+    "point": {
+      "description": "[x, y] у частках ширини й висоти карти (0–1, можна й за край).",
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "description": "Id регіону: на нього посилаються neighbors, порадниця (advisor.json → missions) і збереження. Пиши \"id\" з початку рядка: check.ps1 шукає місії регулярним виразом ^\\s*\"id\"." },
+        "name": { "type": "string", "description": "Назва українською — ключ перекладу." },
+        "year": { "type": "string", "description": "Коли відбувається місія — ключ перекладу." },
+        "lonlat": {
+          "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "default": [31, 49],
+          "description": "Довгота й широта — для розміщення на карті України."
+        },
+        "neighbors": {
+          "type": "array", "items": { "type": "string" },
+          "description": "Сусідні регіони (id). Регіон доступний, якщо межує зі звільненим; сусідство в обидва боки, тож досить записати в одного."
+        },
+        "start": { "type": "boolean", "description": "Стартовий регіон: доступний одразу." },
+        "final": { "type": "boolean", "description": "Звільнення фінального регіону завершує кампанію." },
+        "optional": { "type": "boolean", "description": "Необов'язкова місія (так і пише карта України)." },
+        "briefing": { "type": "string", "description": "Лист гетьмана до сотника перед місією — ключ перекладу." },
+        "outro": { "type": "string", "description": "Репліка Ганни після перемоги в місії (ключ перекладу; порожньо — без репліки)." },
+        "defeat": {
+          "type": "string",
+          "description": "Що Ганна додає до поразки за часом — чого саме не зробили (ключ перекладу; лише для місій з time_limit_days; порожньо — нічого)."
+        },
+        "bonus": { "$ref": "../balance/economy.schema.json#/definitions/counts", "description": "Що регіон дає на старті кожної наступної місії після звільнення: id ресурсу → скільки." },
+        "mission": { "$ref": "#/definitions/mission" }
+      }
+    },
+    "mission": {
+      "description": "Місія: карта, старт, Корона й цілі. Те саме — у тест-картах (test_maps.json).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "map": { "$ref": "#/definitions/map" },
+        "start_resources": {
+          "anyOf": [{ "$ref": "../balance/economy.schema.json#/definitions/counts" }, { "type": "null" }],
+          "description": "Стартові ресурси: id ресурсу → скільки; не задано — як у вільній грі (economy.json → start.resources)."
+        },
+        "start_townies": { "type": "integer", "minimum": 0, "default": 3, "description": "Скільки жителів на старті." },
+        "disabled": { "type": "array", "items": { "type": "string" }, "description": "Будівлі (id), які в цій місії не можна ставити (наприклад, табір — перемога лише словом)." },
+        "royal": {
+          "anyOf": [{ "$ref": "../balance/economy.schema.json#/definitions/royal" }, { "type": "null" }],
+          "description": "null — мирна місія; інакше — коронний табір і напади (поля як у royal балансу, economy.json)."
+        },
+        "goals": { "type": "array", "items": { "$ref": "#/definitions/goal" }, "description": "Цілі місії: виконано всі — перемога." },
+        "time_limit_days": { "type": "integer", "minimum": 0, "description": "Скільки днів на виконання; 0 — без обмеження." },
+        "research_level": {
+          "type": ["integer", "null"], "minimum": 0,
+          "description": "Рівень науки на старті (замість прогресу кампанії); межа науки не нижча за нього."
+        },
+        "prebuilt": {
+          "type": "array", "items": { "$ref": "#/definitions/prebuilt" },
+          "description": "Готові будівлі навколо Ратуші, вже збудовані й з працівниками. Якщо задано, Ратуша ставиться сама в центрі карти. Будівлі ставляться в порядку списку, тож хати — першими: їхні мешканці стають працівниками наступних. Бойові місії починаються з готового табору (Ратуша, дві хати й Табір): козаків навчають одразу зі стартових зброї й хліба, а не після ланцюжка «зерно → млин → пекарня»."
+        },
+        "army": { "$ref": "../balance/economy.schema.json#/definitions/counts", "description": "Загін біля Ратуші на старті: id воїна → скільки, { \"cossack\": 3, \"chaika\": 1 }." },
+        "gentle_days": {
+          "type": "integer", "minimum": 0,
+          "description": "Пільга навчання: до цього дня включно погода ясна (без дощу й бурі), а безхатні не псують настрою — новачок, що йде за порадами Ганни, не скочується в бунт, поки ставить перші хати. 0 — пільги немає."
+        }
+      }
+    },
+    "prebuilt": {
+      "description": "Будівля, що стоїть на карті з самого початку, вже збудована й з працівниками.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["building"],
+      "properties": {
+        "building": { "type": "string", "description": "Id будівлі з economy.json." },
+        "level": { "type": "integer", "minimum": 1, "default": 1, "description": "Рівень будівлі." },
+        "count": { "type": "integer", "minimum": 0, "default": 1, "description": "Скільки таких будівель." }
+      }
+    },
+    "goal": {
+      "description": "Ціль місії, перевірка тест-карти чи крок порадниці (done, after).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["resource", "build", "townies", "research", "happiness", "capture", "propaganda", "clear", "survive", "army", "landings"],
+          "description": "resource — мати amount ресурсу resource; build — збудувати amount будівель building (з level — щонайменше цього рівня); townies — жителів; research — наука рівня amount; happiness — настрій; capture — захопити будівель; propaganda — переконати кобзарями; clear — захопити всі коронні застави (amount не потрібен); survive — протриматися amount днів; army — мати amount воїнів; landings — висадити козаків із чайок amount разів."
+        },
+        "resource": { "type": ["string", "null"], "description": "Для resource: id ресурсу." },
+        "building": { "type": ["string", "null"], "description": "Для build: id будівлі." },
+        "level": {
+          "type": "integer", "minimum": 1, "default": 1,
+          "description": "Для build: будівля щонайменше цього рівня. { \"type\": \"build\", \"building\": \"quarry\", \"level\": 2 } — «покращте Каменоломню до Рудні»."
+        },
+        "amount": { "type": "integer", "description": "Скільки треба (для survive — днів)." },
+        "max": { "type": "boolean", "description": "true — ціль «не більше amount» (для тест-карт: «щастя впало до 60»)." }
+      }
+    },
+    "map": {
+      "description": "Що буде на карті місії. Найпростіше — озеро, річка й скелі на звичних місцях (тест-карти, вільна гра). Карти кампанії схожі на справжню місцевість: власне зерно, де табір і риси місцевості (features: річки, острови, скелі, гаї, плавні). Координати — частки ширини й висоти карти (0–1, можна й за край), розміри — у клітинках. Опис полів — __docs/game-design/campaign.md, «Карти місій».",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lake": { "type": "boolean", "default": true, "description": "Озеро на північному сході (лише без features)." },
+        "river": { "type": "boolean", "default": true, "description": "Річка вздовж східного краю (лише без features)." },
+        "rocks": { "type": "boolean", "default": true, "description": "Скелі на південному заході (лише без features)." },
+        "forest": { "type": "number", "default": 0.1, "description": "Поріг шуму для лісу: менше — більше лісу." },
+        "seed": {
+          "type": ["integer", "null"],
+          "description": "Власне зерно карти: місцевість місії завжди та сама, і збережена місія відтворює її з цих самих даних. null — карта із зерна гри (як і погода, бій, купець)."
+        },
+        "camp": { "anyOf": [{ "$ref": "#/definitions/point" }, { "type": "null" }], "description": "Біля якого місця стає коронний табір: [x, y] у частках карти (типово [0.82, 0.82])." },
+        "size": { "type": ["integer", "null"], "minimum": 1, "description": "Сторона карти в клітинках (null — як у сцені). Вільна гра бере розмір зі своєї сторінки." },
+        "height": { "type": ["integer", "null"], "minimum": 1, "description": "Висота карти (уздовж y) для довгої карти — скажімо, уздовж річки (Кодак); null — квадратна, як size." },
+        "start": {
+          "anyOf": [{ "$ref": "#/definitions/point" }, { "type": "null" }],
+          "description": "Де стає Ратуша гравця: [x, y] у частках карти (типово посередині). Задано — Ратушу можна ставити лише на суходолі, куди від старту дійти пішки (Кодак: свій берег, а фортеця — за Дніпром, дістатися лише чайкою)."
+        },
+        "features": {
+          "type": "array", "items": { "$ref": "#/definitions/feature" },
+          "description": "Риси місцевості, по черзі поверх лісу з шуму. Якщо задано — lake, river і rocks не діють."
+        },
+        "parts": {
+          "type": "integer", "minimum": 0,
+          "description": "На скільки частин річка без бродів ділить міста протистояння (0 — не ділить): суперник на іншому березі, і без чайок до нього не дійти. Табір Корони тоді — у своїй, ще одній частині. Ставить лише випадкова карта вільної гри."
+        }
+      }
+    },
+    "feature": {
+      "description": "Риса місцевості: фігура (коло/овал навколо at або смуга вздовж path), залита однією місцевістю. Так описуються річки й протоки (вода смугою), острови (трава овалом по воді), скелі, гаї й поляни, плавні (вода плямами).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "terrain": { "enum": ["grass", "forest", "rock", "water"], "default": "grass", "description": "Якою місцевістю залити фігуру." },
+        "at": { "anyOf": [{ "$ref": "#/definitions/point" }, { "type": "null" }], "description": "Центр овалу [x, y] у частках карти." },
+        "radius": { "type": "number", "minimum": 0, "default": 3, "description": "Піввісь овалу в клітинках по x, а по y — radius_y (якщо 0 — коло)." },
+        "radius_y": { "type": "number", "minimum": 0, "description": "Піввісь овалу в клітинках по y; 0 — коло радіуса radius." },
+        "path": {
+          "anyOf": [{ "type": "array", "items": { "$ref": "#/definitions/point" } }, { "type": "null" }],
+          "description": "Смуга через точки [[x, y], …] у частках карти; лінія між ними плавно згладжується."
+        },
+        "width": { "type": "number", "minimum": 0, "default": 2, "description": "Ширина смуги в клітинках." },
+        "wobble": { "type": "number", "minimum": 0, "default": 1, "description": "Наскільки нерівний край (клітинок шуму)." },
+        "density": { "type": "number", "minimum": 0, "maximum": 1, "default": 1, "description": "Яку частку фігури залити (плямами): 1 — суцільно, 0.3 — окремі озерця чи гайки." },
+        "fords": {
+          "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "description": "Броди (гребля, перешийок) на смузі: де саме — частки її довжини; там лишається трава на дві клітинки."
+        },
+        "over": {
+          "anyOf": [{ "type": "array", "items": { "enum": ["grass", "forest", "rock", "water"] } }, { "type": "null" }],
+          "description": "Що можна замінити; null чи немає — будь-що. Скажімо, гай [\"grass\"] не заходить у воду й на скелі."
+        },
+        "hill": {
+          "type": "number", "minimum": 0,
+          "description": "Горб заввишки стільки метрів: фігура не міняє місцевість, а лише піднімає землю — найвище посередині, до краю сходить нанівець. Біля води рельєф сам вирівнюється."
+        }
+      }
+    }
+  }
+}

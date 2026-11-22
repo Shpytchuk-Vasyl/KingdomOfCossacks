@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://byvjv3uwkhhz5"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bbrxg1jrqv6iw" path="res://assets/models/generated/royal_gunner.glb" id="2_iqrnl"]
+[ext_resource type="PackedScene" uid="uid://dsipaewid0akc" path="res://assets/models/generated/weapon_linstock.glb" id="4_linstock"]
+[ext_resource type="PackedScene" path="res://scenes/units/cannon.tscn" id="5_cannon"]
+[ext_resource type="AnimationLibrary" path="res://scenes/units/props/royal_gunner.tres" id="9_props"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ci4vd"]
+fadein_time = 0.1
+fadeout_time = 0.2
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_adhad"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qgbgs"]
+animation = &"fire_cannon"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e8uee"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l7105"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_up5m0"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yx5jl"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rs8gg"]
+nodes/output/position = Vector2(760, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_l7105")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_yx5jl")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_e8uee")
+nodes/fall/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_up5m0")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_qgbgs")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_adhad")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_ci4vd")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_props"]
+fadein_time = 0.1
+fadeout_time = 0.2
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_props"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_attack"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_still"]
+animation = &"still"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_moving"]
+animation = &"moving"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_die"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_props"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_props"]
+nodes/output/position = Vector2(760, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_props_still")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_props_moving")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_props_die")
+nodes/fall/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_props")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_props_attack")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_props")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_props")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[node name="UnitView" instance=ExtResource("1_base")]
+
+[node name="Model" parent="." unique_id=940605504 instance=ExtResource("2_iqrnl")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=1698980779]
+tree_root = SubResource("AnimationNodeBlendTree_rs8gg")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0
+
+[node name="RightHand" type="BoneAttachment3D" parent="Model" unique_id=1385522719]
+bone_name = "mixamorig_RightHand"
+bone_idx = 44
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Linstock" parent="Model/RightHand" unique_id=2093388146 instance=ExtResource("4_linstock")]
+transform = Transform3D(0.6445749, -0.16512159, 0.14152186, 0.107632905, 0.62689805, 0.24121362, -0.18896762, -0.20616446, 0.6201272, 0.16446552, -0.18351163, 0.047760762)
+
+[node name="LinstockAim" parent="Model/RightHand" instance=ExtResource("4_linstock")]
+visible = false
+transform = Transform3D(0.6445749, -0.16512159, 0.14152186, 0.107632905, 0.62689805, 0.24121362, -0.18896762, -0.20616446, 0.6201272, 0.16446552, -0.18351163, 0.047760762)
+
+[node name="Cannon" parent="." instance=ExtResource("5_cannon")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.18, 0, 1.52)
+
+[node name="Props" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("9_props")}
+
+[node name="PropsTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_props")
+anim_player = NodePath("../Props")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0

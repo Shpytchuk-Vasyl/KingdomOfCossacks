@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://vc7u12gtct0l"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://1qmmly2dvnfi" path="res://assets/models/generated/chaika.glb" id="2_awjpq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_row"]
+animation = &"row"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sink"]
+animation = &"sink"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fire"]
+animation = &"fire"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_state"]
+xfade_time = 0.3
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_action"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_action"]
+fadein_time = 0.1
+fadeout_time = 0.2
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_boat"]
+nodes/output/position = Vector2(760, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_idle")
+nodes/idle/position = Vector2(0, 0)
+nodes/row/node = SubResource("AnimationNodeAnimation_row")
+nodes/row/position = Vector2(0, 140)
+nodes/sink/node = SubResource("AnimationNodeAnimation_sink")
+nodes/sink/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_state")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_fire")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_action")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_action")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"idle", &"state", 1, &"row", &"state", 2, &"sink", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_2iotl"]
+inner_radius = 1.4
+outer_radius = 1.6
+
+[node name="UnitView" instance=ExtResource("1_base")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="Ring" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("TorusMesh_2iotl")
+
+[node name="Bar" parent="."]
+Height = 3
+
+[node name="Boat" parent="." unique_id=1355730525 instance=ExtResource("2_awjpq")]
+transform = Transform3D(0, 0, 3.2, 0, 3.2, 0, -3.2, 0, 0, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Boat"]
+tree_root = SubResource("AnimationNodeBlendTree_boat")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0

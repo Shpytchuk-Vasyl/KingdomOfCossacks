@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Тест-карти",
+  "description": "data/test_maps/test_maps.json — читає TestMapsDef (scripts/debug/TestMaps.cs). Тест-карти: меню «Тестові карти» (лише з game/debug/menu_tools=true у project.godot), --testmap=<id> і tools/check.ps1. У збірку для гравця файл не йде. Як додати — __docs/extending/add-a-test-map.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "maps": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/map" }
+    }
+  },
+  "definitions": {
+    "map": {
+      "description": "Тест-карта: місія з готовим стартом (будівлі, наука, загін) і перевірками, які оцінюються після days ігрових днів.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "description": "Id карти (--testmap=<id>). Пиши \"id\" з нового рядка: check.ps1 шукає id регулярним виразом з початку рядка." },
+        "name": { "type": "string", "description": "Назва в меню." },
+        "description": { "type": "string", "description": "Що перевіряємо — показується в меню й на екрані карти." },
+        "days": { "type": "integer", "minimum": 0, "default": 5, "description": "Через скільки днів оцінювати перевірки в автоматичному режимі." },
+        "auto_attack": { "type": "boolean", "description": "Вільний загін сам іде на найближчу королівську будівлю (бій без гравця)." },
+        "seed": { "type": ["integer", "null"], "description": "Зерно випадковості: та сама карта й ті самі кидки щоразу, тож перевірка відтворювана." },
+        "mission": {
+          "$ref": "../campaign/campaign.schema.json#/definitions/mission",
+          "description": "Як у кампанії, плюс готовий старт: prebuilt (готові будівлі), research_level, army."
+        },
+        "rules": {
+          "anyOf": [{ "$ref": "#/definitions/rules" }, { "type": "null" }],
+          "description": "Правила вільної гри для цієї карти (шкода своїм, великі бої…); null чи немає — звичайні, як у кампанії."
+        },
+        "checks": {
+          "type": "array",
+          "items": { "$ref": "../campaign/campaign.schema.json#/definitions/goal" },
+          "description": "Перевірки — ті самі цілі, що в місіях; \"max\": true — «не більше». Оцінюються після days днів."
+        }
+      }
+    },
+    "rules": {
+      "description": "Правила однієї гри (GameRules). Що означають числа — free_play.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "map_size": { "$ref": "../balance/free_play.schema.json#/definitions/mapSize", "default": "medium" },
+        "difficulty": { "$ref": "../balance/free_play.schema.json#/definitions/difficultyLevel", "default": "normal" },
+        "unlimited_building": { "type": "boolean", "description": "Будівель кожного виду — скільки завгодно (крім Ратуші): ліміти за рівнем Ратуші не діють." },
+        "big_battles": { "type": "boolean", "description": "«Великі бої»; діють лише разом з unlimited_building." },
+        "friendly_fire": { "type": "boolean", "description": "Свої шкодять своїм: ядро б'є всіх у радіусі вибуху, куля — першого, в кого влучила." },
+        "ai_rivals": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Протистояння: скільки штучних суперників (0–3) — кожен своє козацьке місто на тій самій карті." },
+        "royals": { "type": "boolean", "default": true, "description": "Чи є на карті Корона. У протистоянні її можна прибрати — тоді лише міста гравців." },
+        "rich_start": { "type": "boolean", "description": "«Багатий старт»: кожне місто одразу з наукою, будівлями, загоном і запасами (free_play.json → rich_start)." }
+      }
+    }
+  }
+}

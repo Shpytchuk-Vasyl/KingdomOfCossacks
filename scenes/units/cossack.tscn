@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bgegi0sflkap1"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bwxbdr0vlbwq" path="res://assets/models/generated/cossack.glb" id="2_phtk2"]
+[ext_resource type="PackedScene" uid="uid://cl450wkk6q0vm" path="res://assets/models/generated/weapon_musket.glb" id="4_musket"]
+[ext_resource type="AnimationLibrary" path="res://scenes/units/props/cossack.tres" id="9_props"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ump8n"]
+fadein_time = 0.1
+fadeout_time = 0.3
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5gwei"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qonhh"]
+animation = &"shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tm7bc"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_thtyf"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_chq4x"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1bip2"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3ssum"]
+nodes/output/position = Vector2(760, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_thtyf")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_1bip2")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_tm7bc")
+nodes/fall/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_chq4x")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_qonhh")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_5gwei")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_ump8n")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_props"]
+fadein_time = 0.1
+fadeout_time = 0.3
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_props"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_attack"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_still"]
+animation = &"still"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_moving"]
+animation = &"moving"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_die"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_props"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_props"]
+nodes/output/position = Vector2(760, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_props_still")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_props_moving")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_props_die")
+nodes/fall/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_props")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_props_attack")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_props")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_props")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[node name="UnitView" instance=ExtResource("1_base")]
+
+[node name="Model" parent="." unique_id=2069414896 instance=ExtResource("2_phtk2")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=413891232]
+tree_root = SubResource("AnimationNodeBlendTree_3ssum")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0
+
+[node name="RightHand" type="BoneAttachment3D" parent="Model" unique_id=1185340211]
+bone_name = "mixamorig_RightHand"
+bone_idx = 44
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Musket" parent="Model/RightHand" unique_id=2036114871 instance=ExtResource("4_musket")]
+transform = Transform3D(0.23267274, -0.14265032, 0.58574164, 0.34389925, -0.48427185, -0.25454488, 0.4951522, 0.40337414, -0.09845122, 0.122729406, 0.282629, -0.028795034)
+
+[node name="MusketAim" parent="Model/RightHand" instance=ExtResource("4_musket")]
+visible = false
+transform = Transform3D(0.23267274, -0.14265032, 0.58574164, 0.34389925, -0.48427185, -0.25454488, 0.4951522, 0.40337414, -0.09845122, 0.122729406, 0.282629, -0.028795034)
+
+[node name="Props" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("9_props")}
+
+[node name="PropsTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_props")
+anim_player = NodePath("../Props")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0

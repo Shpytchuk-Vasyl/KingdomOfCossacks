@@ -1,0 +1,71 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Держава Козаків"
+config/description="Козацький місто-будівник з боями"
+config/version="0.2"
+run/main_scene="res://scenes/main_menu.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="kingdom_of_cossacks"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.7", "C#", "Mobile")
+config/icon="res://assets/ui/icon.png"
+
+[autoload]
+
+GameSession="*res://scripts/campaign/GameSession.cs"
+AudioManager="*res://scripts/audio/AudioManager.cs"
+ScreenSetup="*res://scripts/ui/ScreenSetup.cs"
+NetSession="*res://scripts/net/NetSession.cs"
+LoadingScreen="*res://scripts/ui/LoadingScreen.cs"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[dotnet]
+
+project/assembly_name="kingdom_of_cossacks"
+
+[game]
+
+campaign/unlock_all=false
+debug/menu_tools=false
+
+[gui]
+
+theme/custom="res://ui/theme.tres"
+
+[importer_defaults]
+
+scene={
+"import_script/path": "res://scripts/import/model_post_import.gd",
+"meshes/generate_lods": true
+}
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/uk.po", "res://locale/en.po")
+
+[rendering]
+
+rendering_device/pipeline_cache/save_chunk_size_mb=0.25
+rendering_device/staging_buffer/max_size_mb.mobile=64
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size.mobile=1024
+renderer/rendering_method.emulator="gl_compatibility"
+scaling_3d/scale.mobile=0.75

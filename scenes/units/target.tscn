@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b0cg6tyyhit18"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpayg"]
+albedo_color = Color(0.45, 0.3, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdy86"]
+size = Vector3(0.12, 1.6, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_asmil"]
+size = Vector3(0.9, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbkqa"]
+albedo_color = Color(0.85, 0.75, 0.45, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5hqb6"]
+radius = 0.35
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5njt"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4yiq4"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii1cs"]
+albedo_color = Color(0.85, 0.15, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87jck"]
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikfh3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p5jrm"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.02
+
+[node name="UnitView" instance=ExtResource("1_base")]
+
+[node name="Bar" parent="."]
+Height = 2.2
+
+[node name="Post" type="MeshInstance3D" parent="." unique_id=154674646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_hpayg")
+mesh = SubResource("BoxMesh_bdy86")
+
+[node name="Crossbar" type="MeshInstance3D" parent="." unique_id=224361642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = SubResource("StandardMaterial3D_hpayg")
+mesh = SubResource("BoxMesh_asmil")
+
+[node name="Sheaf" type="MeshInstance3D" parent="." unique_id=1341507249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+material_override = SubResource("StandardMaterial3D_pbkqa")
+mesh = SubResource("CapsuleMesh_5hqb6")
+
+[node name="TargetRim" type="MeshInstance3D" parent="." unique_id=567314178]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.2, 0.36)
+material_override = SubResource("StandardMaterial3D_u5njt")
+mesh = SubResource("CylinderMesh_4yiq4")
+
+[node name="TargetRing" type="MeshInstance3D" parent="." unique_id=2082666634]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.2, 0.37)
+material_override = SubResource("StandardMaterial3D_ii1cs")
+mesh = SubResource("CylinderMesh_87jck")
+
+[node name="TargetBullseye" type="MeshInstance3D" parent="." unique_id=1309711882]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.2, 0.38)
+material_override = SubResource("StandardMaterial3D_ikfh3")
+mesh = SubResource("CylinderMesh_p5jrm")

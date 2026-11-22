@@ -1,0 +1,2774 @@
+# Англійська («Kingdom of Cossacks»). Ключі — українські рядки; переклад колоритний: Sotnyk, Pan, Hetman, Kurin,
+# Korchma, Kobzar, Kharakternyk, Chaika, Rada Hall, the Crown, szlachta. Мова гри — як у системі; якої немає — англійська
+# (fallback у project.godot). Новий рядок у коді — допиши й сюди англійською (порожній показується українською).
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: scripts/battle/BattleManager.cs
+msgid "Мішень"
+msgstr "Target"
+
+#: scripts/battle/BattleManager.cs
+#: scripts/ui/CartouchePanel.cs
+msgid "Перемога!"
+msgstr "Victory!"
+
+#: scripts/battle/BattleManager.cs
+#: scripts/ui/CartouchePanel.cs
+msgid "Поразка"
+msgstr "Defeat"
+
+#: scripts/battle/BattleManager.cs
+msgid "Мішені"
+msgstr "Targets"
+
+#: scripts/battle/BattleManager.cs
+msgid "Загони"
+msgstr "Squads"
+
+#: scripts/battle/BattleManager.cs
+msgid "Заново (R)"
+msgstr "Again (R)"
+
+#: scripts/battle/BattleManager.cs
+msgid "Меню"
+msgstr "Menu"
+
+#: scripts/campaign/CampaignData.cs
+msgid "{0} (щонайбільше)"
+msgstr "{0} (at most)"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Мати {0} × {1}"
+msgstr "Hold {0} × {1}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Покращити до «{0}» × {1}"
+msgstr "Upgrade to “{0}” × {1}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Збудувати «{0}» × {1}"
+msgstr "Build “{0}” × {1}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Жителів: {0}"
+msgstr "Townsfolk: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Наука рівня {0}"
+msgstr "Learning, level {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Настрій: {0}"
+msgstr "Spirits: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Захопити будівель: {0}"
+msgstr "Capture buildings: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Переконати кобзарями: {0}"
+msgstr "Win over with kobzars: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Захопити всі коронні застави"
+msgstr "Take every Crown outpost"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Протриматися {0} день"
+msgid_plural "Протриматися {0} дні"
+msgstr[0] "Hold out for {0} day"
+msgstr[1] "Hold out for {0} days"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Мати воїнів: {0}"
+msgstr "Warriors under arms: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "Висадити козаків із чайок: {0}"
+msgstr "Land Cossacks from chaikas: {0}"
+
+#: scripts/campaign/CampaignData.cs
+msgid "готово"
+msgstr "done"
+
+#: scripts/campaign/CampaignData.cs
+msgid "застав лишилося {0}"
+msgstr "outposts left: {0}"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Головне меню"
+msgstr "Main menu"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Грати"
+msgstr "Play"
+
+#: scripts/campaign/CampaignMap.cs
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/MainMenu.cs
+msgid "Продовжити"
+msgstr "Continue"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Нова кампанія"
+msgstr "New campaign"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Цілі:"
+msgstr "Orders:"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Встигнути за {0} день"
+msgid_plural "Встигнути за {0} дні"
+msgstr[0] "Within {0} day"
+msgstr[1] "Within {0} days"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Заборонено: {0}"
+msgstr "Forbidden: {0}"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Ворог: немає"
+msgstr "Foe: none"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Ворог: коронний табір за частоколом"
+msgstr "Foe: a Crown camp behind a palisade"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Ворог: коронний табір"
+msgstr "Foe: a Crown camp"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Корона посилила залогу: +{0}"
+msgstr "The Crown has reinforced its garrison: +{0}"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Нагорода в кожній наступній місії: {0}"
+msgstr "Reward in every mission to come: {0}"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Необов'язкова місія"
+msgstr "Optional mission"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Фінальна місія кампанії"
+msgstr "The campaign’s final mission"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Місію збережено на {0}-му дні — можна продовжити"
+msgstr "Mission saved on day {0} — you can carry on"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Спершу звільніть сусідній регіон"
+msgstr "Free a neighbouring region first"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Відкрито для перевірки: регіон ще не звільнено"
+msgstr "Opened for testing: this region is not yet free"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Заново"
+msgstr "Again"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Зіграти ще раз"
+msgstr "Play once more"
+
+#: scripts/campaign/CampaignMap.cs
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/NetLobby.cs
+msgid "Почати"
+msgstr "Begin"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Почати заново?"
+msgstr "Start over?"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Місія «{0}» почнеться з першого дня. Збережений поступ (день {1}) буде втрачено."
+msgstr "Mission “{0}” will begin from day one. The saved progress (day {1}) will be lost."
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Почати місію?"
+msgstr "Begin the mission?"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Збережена гра «{0}» (день {1}) пропаде: зберігається лише одна гра."
+msgstr "The saved game “{0}” (day {1}) will be lost: only one game is kept."
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Кампанія почнеться спочатку: звільнені регіони, наука й нагороди пропадуть."
+msgstr "The campaign starts anew: freed regions, learning and rewards will be lost."
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Збережена місія «{0}» (день {1}) теж."
+msgstr "So will the saved mission “{0}” (day {1})."
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Нова кампанія?"
+msgstr "New campaign?"
+
+#: scripts/campaign/CampaignMap.cs
+msgid "Почати спочатку"
+msgstr "Start from scratch"
+
+#: scripts/campaign/CampaignState.cs
+msgid "Монета долі — орел! +{0} золота на початку кожної наступної місії (разом +{1})."
+msgstr "Coin of Fate — the eagle! +{0} gold at the start of every mission to come ({1} in all)."
+
+#: scripts/campaign/CampaignState.cs
+msgid "Монета долі: на боці шляхти. Корона посилила залогу в регіоні «{0}»."
+msgstr "Coin of Fate: it landed for the szlachta. The Crown has reinforced its garrison in “{0}”."
+
+#: scripts/campaign/GameLoader.cs
+msgid "місія «{0}»"
+msgstr "mission “{0}”"
+
+#: scripts/campaign/GameLoader.cs
+msgid "тестова карта «{0}»"
+msgstr "test map “{0}”"
+
+#: scripts/campaign/GameLoader.cs
+msgid "вільна гра"
+msgstr "free play"
+
+#: scripts/campaign/GameLoader.cs
+msgid "Потягніть Ратушу пальцем на місце й натисніть ✓"
+msgstr "Drag the Rada Hall into place with your finger and press ✓"
+
+#: scripts/campaign/MissionTracker.cs
+msgid "Час: день {0} з {1}"
+msgstr "Time: day {0} of {1}"
+
+#: scripts/campaign/MissionTracker.cs
+msgid "Минув {0} день, а наказу гетьмана не виконано."
+msgid_plural "Минуло {0} дні, а наказу гетьмана не виконано."
+msgstr[0] "{0} day has passed and the Hetman’s order is not carried out."
+msgstr[1] "{0} days have passed and the Hetman’s order is not carried out."
+
+#: scripts/campaign/MissionTracker.cs
+msgid "Коронне військо взяло Ратушу. Сотня відступає — але гетьман кличе знову."
+msgstr "The Crown host has taken the Rada Hall. The sotnia falls back — but the Hetman calls again."
+
+#: scripts/campaign/MissionTracker.cs
+msgid "\n\n{0} Кампанію завершено.\n\n{1}"
+msgstr "\n\n{0} The campaign is complete.\n\n{1}"
+
+#: scripts/campaign/MissionTracker.cs
+msgid "Регіон «{0}» звільнено."
+msgstr "Region “{0}” is free."
+
+#: scripts/campaign/MissionTracker.cs
+msgid "{0}: «{1}»"
+msgstr "{0}: “{1}”"
+
+#: scripts/campaign/MissionTracker.cs
+msgid "Спробувати ще раз"
+msgstr "Try again"
+
+#: scripts/campaign/MissionTracker.cs
+msgid "До карти України"
+msgstr "To the map of Ukraine"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Протистояння"
+msgstr "Rivalry"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "На карті кілька козацьких міст. Візьміть Ратушу кожного суперника — силою чи словом — і збережіть свою."
+msgstr "Several Cossack towns share this land. Take every rival’s Rada Hall — by sabre or by word — and keep your own."
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Корони на карті немає"
+msgstr "No Crown on this map"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Корона — третя сторона, б'є всіх"
+msgstr "The Crown is a third side and strikes everyone"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Ратушу суперника взято — його місто вибуло!"
+msgstr "A rival’s Rada Hall has fallen — that town is out!"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Ратуша суперника ({0})"
+msgstr "Rival’s Rada Hall ({0})"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "взято"
+msgstr "taken"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "стоїть"
+msgstr "standing"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "жовті"
+msgstr "yellow"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "зелені"
+msgstr "green"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "фіолетові"
+msgstr "violet"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Корона"
+msgstr "the Crown"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "сині"
+msgstr "blue"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Усі Ратуші суперників узято — край ваш!"
+msgstr "Every rival Rada Hall is ours — the land is yours!"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Суперник узяв нашу Ратушу. Місто впало."
+msgstr "A rival has taken our Rada Hall. The town has fallen."
+
+#: scripts/campaign/VersusTracker.cs
+msgid "Грати ще"
+msgstr "Play again"
+
+#: scripts/campaign/VersusTracker.cs
+msgid "У головне меню"
+msgstr "To the main menu"
+
+#: scripts/economy/BalanceData.cs
+#: scripts/ui/BuildingPanel.cs
+msgid "Наука"
+msgstr "Learning"
+
+#: scripts/economy/Building.cs
+msgid "Склад повний — готове нікуди класти"
+msgstr "Storehouse full — nowhere to put the goods"
+
+#: scripts/economy/Building.cs
+msgid "Бракує: {0}"
+msgstr "Short of: {0}"
+
+#: scripts/economy/Building.cs
+msgid "Немає криниці"
+msgstr "No well"
+
+#: scripts/economy/Building.cs
+msgid "Ліс вирубано"
+msgstr "Forest felled"
+
+#: scripts/economy/Building.cs
+msgid "Поле відростає"
+msgstr "The field is regrowing"
+
+#: scripts/economy/Building.cs
+msgid "Залога повна"
+msgstr "Garrison full"
+
+#: scripts/economy/Building.View.cs
+msgid "Словом {0}%"
+msgstr "By word {0}%"
+
+#: scripts/economy/Building.View.cs
+msgid "Облога {0}%"
+msgstr "Siege {0}%"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Це будує лише Корона"
+msgstr "Only the Crown builds this"
+
+#: scripts/economy/Colony.Building.cs
+msgid "У цій місії це будувати не можна"
+msgstr "This may not be built in this mission"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Потрібна наука рівня {0} (зараз {1}). Науку дає Братська школа"
+msgstr "Needs learning level {0} (now {1}). The Brotherhood School brings learning"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Найбільше {0}. Покращте Ратушу — буде більше"
+msgstr "{0} at most. Raise the Rada Hall to have more"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Найбільше {0}"
+msgstr "{0} at most"
+
+#: scripts/economy/Colony.Building.cs
+msgid "За межами карти"
+msgstr "Off the map"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Місце зайняте"
+msgstr "The spot is taken"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Каменоломня ставиться тільки на скелі"
+msgstr "A quarry goes only on rock"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Тут можна будувати лише на траві"
+msgstr "You may build only on grass here"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Рибальська хата має стояти на березі"
+msgstr "A fisher’s hut must stand on the bank"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Поруч немає лісу"
+msgstr "No forest nearby"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Ратушу — на своєму березі, біля старту"
+msgstr "The Rada Hall goes on your own bank, by the start"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Збудуйте хату, щоб поселити жителів"
+msgstr "Build a khata to house your people"
+
+#: scripts/economy/Colony.Building.cs
+#: scripts/economy/Colony.Town.cs
+msgid "Це не наша будівля"
+msgstr "That is not our building"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Коронну заставу не покращують"
+msgstr "Crown outposts cannot be upgraded"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Максимальний рівень"
+msgstr "Highest level"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Спершу треба добудувати"
+msgstr "Finish building it first"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Потрібна наука рівня {0}"
+msgstr "Needs learning level {0}"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Ратушу знести не можна — це серце міста"
+msgstr "The Rada Hall cannot be torn down — it is the heart of the town"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Тут іде бій"
+msgstr "A battle is on here"
+
+#: scripts/economy/Colony.Building.cs
+msgid "«{0}» знесено. Товари, що там лежали, пропали"
+msgstr "“{0}” torn down. The goods stored there are lost"
+
+#: scripts/economy/Colony.Building.cs
+msgid "«{0}» знесено"
+msgstr "“{0}” torn down"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Ворог зруйнував «{0}»!"
+msgstr "The foe has razed “{0}”!"
+
+#: scripts/economy/Colony.Building.cs
+msgid "Частокіл Корони пробито!"
+msgstr "The Crown palisade is breached!"
+
+#: scripts/economy/Colony.Building.cs
+msgid "«{0}» Корони зруйновано!"
+msgstr "The Crown’s “{0}” is destroyed!"
+
+#: scripts/economy/Colony.cs
+msgid "Приїхав купець! Відкрийте «Торгівлю»"
+msgstr "A merchant has come! Open “Trade”"
+
+#: scripts/economy/Colony.cs
+msgid "Купець поїхав"
+msgstr "The merchant has gone"
+
+#: scripts/economy/Colony.Horses.cs
+msgid "біля стайні немає криниці"
+msgstr "no well by the stable"
+
+#: scripts/economy/Colony.Horses.cs
+msgid "бракує зерна"
+msgstr "short of grain"
+
+#: scripts/economy/Colony.Horses.cs
+msgid "Утік {0} кінь — {1}"
+msgid_plural "Утекли {0} коні — {1}"
+msgstr[0] "{0} horse bolted — {1}"
+msgstr[1] "{0} horses bolted — {1}"
+
+#: scripts/economy/Colony.Military.cs
+msgid "До Ратуші підійшли ваші козаки: {0}"
+msgstr "Your Cossacks have come to the Rada Hall: {0}"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Поразка! Коронне військо захопило Ратушу!"
+msgstr "Defeat! The Crown host has seized the Rada Hall!"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Поразка! Суперник захопив Ратушу!"
+msgstr "Defeat! A rival has seized the Rada Hall!"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Поразка! Коронне військо захопило «{0}»"
+msgstr "Defeat! The Crown host has seized “{0}”"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Поразка! Суперник захопив «{0}»"
+msgstr "Defeat! A rival has seized “{0}”"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Коронні застави впали! Округу звільнено!"
+msgstr "The Crown outposts have fallen! The district is free!"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Перемога! «{0}» тепер наша — разом з усім, що там лежало"
+msgstr "Victory! “{0}” is ours — along with everything stored there"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Перемога! «{0}» тепер наша — і без жодного пострілу"
+msgstr "Victory! “{0}” is ours — and not a shot fired"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Перемога! «{0}» тепер наша"
+msgstr "Victory! “{0}” is ours"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Напад на «{0}» відбито!"
+msgstr "The attack on “{0}” is beaten off!"
+
+#: scripts/economy/Colony.Military.cs
+msgid "Штурм «{0}» не вдався — наш загін поліг"
+msgstr "The storm of “{0}” failed — our band has fallen"
+
+#: scripts/economy/Colony.Save.cs
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/MainMenu.cs
+msgid "Вільна гра"
+msgstr "Free play"
+
+#: scripts/economy/Colony.Tavern.cs
+msgid "Повна корчма наварила {0} глек меду"
+msgid_plural "Повна корчма наварила {0} глеки меду"
+msgstr[0] "A full korchma has brewed {0} jug of mead"
+msgstr[1] "A full korchma has brewed {0} jugs of mead"
+
+#: scripts/economy/Colony.Town.cs
+msgid "Усі місця зайняті"
+msgstr "Every place is taken"
+
+#: scripts/economy/Colony.Town.cs
+msgid "Немає вільних жителів"
+msgstr "No free townsfolk"
+
+#: scripts/economy/Colony.Town.cs
+msgid "Більше науки в цій місії не відкрити — межу досягнуто"
+msgstr "No more learning in this mission — the limit is reached"
+
+#: scripts/economy/Colony.Town.cs
+msgid "Наука: рівень {0}. Відкрито: {1}"
+msgstr "Learning: level {0}. Unlocked: {1}"
+
+#: scripts/economy/Colony.Town.cs
+msgid "Купця немає, і ринку теж"
+msgstr "No merchant, and no market either"
+
+#: scripts/economy/ColonyControls.cs
+msgid "{0} дерево"
+msgid_plural "{0} дерева"
+msgstr[0] "{0} timber"
+msgstr[1] "{0} timber"
+
+#: scripts/economy/ColonyControls.cs
+msgid "Ліс: {0} дерево. Лісоруб рубає ліс поруч; вирубаний — відростає"
+msgid_plural "Ліс: {0} дерева. Лісоруб рубає ліс поруч; вирубаний — відростає"
+msgstr[0] "Forest: {0} timber. A woodcutter fells the trees nearby; felled forest grows back"
+msgstr[1] "Forest: {0} timber. A woodcutter fells the trees nearby; felled forest grows back"
+
+#: scripts/economy/ColonyControls.cs
+msgid "камінь, залізо"
+msgstr "stone, iron"
+
+#: scripts/economy/ColonyControls.cs
+msgid "Скеля: камінь, а з Рудні — ще й залізо. Каменоломню ставлять тільки тут"
+msgstr "Rock: stone, and from a Bloomery iron too. Quarries go only here"
+
+#: scripts/economy/ColonyControls.cs
+msgid "риба"
+msgstr "fish"
+
+#: scripts/economy/ColonyControls.cs
+msgid "Вода: риба. Рибальську хату й верф ставлять на березі"
+msgstr "Water: fish. Fisher’s huts and shipyards go on the bank"
+
+#: scripts/economy/ColonyControls.cs
+msgid "берег"
+msgstr "bank"
+
+#: scripts/economy/ColonyControls.cs
+msgid "Берег: тут ставлять рибальську хату й верф"
+msgstr "Bank: fisher’s huts and shipyards go here"
+
+#: scripts/economy/EconomyHud.Corners.cs
+msgid "Купець у місті — торгувати"
+msgstr "The merchant is in town — trade"
+
+#: scripts/economy/EconomyHud.Corners.cs
+msgid "Книга міста"
+msgstr "Town book"
+
+#: scripts/economy/EconomyHud.Corners.cs
+msgid "Показати бій"
+msgstr "Show battle"
+
+#: scripts/economy/EconomyHud.Corners.cs
+msgid "Керувати"
+msgstr "Control"
+
+#: scripts/economy/EconomyHud.Corners.cs
+msgid "Цілі {0}/{1}"
+msgstr "Orders {0}/{1}"
+
+#: scripts/economy/EconomyHud.cs
+msgid "{0}: потягніть пальцем на місце й натисніть ✓"
+msgstr "{0}: drag it into place and press ✓"
+
+#: scripts/economy/EconomyHud.cs
+msgid "Бій біля «{0}»!"
+msgstr "Battle at “{0}”!"
+
+#: scripts/economy/EconomyHud.cs
+msgid "Будівництво стоїть: усі жителі зайняті — зніміть когось із роботи"
+msgstr "Building has stalled: everyone is busy — take someone off work"
+
+#: scripts/economy/EconomyHud.cs
+msgid "Торкніться землі — меню дій"
+msgstr "Touch the ground — actions menu"
+
+#: scripts/economy/EconomyHud.cs
+msgid "Бій біля «{0}»! Внизу — «Показати бій» і «Керувати»"
+msgstr "Battle at “{0}”! Below — “Show battle” and “Control”"
+
+#: scripts/economy/EconomyHud.cs
+msgid "Своїх воїнів у цьому бою вже немає"
+msgstr "None of your warriors are left in this battle"
+
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/ChaikaPanel.cs
+msgid "Чайка «{0}»"
+msgstr "Chaika “{0}”"
+
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/BuildPicker.cs
+msgid "Будувати"
+msgstr "Build"
+
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/TradePage.cs
+msgid "Торгівля"
+msgstr "Trade"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Купця немає — приїде близько {0:0}-го дня. Ринок дає торгувати будь-коли"
+msgstr "No merchant — he comes around day {0:0}. A market lets you trade any time"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Книга"
+msgstr "Book"
+
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/ArmyPanel.cs
+#: data/balance/economy.json
+msgid "Військо"
+msgstr "Army"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Меню дій"
+msgstr "Actions"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Будівництво: виберіть будівлю й натисніть ✓"
+msgstr "Building: pick a building and press ✓"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Купця немає — приїде близько {0:0}-го дня"
+msgstr "No merchant — he comes around day {0:0}"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Торгівля з купцем"
+msgstr "Trade with the merchant"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Пауза"
+msgstr "Pause"
+
+#: scripts/economy/EconomyHud.Popups.cs
+#: scripts/ui/MainMenu.cs
+#: scripts/ui/SettingsScreen.cs
+msgid "Налаштування"
+msgstr "Settings"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Вийти на карту України"
+msgstr "Back to the map of Ukraine"
+
+#: scripts/economy/EconomyHud.Popups.cs
+msgid "Вийти в головне меню"
+msgstr "Back to the main menu"
+
+#: scripts/economy/HappinessLog.cs
+#: scripts/ui/MoodNeeds.cs
+msgid "Погода"
+msgstr "Weather"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Безхатні"
+msgstr "Homeless"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Трапези вдома"
+msgstr "Meals at home"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Голод: їжі на складі немає"
+msgstr "Hunger: no food in store"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Одноманітна їжа: потрібна друга страва"
+msgstr "Same food every day: a second dish is wanted"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Вода з криниці"
+msgstr "Well water"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Немає криниці поруч хати"
+msgstr "No well near the khata"
+
+#: scripts/economy/HappinessLog.cs
+#: scripts/ui/MoodNeeds.cs
+msgid "Бої"
+msgstr "Battles"
+
+#: scripts/economy/HappinessLog.cs
+msgid "Захоплення словом"
+msgstr "Won by word"
+
+#: scripts/economy/Merchant.cs
+msgid "Купець більше не має цього товару"
+msgstr "The merchant has no more of this"
+
+#: scripts/economy/Merchant.cs
+msgid "Не вистачає золота"
+msgstr "Not enough gold"
+
+#: scripts/economy/Merchant.cs
+msgid "Немає де тримати: коням потрібна стайня"
+msgstr "Nowhere to keep it: horses need a stable"
+
+#: scripts/economy/Merchant.cs
+msgid "Склад повний"
+msgstr "Storehouse full"
+
+#: scripts/economy/Merchant.cs
+msgid "Купцеві це більше не потрібно"
+msgstr "The merchant needs no more of this"
+
+#: scripts/economy/Merchant.cs
+msgid "Немає на складі"
+msgstr "None in store"
+
+#: scripts/economy/ResourceType.cs
+msgid "Дерево"
+msgstr "Wood"
+
+#: scripts/economy/ResourceType.cs
+msgid "Камінь"
+msgstr "Stone"
+
+#: scripts/economy/ResourceType.cs
+msgid "Риба"
+msgstr "Fish"
+
+#: scripts/economy/ResourceType.cs
+msgid "Зерно"
+msgstr "Grain"
+
+#: scripts/economy/ResourceType.cs
+msgid "М'ясо"
+msgstr "Meat"
+
+#: scripts/economy/ResourceType.cs
+msgid "Борошно"
+msgstr "Flour"
+
+#: scripts/economy/ResourceType.cs
+msgid "Хліб"
+msgstr "Bread"
+
+#: scripts/economy/ResourceType.cs
+msgid "Залізо"
+msgstr "Iron"
+
+#: scripts/economy/ResourceType.cs
+msgid "Інструменти"
+msgstr "Tools"
+
+#: scripts/economy/ResourceType.cs
+msgid "Зброя"
+msgstr "Weapons"
+
+#: scripts/economy/ResourceType.cs
+msgid "Питний мед"
+msgstr "Mead"
+
+#: scripts/economy/ResourceType.cs
+msgid "Селітра"
+msgstr "Saltpetre"
+
+#: scripts/economy/ResourceType.cs
+msgid "Порох"
+msgstr "Gunpowder"
+
+#: scripts/economy/ResourceType.cs
+msgid "Гармата"
+msgstr "Cannon"
+
+#: scripts/economy/ResourceType.cs
+msgid "Кінь"
+msgstr "Horse"
+
+#: scripts/economy/ResourceType.cs
+msgid "Золото"
+msgstr "Gold"
+
+#: scripts/economy/Townie.cs
+msgid "Бунт!"
+msgstr "Riot!"
+
+#: scripts/economy/World.cs
+msgid "Кобзар переконав жовніра скласти зброю!"
+msgstr "A kobzar has talked a zhovnir into laying down his arms!"
+
+#: scripts/military/Battlefield.cs
+msgid "Стіни й вежі не захоплюють — їх руйнують гармаші. Атакуйте будівлю за ними"
+msgstr "Walls and towers are not captured — gunners knock them down. Attack the building behind them"
+
+#: scripts/military/Battlefield.cs
+msgid "Тут немає бою"
+msgstr "There is no battle here"
+
+#: scripts/military/Battlefield.cs
+msgid "Чайки туди не допливуть — поруч немає води"
+msgstr "Chaikas cannot sail there — no water nearby"
+
+#: scripts/military/Battlefield.cs
+msgid "Пішки туди не дійти — лише чайкою з десантом"
+msgstr "There is no way there on foot — only by chaika with a landing party"
+
+#: scripts/military/Battlefield.cs
+msgid "Немає вільних воїнів"
+msgstr "No free warriors"
+
+#: scripts/military/Battlefield.cs
+msgid "Корона б'є на сполох! Найнято захисників: {0}"
+msgstr "The Crown sounds the alarm! Defenders hired: {0}"
+
+#: scripts/military/Battlefield.Transport.cs
+msgid "Чайка не стоїть — посадите, коли вона стане біля берега"
+msgstr "The chaika is under way — seat them once she stands by the bank"
+
+#: scripts/military/Battlefield.Transport.cs
+#: scripts/ui/ChaikaPanel.cs
+msgid "Вершники в чайку не сідають — кінь не влізе"
+msgstr "Riders don’t board a chaika — the horse won’t fit"
+
+#: scripts/military/Battlefield.Transport.cs
+msgid "На чайці немає місця"
+msgstr "No room on the chaika"
+
+#: scripts/military/Battlefield.Transport.cs
+msgid "Вільних немає: {0}"
+msgstr "None free: {0}"
+
+#: scripts/military/Battlefield.Transport.cs
+msgid "До чайки не підійти з берега"
+msgstr "The chaika can’t be reached from the bank"
+
+#: scripts/military/Battlefield.Transport.cs
+msgid "Чайка {0}"
+msgstr "Chaika {0}"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Чайка «{0}» туди не допливе — поруч немає води"
+msgstr "Chaika “{0}” can’t sail there — no water nearby"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "{0} не може дійти до чайки «{1}»"
+msgstr "{0} can’t reach chaika “{1}”"
+
+#: scripts/military/Battlefield.Voyage.cs
+#: scripts/military/LocalControl.cs
+msgid "На чайці немає десанту"
+msgstr "No landing party aboard"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Висаджувати можна лише в бою"
+msgstr "You can land them only in battle"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Бій скінчився — десант сідає на борт"
+msgstr "The battle is over — the landing party goes back aboard"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Підпливіть ближче до берега"
+msgstr "Sail closer to the bank"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Чайка «{0}» висаджує десант: {1}"
+msgstr "Chaika “{0}” is landing her party: {1}"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Чайка «{0}» повернулася, на борту: {1}"
+msgstr "Chaika “{0}” is back, aboard: {1}"
+
+#: scripts/military/Battlefield.Voyage.cs
+msgid "Чайка «{0}» затонула разом із десантом: загинуло {1}"
+msgstr "Chaika “{0}” went down with her landing party: {1} lost"
+
+#: scripts/military/KingsHost.cs
+msgid "Гонець: завтра на нас іде велике коронне військо! Бережіть ринок, кузні, ферми, пекарні й табори"
+msgstr "A messenger: tomorrow a great Crown army marches on us! Guard the market, forges, farms, bakeries and camps"
+
+#: scripts/military/KingsHost.cs
+msgid "Велике коронне військо іде на нас! {0} воїнів — на {1}"
+msgstr "A great Crown army is marching on us! {0} soldiers — against {1}"
+
+#: scripts/military/KingsHost.cs
+msgid "Коронне військо пішло з наших земель"
+msgstr "The Crown army has left our lands"
+
+#: scripts/military/LocalControl.cs
+msgid "Морок"
+msgstr "Mirk"
+
+#: scripts/military/RoyalAi.cs
+msgid "На нас напали! На «{0}» ідуть: {1}"
+msgstr "We are attacked! Marching on “{0}”: {1}"
+
+#: scripts/net/NetBuild.cs
+msgid "Ваша версія гри {0} не збігається з версією хоста {1}. Оновіть гру, щоб версія на всіх пристроях була та сама"
+msgstr "Your game version {0} doesn’t match the host’s version {1}. Update the game so that every device has the same version"
+
+#: scripts/net/NetBuild.cs
+msgid "Версія гри та сама, але дані гри інші, ніж у хоста ({0} і {1}). Поставте на всі пристрої ту саму збірку гри"
+msgstr "The game version is the same, but the game data differs from the host’s ({0} and {1}). Install the same build of the game on every device"
+
+#: scripts/net/NetHandshake.cs
+msgid "Хост не відповів на перевірку версії гри. Можливо, у хоста стара версія — оновіть гру на всіх пристроях"
+msgstr "The host didn’t answer the game version check. The host may have an old version — update the game on every device"
+
+#: scripts/net/NetSession.cs
+msgid "Не вдалося під'єднатися до гри"
+msgstr "Could not join the game"
+
+#: scripts/net/NetSession.cs
+msgid "Хост вийшов — гру закінчено"
+msgstr "The host has left — the game is over"
+
+#: scripts/net/NetSession.cs
+msgid "Не вдалося створити гру: {0}"
+msgstr "Could not create a game: {0}"
+
+#: scripts/net/NetSession.cs
+msgid "Не вдалося під'єднатися: {0}"
+msgstr "Could not connect: {0}"
+
+#: scripts/net/NetSession.cs
+msgid "Штучний"
+msgstr "AI"
+
+#: scripts/net/NetSession.cs
+msgid "Копії гри на пристроях розійшлися (хід {0}): кожен бачить своє. Краще почати гру заново"
+msgstr "The game copies on the devices have drifted apart (turn {0}): each one now shows a different game. Better start over"
+
+#: scripts/ui/Advisor.cs
+msgid "Згорнути"
+msgstr "Fold away"
+
+#: scripts/ui/Advisor.cs
+#: scripts/ui/ArmyPanel.cs
+msgid "Показати"
+msgstr "Show"
+
+#: scripts/ui/Advisor.cs
+msgid "Добре"
+msgstr "Good"
+
+#: scripts/ui/Advisor.cs
+msgid "Зрозуміло"
+msgstr "Understood"
+
+#: scripts/ui/Advisor.cs
+msgid "Далі"
+msgstr "Next"
+
+#: scripts/ui/ArmyPanel.cs
+msgid "Воїнів немає. Табір навчає козаків, гармашів і вершників; Корчма — кобзарів; Верф будує чайки."
+msgstr "No warriors. The Camp trains Cossacks, gunners and riders; the Korchma — kobzars; the Shipyard builds chaikas."
+
+#: scripts/ui/ArmyPanel.cs
+msgid "{0}\nвільні {1}"
+msgstr "{0}\nfree {1}"
+
+#: scripts/ui/ArmyPanel.cs
+msgid "Ворогів у цих краях немає."
+msgstr "No foes in these parts."
+
+#: scripts/ui/ArmyPanel.cs
+msgid "Шляхту вигнано — застав більше немає!"
+msgstr "The szlachta is driven out — no outposts left!"
+
+#: scripts/ui/ArmyPanel.cs
+msgid "Корона: воїнів {0}, застав {1}. Наступний напад — близько {2:0}-го дня."
+msgstr "The Crown: {0} warriors, {1} outposts. Next attack around day {2:0}."
+
+#: scripts/ui/ArmyPanel.cs
+msgid "{0} · захисників поруч {1}"
+msgstr "{0} · defenders nearby {1}"
+
+#: scripts/ui/ArmyPanel.cs
+msgid "Напасти"
+msgstr "Attack"
+
+#: scripts/ui/BookPanel.cs
+msgid "Цілі"
+msgstr "Orders"
+
+#: scripts/ui/BookPanel.cs
+#: scripts/ui/BuildingPanel.cs
+msgid "Настрій"
+msgstr "Spirits"
+
+#: scripts/ui/BookPanel.cs
+#: scripts/ui/BuildingPanel.cs
+#: data/balance/economy.json
+msgid "Склад"
+msgstr "Stores"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Що робить"
+msgstr "What it does"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Знести"
+msgstr "Tear down"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Покращити"
+msgstr "Upgrade"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Захист"
+msgstr "Defence"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Покращення йде"
+msgstr "Upgrading"
+
+#: scripts/ui/BuildingPanel.cs
+#: scripts/ui/BuildPicker.cs
+msgid "Будівництво"
+msgstr "Building"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Споруда"
+msgstr "Structure"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Напад"
+msgstr "Attack"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Місто"
+msgstr "Town"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Робота"
+msgstr "Work"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Коні"
+msgstr "Horses"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Покращення"
+msgstr "Upgrade"
+
+#: scripts/ui/BuildingPanel.cs
+msgid "Знести? Матеріали не повернуться. Натисніть ще раз"
+msgstr "Tear it down? The materials won’t come back. Press again"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Ніхто не працює — додайте працівника (+)"
+msgstr "Nobody works here — add a worker (+)"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Стоїть: {0}"
+msgstr "Idle: {0}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Працює"
+msgstr "Working"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Вільних жителів немає — збудуйте хату"
+msgstr "No free townsfolk — build a khata"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Що робити:"
+msgstr "What to make:"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "мешканців {0} з {1}"
+msgstr "{0} of {1} dwellers"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Господинь {0}: носять їжу й воду в хату. Хата сама заселяється"
+msgstr "Housewives {0}: they carry food and water home. The khata fills by itself"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "залога {0} з {1}"
+msgstr "garrison {0} of {1}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Залога повна: нових воїнів не навчають, поки хтось не піде в бій"
+msgstr "Garrison full: no new warriors are trained until someone marches off"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Хто що робить:"
+msgstr "Who does what:"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "вільно"
+msgstr "free"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Червоне — цього на складі менше, ніж треба на один раз"
+msgstr "Red — less of it in store than one round needs"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "коней {0} з {1}"
+msgstr "{0} of {1} horses"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Криниця поруч є"
+msgstr "A well nearby"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Немає криниці поруч — коні без води тікають"
+msgstr "No well nearby — thirsty horses bolt"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Зерна немає — голодні коні тікають"
+msgstr "No grain — hungry horses bolt"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Зерна досить"
+msgstr "Grain enough"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Зерна на {0} день"
+msgid_plural "Зерна на {0} дні"
+msgstr[0] "Grain for {0} day"
+msgstr[1] "Grain for {0} days"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Конюхи ловлять диких коней у полі; коня можна й купити в купця"
+msgstr "Grooms catch wild horses in the steppe; you can also buy one from the merchant"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "жителі"
+msgstr "townsfolk"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "господині"
+msgstr "housewives"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "без роботи"
+msgstr "idle"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "без хати"
+msgstr "homeless"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "бунтують"
+msgstr "rioting"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "воїни"
+msgstr "warriors"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "кобзарі"
+msgstr "kobzars"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "чайки"
+msgstr "chaikas"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "захоплено"
+msgstr "captured"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Рівень науки {0}"
+msgstr "Learning level {0}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Рівень науки {0} → {1}"
+msgstr "Learning level {0} → {1}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Наука на найвищому рівні — відкрито все"
+msgstr "Learning at its peak — all is unlocked"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Більше науки в цій місії не відкрити: межа — рівень {0}. Вона росте з кожним звільненим регіоном"
+msgstr "No more learning in this mission: the limit is level {0}. It rises with every freed region"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Рівень {0} відкриє: {1}"
+msgstr "Level {0} will unlock: {1}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Наступний рівень: {0}"
+msgstr "Next level: {0}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Ціна:"
+msgstr "Price:"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Покращити до «{0}»"
+msgstr "Upgrade to “{0}”"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Покращення — це знову будівництво: працівники на цей час звільняються"
+msgstr "An upgrade is building anew: the workers are let go meanwhile"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Матеріали на майданчику: {0} з {1}"
+msgstr "Materials on site: {0} of {1}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Будівельників немає: усі жителі зайняті. Зніміть когось із іншої роботи"
+msgstr "No builders: everyone is busy. Take someone off other work"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Будівельники носять матеріали зі складу, потім будують"
+msgstr "Builders carry materials from the stores, then build"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "{0} з {1:0}"
+msgstr "{0} of {1:0}"
+
+#: scripts/ui/BuildingPanel.Sections.cs
+msgid "Коронна споруда. Її руйнують гармаші: пошліть загін на будівлю за нею"
+msgstr "A Crown structure. Gunners knock it down: send a band at the building behind it"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Іде бій: наших {0}, коронних {1}"
+msgstr "Battle on: ours {0}, the Crown’s {1}"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid " · облога {0}%"
+msgstr " · siege {0}%"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Захисників поруч: {0}. Без захисників будівлю беруть облогою; кобзарі — словом"
+msgstr "Defenders nearby: {0}. Undefended buildings fall to a siege; kobzars take them by word"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Захисників немає, але застава поруч б'є на сполох: на збройний загін найме воїнів ({0}). Самі кобзарі беруть словом без бою"
+msgstr "No defenders, but the outpost nearby will sound the alarm and hire warriors ({0}) against an armed party. Kobzars alone take it by word without a fight"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Захисників немає — будівлю можна взяти облогою або переконати кобзарями"
+msgstr "No defenders — take it by siege or win it over with kobzars"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "{0}: {1} з {2}"
+msgstr "{0}: {1} of {2}"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Чайка «{0}»: {1} з 1"
+msgstr "Chaika “{0}”: {1} of 1"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Вільних воїнів немає. Навчіть козаків у Таборі або кобзарів у Корчмі"
+msgstr "No free warriors. Train Cossacks at the Camp or kobzars at the Korchma"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Чайка везе тих, хто на ній сидить, і висаджує біля цілі. Посадити — торкніться чайки"
+msgstr "A chaika carries whoever sits in her and lands them by the target. To seat them, touch the chaika"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Атакувати"
+msgstr "Charge!"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "Захистити"
+msgstr "Defend"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "порожня — лише стріляє"
+msgstr "empty — only fires"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "на борту: {0}"
+msgstr "aboard: {0}"
+
+#: scripts/ui/BuildingPanel.Send.cs
+msgid "ще йдуть сідати: {0} (підуть пішки)"
+msgstr "still boarding: {0} (they’ll go on foot)"
+
+#: scripts/ui/BuildPicker.cs
+msgid "Зараз нічого не можна збудувати: покращте Ратушу або розвивайте науку"
+msgstr "Nothing can be built now: raise the Rada Hall or advance learning"
+
+#: scripts/ui/BuildPicker.cs
+msgid "безкоштовно"
+msgstr "free"
+
+#: scripts/ui/BuildPicker.cs
+msgid "Збудовано {0} з {1}"
+msgstr "Built {0} of {1}"
+
+#: scripts/ui/BuildPicker.cs
+msgid "Збудовано {0}"
+msgstr "Built {0}"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Висадити всіх"
+msgstr "Land them all"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Готово"
+msgstr "Done"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Висадити"
+msgstr "Land"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Посадити"
+msgstr "Seat"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Місць: {0} з {1}"
+msgstr "Seats: {0} of {1}"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "У поході — десант не чіпаємо, поки чайка не повернеться"
+msgstr "On a raid — the landing party stays put till the chaika is back"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Чайка пливе — посадите, коли стане біля берега"
+msgstr "The chaika is sailing — seat them once she stands by the bank"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Ідуть до чайки й сідають: {0}"
+msgstr "Going to the chaika to board: {0}"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Порожня. Посадіть воїнів — чайка повезе їх у напад і висадить біля цілі"
+msgstr "Empty. Seat some warriors — the chaika will carry them to battle and land them by the target"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "Стоїть біля берега. У напад піде з тими, хто на борту"
+msgstr "Moored by the bank. She sails to battle with whoever is aboard"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "{0} (з гарматою — {3} місця): на чайці {1} · вільних {2}"
+msgstr "{0} (with a cannon — {3} seats): aboard {1} · free {2}"
+
+#: scripts/ui/ChaikaPanel.cs
+msgid "{0}: на чайці {1} · вільних {2}"
+msgstr "{0}: aboard {1} · free {2}"
+
+#: scripts/ui/ConfirmDialog.cs
+msgid "Скасувати"
+msgstr "Cancel"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Розмір карти"
+msgstr "Map size"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Складність ворога"
+msgstr "Enemy strength"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Правила"
+msgstr "Rules"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Мала"
+msgstr "Small"
+
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/SettingsScreen.cs
+msgid "Середня"
+msgstr "Medium"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Велика"
+msgstr "Large"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Легка"
+msgstr "Easy"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Звичайна"
+msgstr "Normal"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Важка"
+msgstr "Hard"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Суперники"
+msgstr "Rivals"
+
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/NetLobby.cs
+msgid "Немає"
+msgstr "None"
+
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/NetLobby.cs
+msgid "Корона на карті"
+msgstr "The Crown on the map"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Необмежене будівництво"
+msgstr "Unlimited building"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Великі бої"
+msgstr "Great battles"
+
+#: scripts/ui/FreePlaySetup.cs
+#: scripts/ui/MainMenu.cs
+#: scripts/ui/NetLobby.cs
+msgid "Назад"
+msgstr "Back"
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Карта {0} × {0} клітинок."
+msgstr "Map {0} × {0} tiles."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Корона нападає рідше й меншими загонами."
+msgstr "The Crown attacks seldom and in small bands."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Корона нападає раніше, частіше й більшими загонами."
+msgstr "The Crown attacks sooner, more often and in bigger bands."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Корона — як у кампанії."
+msgstr "The Crown — as in the campaign."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Протистояння: {0} штучний суперник — своє козацьке місто на тій самій карті. Візьміть його Ратушу."
+msgid_plural "Протистояння: {0} штучні суперники — кожен своє козацьке місто на тій самій карті. Візьміть їхні Ратуші."
+msgstr[0] "Rivalry: {0} AI rival — a Cossack town of its own on the same map. Take its Rada Hall."
+msgstr[1] "Rivalry: {0} AI rivals — each with a Cossack town of its own on the same map. Take their Rada Halls."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Будівель кожного виду — скільки завгодно (Ратуша одна)."
+msgstr "Any number of every building (one Rada Hall)."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Скільки будівель можна мати, залежить від рівня Ратуші."
+msgstr "How many buildings you may have depends on the Rada Hall’s level."
+
+#: scripts/ui/FreePlaySetup.cs
+msgid "Вибух і куля не розбирають, хто свій."
+msgstr "Shells and bullets don’t ask who is a friend."
+
+#: scripts/ui/LoadingScreen.cs
+msgid "Завантаження…"
+msgstr "Loading…"
+
+#: scripts/ui/LoadingScreen.cs
+msgid "Чекаємо інших гравців…"
+msgstr "Waiting for other players…"
+
+#: scripts/ui/MainMenu.cs
+msgid "Вихід"
+msgstr "Quit"
+
+#: scripts/ui/MainMenu.cs
+msgid "Про гру"
+msgstr "Info"
+
+#: scripts/ui/MainMenu.cs
+msgid "Держава Козаків"
+msgstr "Kingdom of Cossacks"
+
+#: scripts/ui/MainMenu.cs
+msgid "{0}, день {1}"
+msgstr "{0}, day {1}"
+
+#: scripts/ui/MainMenu.cs
+msgid "Кампанія"
+msgstr "Campaign"
+
+#: scripts/ui/MainMenu.cs
+#: scripts/ui/NetLobby.cs
+msgid "Мережева гра"
+msgstr "Network game"
+
+#: scripts/ui/MainMenu.cs
+msgid "Прототип бою"
+msgstr "Battle prototype"
+
+#: scripts/ui/MainMenu.cs
+msgid "Тестові карти"
+msgstr "Test maps"
+
+#: scripts/ui/MainMenu.cs
+#: scripts/ui/NetLobby.cs
+msgid "Тестова мережева гра"
+msgstr "Test network game"
+
+#: scripts/ui/MainMenu.cs
+msgid "Значки"
+msgstr "Icons"
+
+#: scripts/ui/MainMenu.cs
+msgid "Вітрина моделей"
+msgstr "Model showcase"
+
+#: scripts/ui/MainMenu.cs
+msgid "1648 рік. Україна повстає проти Корони, а ви — козацький сотник."
+msgstr "1648. Ukraine rises against the Crown — and you are a Cossack Sotnyk."
+
+#: scripts/ui/MainMenu.cs
+msgid "Зведіть місто від першої хати до Гетьманського двору: годуйте людей, дбайте про їхній настрій, торгуйте з купцями. Коли рушить коронне військо, ведіть козаків у бій — або візьміть одного воїна під своє керування й бийтеся з шаблею в руці. Десять місій від Січі до Києва, вільна гра проти суперників і гра з друзями через Wi-Fi."
+msgstr "Raise a town from the first khata to the Hetman’s Court: feed your people, keep their spirits up, trade with merchants. When the Crown host marches, lead your Cossacks into battle — or take command of a single warrior and fight sabre in hand. Ten missions from the Sich to Kyiv, free play against rivals, and games with friends over Wi-Fi."
+
+#: scripts/ui/MainMenu.cs
+msgid "Ліцензії"
+msgstr "Licences"
+
+#: scripts/ui/MainMenu.cs
+msgid "Значки: game-icons.net, CC BY 3.0 — Lorc, Delapouite, Skoll, Sbed."
+msgstr "Icons: game-icons.net, CC BY 3.0 — Lorc, Delapouite, Skoll, Sbed."
+
+#: scripts/ui/MainMenu.cs
+msgid "Шрифти Rubik і Kurale — SIL Open Font License 1.1."
+msgstr "Fonts Rubik and Kurale — SIL Open Font License 1.1."
+
+#: scripts/ui/MainMenu.cs
+msgid "Набори моделей KayKit (Kay Lousberg) і скелет коня Quaternius — CC0."
+msgstr "KayKit model packs (Kay Lousberg) and the Quaternius horse rig — CC0."
+
+#: scripts/ui/MainMenu.cs
+msgid "Рушій Godot Engine і платформа .NET — ліцензія MIT."
+msgstr "Godot Engine and the .NET platform — MIT licence."
+
+#: scripts/ui/MainMenu.cs
+msgid "Складники Godot та їхні ліцензії:"
+msgstr "Godot components and their licences:"
+
+#: scripts/ui/MainMenu.cs
+msgid "Значки (game-icons.net, CC BY 3.0)"
+msgstr "Icons (game-icons.net, CC BY 3.0)"
+
+#: scripts/ui/MoodNeedCard.cs
+msgid "за останню добу"
+msgstr "over the last day"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Їжі немає — потрібні риба, м'ясо або хліб"
+msgstr "No food — fish, meat or bread is needed"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "трапеза вдома {0} · їжі немає {1}"
+msgstr "meal at home {0} · no food {1}"
+
+#: scripts/ui/MoodNeeds.cs
+#: data/balance/economy.json
+msgid "Їжа"
+msgstr "Food"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Хат ще немає"
+msgstr "No khatas yet"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Усі хати біля криниці"
+msgstr "Every khata is by a well"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Хат без криниці поруч: {0}. Поставте криницю ближче"
+msgstr "Khatas with no well nearby: {0}. Put a well closer"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "відро води {0} · без криниці {1}"
+msgstr "a bucket of water {0} · no well {1}"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Вода"
+msgstr "Water"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Усі мають дах над головою"
+msgstr "Everyone has a roof overhead"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Безхатні: {0}. До {1}-го дня настрій від цього не падає — збудуйте хату"
+msgstr "Homeless: {0}. Until day {1} this does not hurt the mood — build a khata"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Безхатні: {0} (щодня {1:+0;−0}). Збудуйте хату"
+msgstr "Homeless: {0} ({1:+0;−0} a day). Build a khata"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "щодня {0} за кожного безхатнього"
+msgstr "{0} a day for each homeless soul"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Житло"
+msgstr "Housing"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Дощ — минеться"
+msgstr "Rain — it will pass"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Буря — минеться"
+msgstr "Storm — it will pass"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Сонячно"
+msgstr "Sunny"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "щодня: сонце {0} · дощ {1} · буря {2}"
+msgstr "a day: sun {0} · rain {1} · storm {2}"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Іде бій"
+msgstr "A battle is on"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Нещодавно бились"
+msgstr "Fought lately"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Спокійно"
+msgstr "Peaceful"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "убитий ворог {0} · загиблий козак {1}"
+msgstr "foe slain {0} · Cossack fallen {1}"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Словом узято {0} будівлю"
+msgid_plural "Словом узято {0} будівлі"
+msgstr[0] "{0} building taken by word"
+msgstr[1] "{0} buildings taken by word"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Кобзарі ще не захоплювали"
+msgstr "The kobzars have taken nothing yet"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "будівля, взята словом, {0}"
+msgstr "a building taken by word {0}"
+
+#: scripts/ui/MoodNeeds.cs
+msgid "Слово кобзарів"
+msgstr "The kobzars’ word"
+
+#: scripts/ui/MoodPage.cs
+msgid "Козаки задоволені"
+msgstr "The Cossacks are content"
+
+#: scripts/ui/MoodPage.cs
+msgid "Спокійно — усі працюють"
+msgstr "Calm — everyone works"
+
+#: scripts/ui/MoodPage.cs
+msgid "Невдоволення: дехто кидає роботу"
+msgstr "Grumbling: some are downing tools"
+
+#: scripts/ui/MoodPage.cs
+msgid "поріг бунту"
+msgstr "riot threshold"
+
+#: scripts/ui/MoodPage.cs
+msgid "Нижче {0} жителі кидають роботу — що нижче, то частіше. Від {0} працюють спокійно."
+msgstr "Below {0} townsfolk down tools — the lower, the more often. From {0} up they work in peace."
+
+#: scripts/ui/MoodPage.cs
+msgid "за добу"
+msgstr "a day"
+
+#: scripts/ui/MoodPage.cs
+msgid "бунтують: {0}"
+msgstr "rioting: {0}"
+
+#: scripts/ui/NetLobby.cs
+msgid "IP хоста, напр. 192.168.0.5"
+msgstr "Host IP, e.g. 192.168.0.5"
+
+#: scripts/ui/NetLobby.cs
+msgid "Створити гру"
+msgstr "Host a game"
+
+#: scripts/ui/NetLobby.cs
+msgid "Ігри в цій мережі Wi-Fi"
+msgstr "Games on this Wi-Fi"
+
+#: scripts/ui/NetLobby.cs
+msgid "Приєднатися"
+msgstr "Join"
+
+#: scripts/ui/NetLobby.cs
+msgid "Гравці"
+msgstr "Players"
+
+#: scripts/ui/NetLobby.cs
+msgid "Штучні гравці"
+msgstr "AI players"
+
+#: scripts/ui/NetLobby.cs
+msgid "Введіть IP хоста або оберіть гру зі списку"
+msgstr "Enter the host’s IP or pick a game from the list"
+
+#: scripts/ui/NetLobby.cs
+msgid "Під'єднуємось до {0}…"
+msgstr "Connecting to {0}…"
+
+#: scripts/ui/NetLobby.cs
+msgid "Під'єднайте всі пристрої до однієї мережі Wi-Fi. Можна й без роутера: один телефон роздає точку доступу, інші під'єднуються до неї. Гостьова Wi-Fi (кафе, готель) часто не пускає пристрої одне до одного."
+msgstr "Put every device on the same Wi-Fi. You can do without a router: one phone shares a hotspot, the others join it. Guest Wi-Fi (cafés, hotels) often keeps devices from seeing each other."
+
+#: scripts/ui/NetLobby.cs
+msgid "На одному пристрої натисніть «Створити гру» — він стане хостом. Карту й складність хост обирає заздалегідь на сторінці «Вільна гра»."
+msgstr "On one device press “Host a game” — it becomes the host. The host picks the map and difficulty beforehand on the “Free play” page."
+
+#: scripts/ui/NetLobby.cs
+msgid "На інших пристроях відкрийте «Мережева гра» й зачекайте кілька секунд: гра хоста з'явиться в списку — торкніться її."
+msgstr "On the other devices open “Network game” and wait a few seconds: the host’s game appears in the list — touch it."
+
+#: scripts/ui/NetLobby.cs
+msgid "Немає в списку? Хост бачить у себе вгорі свою адресу (наприклад, 192.168.0.5) — введіть її в поле внизу й натисніть «Приєднатися»."
+msgstr "Not in the list? The host sees their address at the top (say, 192.168.0.5) — type it in the field below and press “Join”."
+
+#: scripts/ui/NetLobby.cs
+msgid "Коли всі в лобі, хост за бажанням додає штучних гравців і Корону й натискає «Почати»."
+msgstr "Once everyone is in the lobby, the host may add AI players and the Crown, then presses “Begin”."
+
+#: scripts/ui/NetLobby.cs
+msgid "Якщо хост — ПК:"
+msgstr "If the host is a PC:"
+
+#: scripts/ui/NetLobby.cs
+msgid "коли Windows спитає, чи дозволити грі доступ до мережі, — натисніть «Дозволити». Не допомогло — створіть гру на телефоні, а ПК хай приєднується."
+msgstr "when Windows asks whether to let the game onto the network, press “Allow”. Still no luck — host the game on a phone and let the PC join."
+
+#: scripts/ui/NetLobby.cs
+msgid "Під час гри:"
+msgstr "During the game:"
+
+#: scripts/ui/NetLobby.cs
+msgid "хост не виходить — без нього гра закінчиться для всіх. Збережень у мережевій грі поки немає."
+msgstr "the host must not leave — without them the game ends for everyone. Network games can’t be saved yet."
+
+#: scripts/ui/NetLobby.cs
+msgid "Інша версія гри: {0}"
+msgstr "Different game version: {0}"
+
+#: scripts/ui/NetLobby.cs
+msgid "Інші дані гри"
+msgstr "Different game data"
+
+#: scripts/ui/NetLobby.cs
+msgid "Як грати разом?"
+msgstr "How to play together?"
+
+#: scripts/ui/NetLobby.cs
+msgid "Шукаємо… Хост має бути в тій самій мережі Wi-Fi."
+msgstr "Searching… The host must be on the same Wi-Fi."
+
+#: scripts/ui/NetLobby.cs
+msgid "{0} — гравців: {1} ({2})"
+msgstr "{0} — players: {1} ({2})"
+
+#: scripts/ui/NetLobby.cs
+msgid "Штучний гравець"
+msgstr "AI player"
+
+#: scripts/ui/NetLobby.cs
+msgid "Ви — хост. Інші бачать гру в списку або вводять ваш IP: {0}. Карта й складність — зі сторінки «Вільна гра»."
+msgstr "You are the host. Others see the game in the list or type your IP: {0}. Map and difficulty come from the “Free play” page."
+
+#: scripts/ui/NetLobby.cs
+msgid "Чекаємо, поки хост почне гру…"
+msgstr "Waiting for the host to begin…"
+
+#: scripts/ui/Recipes.cs
+msgid "вода"
+msgstr "water"
+
+#: scripts/ui/Recipes.cs
+msgid "Дає:"
+msgstr "Yields:"
+
+#: scripts/ui/Recipes.cs
+msgid "{0} науки"
+msgstr "{0} learning"
+
+#: scripts/ui/Recipes.cs
+msgid "ліс поруч"
+msgstr "forest nearby"
+
+#: scripts/ui/Recipes.cs
+msgid "своє поле"
+msgstr "its own field"
+
+#: scripts/ui/Recipes.cs
+msgid "ловля в полі, шанс {0:0} % на день"
+msgstr "catching in the steppe, {0:0} % a day"
+
+#: scripts/ui/Recipes.cs
+msgid "праця"
+msgstr "labour"
+
+#: scripts/ui/Recipes.cs
+msgid "Кобзар підсилює своїх воїнів довкола себе (до {0:0} м): +{1:0} % до удару й +{2:0} % до здоров'я"
+msgstr "The Kobzar heartens his own warriors around him (within {0:0} m): +{1:0} % to their strikes and +{2:0} % to their health"
+
+#: scripts/ui/Recipes.cs
+msgid "Воду беруть: {0}. Пиття: +{1:0} до настрою"
+msgstr "Water goes to: {0}. Drinking: +{1:0} to spirits"
+
+#: scripts/ui/Recipes.cs
+msgid "Воду беруть: {0}. Без криниці поруч хат настрій падає"
+msgstr "Water goes to: {0}. Without a well near the khatas spirits sink"
+
+#: scripts/ui/Recipes.cs
+msgid "Торгувати можна будь-коли, не чекаючи купця"
+msgstr "Trade any time, no need to wait for the merchant"
+
+#: scripts/ui/Recipes.cs
+msgid "Серце міста й склад. Вищий рівень — більше будівель"
+msgstr "The heart of the town and its store. A higher level allows more buildings"
+
+#: scripts/ui/Recipes.cs
+msgid "Купець привозить і купує в {0:0.#} раза більше"
+msgstr "The merchant brings and buys {0:0.#} times as much"
+
+#: scripts/ui/Recipes.cs
+msgid "Повна корчма (усі кобзарі вдома, усі працівники на місці) з шансом {0:0} % на день варить {1} меду"
+msgstr "A full korchma (every kobzar at home, every worker in place) brews {1} mead with a {0:0} % chance a day"
+
+#: scripts/ui/Recipes.cs
+msgid "Житло: {0} працівник"
+msgid_plural "Житло: {0} працівники"
+msgstr[0] "Housing: {0} worker"
+msgstr[1] "Housing: {0} workers"
+
+#: scripts/ui/Recipes.cs
+msgid "і {0} господиня, що носить їжу й воду"
+msgid_plural "і {0} господині, що носять їжу й воду"
+msgstr[0] "and {0} housewife who carries food and water"
+msgstr[1] "and {0} housewives who carry food and water"
+
+#: scripts/ui/Recipes.cs
+msgid "Їдять: "
+msgstr "They eat: "
+
+#: scripts/ui/Recipes.cs
+msgid "{0} ({1:+0;-0;0} до настрою)"
+msgstr "{0} ({1:+0;-0;0} to spirits)"
+
+#: scripts/ui/Recipes.cs
+msgid "Місця на {0} коней; інші склади коней не беруть. Щодня кожному коневі — зерно й криниця поруч, інакше кінь може втекти"
+msgstr "Room for {0} horses; no other store takes horses. Every day each horse needs grain and a well nearby, or it may bolt"
+
+#: scripts/ui/Recipes.cs
+msgid "Склад лише для одного товару: {0}"
+msgstr "A store for one good only: {0}"
+
+#: scripts/ui/Recipes.cs
+msgid "+{0} до місткості складу"
+msgstr "+{0} to storage"
+
+#: scripts/ui/Recipes.cs
+msgid "Залога: до {0} воїнів"
+msgstr "Garrison: up to {0} warriors"
+
+#: scripts/ui/Recipes.cs
+msgid "Сама стріляє по ворогах на {0:0} м"
+msgstr "Fires at foes by itself out to {0:0} m"
+
+#: scripts/ui/Recipes.cs
+msgid "Пропускає своїх, зупиняє чужих"
+msgstr "Lets our own through, stops strangers"
+
+#: scripts/ui/Recipes.cs
+msgid "Перекриває прохід усім"
+msgstr "Blocks the way for all"
+
+#: scripts/ui/Recipes.cs
+msgid "Міцність {0:0}"
+msgstr "Strength {0:0}"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Звук"
+msgstr "Sound"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Гра"
+msgstr "Game"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Графіка"
+msgstr "Graphics"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Гучність музики"
+msgstr "Music volume"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Гучність звуків"
+msgstr "Sound volume"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Музика"
+msgstr "Music"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Порадниця Ганна: підказки й навчання"
+msgstr "Advisor Hanna: hints and teaching"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Дуже низька"
+msgstr "Very low"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Низька"
+msgstr "Low"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Висока"
+msgstr "High"
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Як низька, а ще: 3D менш чітке, лісу вдвічі менше, далекі ліс, каміння й люди не малюються. Для дуже слабких телефонів: гра на них іде швидше. Ліс рідшає з наступної гри."
+msgstr "Like low, plus: blurrier 3D, half the forest, distant forest, rocks and people are not drawn. For very weak phones: the game runs faster on them. The forest thins out from the next game."
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Без тіней, трави й квітів, люди рухаються менш плавно, 3D трохи менш чітке. Для слабких телефонів."
+msgstr "No shadows, grass or flowers, people move less smoothly, 3D a touch less crisp. For modest phones."
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Плавні анімації й гладкі краї, але без тіней, трави й квітів."
+msgstr "Smooth animation and clean edges, but no shadows, grass or flowers."
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Усе: тіні, трава й квіти, плавні анімації, повна чіткість, гладкі краї."
+msgstr "Everything: shadows, grass and flowers, smooth animation, full sharpness, clean edges."
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Типова для цього пристрою."
+msgstr "The usual for this device."
+
+#: scripts/ui/SettingsScreen.cs
+msgid "Діє одразу."
+msgstr "Takes effect at once."
+
+#: scripts/ui/StockPage.cs
+msgid "Інше"
+msgstr "Other"
+
+#: scripts/ui/StockPage.cs
+msgid "до {1} кожного товару · {0} склад"
+msgid_plural "до {1} кожного товару · {0} склади"
+msgstr[0] "up to {1} of each good · {0} store"
+msgstr[1] "up to {1} of each good · {0} stores"
+
+#: scripts/ui/StockPage.cs
+msgid "Червоне — склад повний: зайве нікуди класти. Збудуйте комору або продайте купцеві"
+msgstr "Red — the store is full: nowhere to put the surplus. Build a storehouse or sell to the merchant"
+
+#: scripts/ui/TouchControls.cs
+msgid "Висадка"
+msgstr "Land"
+
+#: scripts/ui/TouchControls.cs
+msgid "Очі"
+msgstr "Eyes"
+
+#: scripts/ui/TradePage.cs
+msgid "Ціна однакова на купівлю й продаж. Купець поповнює запас з кожним приїздом"
+msgstr "Buying and selling cost the same. The merchant restocks with every visit"
+
+#: scripts/ui/TradePanel.cs
+msgid "Купець у місті до {0:0}-го дня"
+msgstr "The merchant is in town until day {0:0}"
+
+#: scripts/ui/TradePanel.cs
+msgid "Ринок порожній: купець ще не привіз товару. Приїде близько {0:0}-го дня"
+msgstr "The market is bare: the merchant hasn’t brought goods yet. He comes around day {0:0}"
+
+#: scripts/ui/TradePanel.cs
+msgid "Ринок: торгуємо тим, що лишилося від купця"
+msgstr "Market: trading what the merchant left behind"
+
+#: scripts/ui/TradePanel.cs
+msgid "Обсяг торгівлі ×{0:0.0} — більше за вищу Ратушу й більші склади"
+msgstr "Trade volume ×{0:0.0} — more with a higher Rada Hall and bigger stores"
+
+#: scripts/ui/TradeRow.cs
+msgid "у нас {0}/{1}"
+msgstr "we have {0}/{1}"
+
+#: scripts/ui/TradeRow.cs
+msgid "Купити"
+msgstr "Buy"
+
+#: scripts/ui/TradeRow.cs
+msgid "Купити · {0}"
+msgstr "Buy · {0}"
+
+#: scripts/ui/TradeRow.cs
+msgid "Продати"
+msgstr "Sell"
+
+#: scripts/ui/TradeRow.cs
+msgid "Продати · {0}"
+msgstr "Sell · {0}"
+
+#: data/balance/economy.json
+msgid "Покрова"
+msgstr "Pokrova"
+
+#: data/balance/economy.json
+msgid "Святий Миколай"
+msgstr "Sviatyi Mykolai"
+
+#: data/balance/economy.json
+msgid "Ластівка"
+msgstr "Lastivka"
+
+#: data/balance/economy.json
+msgid "Мартин"
+msgstr "Martyn"
+
+#: data/balance/economy.json
+msgid "Сокіл"
+msgstr "Sokil"
+
+#: data/balance/economy.json
+msgid "Чорногуз"
+msgstr "Chornohuz"
+
+#: data/balance/economy.json
+msgid "Буревій"
+msgstr "Burevii"
+
+#: data/balance/economy.json
+msgid "Хвиля"
+msgstr "Khvylia"
+
+#: data/balance/economy.json
+msgid "Низовка"
+msgstr "Nyzovka"
+
+#: data/balance/economy.json
+msgid "Хортиця"
+msgstr "Khortytsia"
+
+#: data/balance/economy.json
+msgid "Дніпрянка"
+msgstr "Dniprianka"
+
+#: data/balance/economy.json
+msgid "Запорожанка"
+msgstr "Zaporozhanka"
+
+#: data/balance/economy.json
+msgid "Байда"
+msgstr "Baida"
+
+#: data/balance/economy.json
+msgid "Кішка"
+msgstr "Kishka"
+
+#: data/balance/economy.json
+msgid "Сагайдак"
+msgstr "Sahaidak"
+
+#: data/balance/economy.json
+msgid "Синоп"
+msgstr "Synop"
+
+#: data/balance/economy.json
+msgid "Кафа"
+msgstr "Kafa"
+
+#: data/balance/economy.json
+msgid "Трапезунт"
+msgstr "Trapezunt"
+
+#: data/balance/economy.json
+msgid "Самара"
+msgstr "Samara"
+
+#: data/balance/economy.json
+msgid "Тясмин"
+msgstr "Tiasmyn"
+
+#: data/balance/economy.json
+msgid "Рось"
+msgstr "Ros"
+
+#: data/balance/economy.json
+msgid "Сула"
+msgstr "Sula"
+
+#: data/balance/economy.json
+msgid "Ворскла"
+msgstr "Vorskla"
+
+#: data/balance/economy.json
+msgid "Інгул"
+msgstr "Inhul"
+
+#: data/balance/economy.json
+msgid "Нетяга"
+msgstr "Netiaha"
+
+#: data/balance/economy.json
+msgid "Сіромаха"
+msgstr "Siromakha"
+
+#: data/balance/economy.json
+msgid "Козацька Слава"
+msgstr "Kozatska Slava"
+
+#: data/balance/economy.json
+msgid "Бистрина"
+msgstr "Bystryna"
+
+#: data/balance/economy.json
+msgid "Козак"
+msgstr "Cossack"
+
+#: data/balance/economy.json
+msgid "Гармаш"
+msgstr "Gunner"
+
+#: data/balance/economy.json
+msgid "Вершник"
+msgstr "Rider"
+
+#: data/balance/economy.json
+msgid "Чайка"
+msgstr "Chaika"
+
+#: data/balance/economy.json
+msgid "Характерник"
+msgstr "Kharakternyk"
+
+#: data/balance/economy.json
+msgid "Кобзар"
+msgstr "Kobzar"
+
+#: data/balance/economy.json
+msgid "Жовнір"
+msgstr "Zhovnir"
+
+#: data/balance/economy.json
+msgid "Гусар"
+msgstr "Hussar"
+
+#: data/balance/economy.json
+msgid "Коронний гармаш"
+msgstr "Crown gunner"
+
+#: data/balance/economy.json
+msgid "Місто й наука"
+msgstr "Town & learning"
+
+#: data/balance/economy.json
+msgid "Сировина"
+msgstr "Raw goods"
+
+#: data/balance/economy.json
+msgid "Ремесла"
+msgstr "Crafts"
+
+#: data/balance/economy.json
+msgid "Укріплення"
+msgstr "Fortifications"
+
+#: data/balance/economy.json
+msgid "Ратуша"
+msgstr "Rada Hall"
+
+#: data/balance/economy.json
+msgid "Магістрат"
+msgstr "Magistrate"
+
+#: data/balance/economy.json
+msgid "Гетьманський двір"
+msgstr "Hetman’s Court"
+
+#: data/balance/economy.json
+msgid "Хата"
+msgstr "Khata"
+
+#: data/balance/economy.json
+msgid "Подвір'я"
+msgstr "Homestead"
+
+#: data/balance/economy.json
+msgid "Садиба"
+msgstr "Manor"
+
+#: data/balance/economy.json
+msgid "Лісоруб"
+msgstr "Woodcutter"
+
+#: data/balance/economy.json
+msgid "Дім лісоруба"
+msgstr "Woodcutter’s Lodge"
+
+#: data/balance/economy.json
+msgid "Тартак"
+msgstr "Sawmill"
+
+#: data/balance/economy.json
+msgid "Каменоломня"
+msgstr "Quarry"
+
+#: data/balance/economy.json
+msgid "Рудня"
+msgstr "Bloomery"
+
+#: data/balance/economy.json
+msgid "Копальня"
+msgstr "Mine"
+
+#: data/balance/economy.json
+msgid "Рибальська хата"
+msgstr "Fisher’s Hut"
+
+#: data/balance/economy.json
+msgid "Рибальський дім"
+msgstr "Fisher’s House"
+
+#: data/balance/economy.json
+msgid "Рибальня"
+msgstr "Fishery"
+
+#: data/balance/economy.json
+msgid "Обійстя"
+msgstr "Farmstead"
+
+#: data/balance/economy.json
+msgid "Обора"
+msgstr "Cattle Yard"
+
+#: data/balance/economy.json
+msgid "Хутір"
+msgstr "Khutir"
+
+#: data/balance/economy.json
+msgid "Вітряк"
+msgstr "Windmill"
+
+#: data/balance/economy.json
+msgid "Пекарня"
+msgstr "Bakery"
+
+#: data/balance/economy.json
+msgid "Міська пекарня"
+msgstr "Town Bakery"
+
+#: data/balance/economy.json
+msgid "Калачня"
+msgstr "Kalach Bakery"
+
+#: data/balance/economy.json
+msgid "Кузня"
+msgstr "Smithy"
+
+#: data/balance/economy.json
+msgid "Міська кузня"
+msgstr "Town Smithy"
+
+#: data/balance/economy.json
+msgid "Зброярня"
+msgstr "Armoury"
+
+#: data/balance/economy.json
+msgid "Братська школа"
+msgstr "Brotherhood School"
+
+#: data/balance/economy.json
+msgid "Ринок"
+msgstr "Market"
+
+#: data/balance/economy.json
+msgid "Криниця"
+msgstr "Well"
+
+#: data/balance/economy.json
+msgid "Криниця з журавлем"
+msgstr "Sweep Well"
+
+#: data/balance/economy.json
+msgid "Водогін"
+msgstr "Waterworks"
+
+#: data/balance/economy.json
+msgid "Комора"
+msgstr "Storehouse"
+
+#: data/balance/economy.json
+msgid "Великий склад"
+msgstr "Great Warehouse"
+
+#: data/balance/economy.json
+msgid "Табір"
+msgstr "Camp"
+
+#: data/balance/economy.json
+msgid "Курінь"
+msgstr "Kurin"
+
+#: data/balance/economy.json
+msgid "Фортеця"
+msgstr "Fortress"
+
+#: data/balance/economy.json
+msgid "Селітроварня"
+msgstr "Saltpetre Works"
+
+#: data/balance/economy.json
+msgid "Порохівня"
+msgstr "Powder Mill"
+
+#: data/balance/economy.json
+msgid "Ливарня"
+msgstr "Foundry"
+
+#: data/balance/economy.json
+msgid "Стайня"
+msgstr "Stable"
+
+#: data/balance/economy.json
+msgid "Верф"
+msgstr "Shipyard"
+
+#: data/balance/economy.json
+msgid "Частокіл"
+msgstr "Palisade"
+
+#: data/balance/economy.json
+msgid "Брама"
+msgstr "Gate"
+
+#: data/balance/economy.json
+msgid "Вежа"
+msgstr "Watchtower"
+
+#: data/balance/economy.json
+msgid "Кам'яна вежа"
+msgstr "Stone Tower"
+
+#: data/balance/economy.json
+msgid "Корчма"
+msgstr "Korchma"
+
+#: data/balance/economy.json
+msgid "Велика корчма"
+msgstr "Great Korchma"
+
+#: data/balance/economy.json
+msgid "Славна корчма"
+msgstr "Glorious Korchma"
+
+#: data/balance/economy.json
+msgid "Коронна застава"
+msgstr "Crown Outpost"
+
+#: data/balance/economy.json
+msgid "Коронний шанець"
+msgstr "Crown Redoubt"
+
+#: data/balance/economy.json
+msgid "Коронна фортеця"
+msgstr "Crown Fortress"
+
+#: data/campaign/campaign.json
+msgid "Запорозька Січ"
+msgstr "Zaporozhian Sich"
+
+#: data/campaign/campaign.json
+msgid "січень 1648"
+msgstr "January 1648"
+
+#: data/campaign/campaign.json
+msgid "Підстароста Чаплинський відібрав у Хмельницького Суботів, а у вас, пане сотнику, — хутір. Богдан утік на Запорожжя, і на Микитиному Розі козаки обрали його гетьманом. Повстання починається тут. Облаштуйте табір: війську потрібен тил — хати, дерево, риба й м'ясо."
+msgstr "Under-starost Czapliński has seized Subotiv from Khmelnytsky — and your khutir from you, Sotnyk. Bohdan fled to the Zaporozhians, and on Mykytyn Rih the Cossacks raised him Hetman. The rising begins here. Set up the camp: an army needs a home front — khatas, timber, fish and meat."
+
+#: data/campaign/campaign.json
+msgid "Хутір ми втратили, пане. Зате тут — наше."
+msgstr "We lost the khutir, Pan. But this — this is ours."
+
+#: data/campaign/campaign.json
+msgid "Жовті Води"
+msgstr "Zhovti Vody"
+
+#: data/campaign/campaign.json
+msgid "квітень–травень 1648"
+msgstr "April–May 1648"
+
+#: data/campaign/campaign.json
+msgid "Назустріч нам іде авангард коронного війська під проводом Стефана Потоцького. Під Жовтими Водами ми взяли його в облогу, а реєстрові козаки, що пливли Дніпром проти нас, повернули шаблі й перейшли до гетьмана. Табір уже стоїть: навчіть козаків і візьміть коронну заставу — силою або словом."
+msgstr "The vanguard of the Crown host marches on us under Stefan Potocki. At Zhovti Vody we have it besieged, and the registered Cossacks who sailed down the Dnipro against us turned their sabres and went over to the Hetman. The camp is already up: train Cossacks and take the Crown outpost — by sabre or by word."
+
+#: data/campaign/campaign.json
+msgid "Кажуть, реєстровці перейшли без єдиного пострілу. Слово — теж зброя."
+msgstr "They say the registered men came over without a single shot. A word is a weapon too."
+
+#: data/campaign/campaign.json
+msgid "Корсунь"
+msgstr "Korsun"
+
+#: data/campaign/campaign.json
+msgid "травень 1648"
+msgstr "May 1648"
+
+#: data/campaign/campaign.json
+msgid "Під Корсунем ми з кіннотою Тугай-бея розбили коронне військо; ціна союзу з ордою — ясир, який женуть у Крим. Коронні гетьмани Потоцький і Калиновський у полоні, король Владислав помер — у Короні безкоролів'я. Шляхта тікає, кидаючи маєтки, а князь Ярема Вишневецький збирає нове військо за Дніпром. Візьміть три коронні будівлі, щоб округа стала нашою."
+msgstr "At Korsun, with Tugay Bey’s horsemen, we smashed the Crown host; the price of the Horde’s friendship is the yasyr driven off to Crimea. The Crown hetmans Potocki and Kalinowski are prisoners, King Władysław is dead — the Crown has no king. The szlachta flee their estates, while Prince Jeremi Wiśniowiecki gathers a new army beyond the Dnipro. Take three Crown buildings and the district is ours."
+
+#: data/campaign/campaign.json
+msgid "Короля нема, а шляхта є. Боюсь, це тільки початок."
+msgstr "No king — but the szlachta are still here. I fear this is only the beginning."
+
+#: data/campaign/campaign.json
+msgid "Чигирин"
+msgstr "Chyhyryn"
+
+#: data/campaign/campaign.json
+msgid "червень 1648"
+msgstr "June 1648"
+
+#: data/campaign/campaign.json
+msgid "Чигирин — гетьманська столиця, сюди вже їдуть перші посольства. Гетьман каже: шаблями держави не збудуєш — потрібні школа, хліб і спокій у містах. Розбудуйте місто, нагодуйте людей і відкрийте Братську школу."
+msgstr "Chyhyryn is the Hetman’s capital, and the first embassies are already on the road. The Hetman says a state is not built with sabres — it needs a school, bread and peace in the towns. Grow the town, feed the people and open the Brotherhood School."
+
+#: data/campaign/campaign.json
+msgid "Школа, пане сотнику. Наші діти вчитимуться читати універсали."
+msgstr "A school, Pan Sotnyk. Our children will learn to read the Hetman’s proclamations."
+
+#: data/campaign/campaign.json
+msgid "Умань"
+msgstr "Uman"
+
+#: data/campaign/campaign.json
+msgid "Умань — багате торгове місто на шляху до Дикого Поля. Полковник Ганжа вже тут, але скарбниця порожня, а купці бояться їхати: місто пам'ятає різанину, і тут нас не всі раді бачити. Налагодьте торгівлю й зберіть скарбницю для війська, поки шляхта не отямилась."
+msgstr "Uman is a rich trading town on the road to the Wild Fields. Colonel Hanzha is already here, but the treasury is empty and the merchants are afraid to come: the town remembers the massacre, and not everyone is glad to see us. Get trade going and fill the treasury for the army before the szlachta come to their senses."
+
+#: data/campaign/campaign.json
+msgid "Золото зібрали. Дай Боже, щоб воно пішло на хліб, а не на помсту."
+msgstr "The gold is gathered. God grant it goes on bread, not on vengeance."
+
+#: data/campaign/campaign.json
+msgid "Умань так і не дала грошей на військо."
+msgstr "Uman never gave money for the army."
+
+#: data/campaign/campaign.json
+msgid "Біла Церква"
+msgstr "Bila Tserkva"
+
+#: data/campaign/campaign.json
+msgid "червень–липень 1648"
+msgstr "June–July 1648"
+
+#: data/campaign/campaign.json
+msgid "Гетьман видав із Білої Церкви універсал: міщани й селяни готові стати до нас — потрібне лише слово. Тут не стріляють: табір заборонено. Хай кобзарі переконають коронні залоги, і місто стане нашим без крові."
+msgstr "From Bila Tserkva the Hetman issued a proclamation: townsfolk and peasants are ready to rise with us — they need only the word. No shooting here: the camp is forbidden. Let the kobzars win over the Crown garrisons, and the town is ours without blood."
+
+#: data/campaign/campaign.json
+msgid "Без крові. Запам'ятайте цей день, пане, — таких буде мало."
+msgstr "Without blood. Remember this day, Pan — there won’t be many like it."
+
+#: data/campaign/campaign.json
+msgid "Пилявці"
+msgstr "Pyliavtsi"
+
+#: data/campaign/campaign.json
+msgid "вересень 1648"
+msgstr "September 1648"
+
+#: data/campaign/campaign.json
+msgid "Під Пилявцями стало нове коронне військо — пишне, з гусарією й гарматами, а на чолі три регіментарі, яких козаки прозвали «перина, латина й дитина». З ними й князь Вишневецький. Вони втечуть, кинувши обози, — але спершу треба зламати частокіл. Без гармашів не обійтися."
+msgstr "A new Crown host stands at Pyliavtsi — splendid, with hussars and cannon, led by three regimentaries the Cossacks nicknamed “the Featherbed, the Latinist and the Child”. Prince Wiśniowiecki is with them too. They will run and leave their baggage — but first the palisade must be broken. No way without gunners."
+
+#: data/campaign/campaign.json
+msgid "Втекли, покинувши навіть сідла. А князь Ярема — знову вислизнув."
+msgstr "They fled and left even their saddles. And Prince Jeremi slipped away again."
+
+#: data/campaign/campaign.json
+msgid "Кодак"
+msgstr "Kodak"
+
+#: data/campaign/campaign.json
+msgid "Кодак — фортеця над першим порогом. Корона звела її 1635 року, щоб замкнути Дніпро: ні чайці на Січ, ні втікачеві на Низ. Того ж літа Сулима з козаками взяв її вночі, та фортецю відбудували — ще міцнішу. Тепер полковник Нестеренко тримає її в облозі, але бродів тут немає: мури — на тому березі, на скелі. Верф уже стоїть: посадіть козаків на чайки, спустіться Дніпром і висадіться під Кодаком, поки пороги не перепинили дорогу."
+msgstr "Kodak is the fortress above the first rapid. The Crown raised it in 1635 to lock the Dnipro: no chaika down to the Sich, no runaway down to the Lowlands. That same summer Sulyma and his Cossacks took it by night, but the fortress was rebuilt — stronger still. Now Colonel Nesterenko holds it under siege, yet there are no fords here: the walls stand on the far bank, up on the rock. The shipyard is already built: seat your Cossacks in the chaikas, sail down the Dnipro and land beneath Kodak before the rapids bar the way."
+
+#: data/campaign/campaign.json
+msgid "Кодак відчинив ворота. Відтепер Дніпро від Києва до Лиману — наш, і жодна фортеця не спитає козака, куди пливе його чайка."
+msgstr "Kodak has opened its gates. From now on the Dnipro is ours from Kyiv to the Liman, and no fortress will ask a Cossack where his chaika is bound."
+
+#: data/campaign/campaign.json
+msgid "Львів"
+msgstr "Lviv"
+
+#: data/campaign/campaign.json
+msgid "жовтень 1648"
+msgstr "October 1648"
+
+#: data/campaign/campaign.json
+msgid "Полк Кривоноса взяв Високий Замок, і місто, щоб уникнути штурму, заплатило великий викуп. Гетьман не хоче другого Замку й не хоче руйнувати Львів: візьміть дві коронні позиції за муром і зберіть скарбницю для війська. Кривоніс хворий — мор іде за військом."
+msgstr "Kryvonis’s regiment took the High Castle, and the city paid a great ransom to be spared a storm. The Hetman wants no second castle and no ruined Lviv: take two Crown positions behind the wall and fill the treasury for the army. Kryvonis is sick — the plague follows the army."
+
+#: data/campaign/campaign.json
+msgid "Максим Кривоніс помер від мору. Війну виграють живі, пане, — бережіть людей."
+msgstr "Maksym Kryvonis has died of the plague. Wars are won by the living, Pan — take care of the people."
+
+#: data/campaign/campaign.json
+msgid "Київ"
+msgstr "Kyiv"
+
+#: data/campaign/campaign.json
+msgid "грудень 1648"
+msgstr "December 1648"
+
+#: data/campaign/campaign.json
+msgid "Київ наш ще з літа: воєвода пішов, а місто чекає гетьмана — дзвонять дзвони Софії, спудеї колегії готують промови. Але за Ірпенем ще стоять недобиті хоругви Вишневецького й шарпають околиці. Відкиньте їх, зустріньте гетьмана й покажіть, що козацька держава вміє не лише воювати, а й жити."
+msgstr "Kyiv has been ours since summer: the voivode is gone, and the city awaits the Hetman — the bells of St Sophia ring, the collegium students rehearse their speeches. But beyond the Irpin the remnants of Wiśniowiecki’s banners still raid the outskirts. Drive them off, greet the Hetman and show that the Cossack state can not only fight, but live."
+
+#: data/campaign/campaign.json
+msgid "Дзвонять дзвони Софії. Спудеї звуть його Мойсеєм. А я думаю про хутір — і про весну."
+msgstr "The bells of St Sophia ring. The students call him Moses. And I think of the khutir — and of spring."
+
+#: data/campaign/campaign.json
+msgid "КОЗАЦЬКА ДЕРЖАВА ПОСТАЛА!"
+msgstr "THE COSSACK STATE IS BORN!"
+
+#: data/campaign/campaign.json
+msgid "Грудень 1648-го. Гетьман в'їжджає в Київ через Золоті ворота; його зустрічають патріарх Паїсій, митрополит Косів і спудеї колегії. За один рік козацька держава постала від Дніпра до Случі.\nАле війна не скінчилась. Попереду — Збараж і Зборів. А позаду лишились спалені містечка, ясир, погроми, у яких гинули євреї, поляки й русини. Це теж наша історія — і її треба пам'ятати, коли дзвонять дзвони Софії."
+msgstr "December 1648. The Hetman rides into Kyiv through the Golden Gate; Patriarch Paisios, Metropolitan Kosiv and the collegium students greet him. In a single year the Cossack state rose from the Dnipro to the Sluch.\nBut the war is not over. Ahead lie Zbarazh and Zboriv. And behind us — burnt towns, the yasyr, pogroms in which Jews, Poles and Ruthenians perished. This is our history too — and it must be remembered when the bells of St Sophia ring."
+
+#: data/campaign/campaign.json
+msgid "Додому, пане сотнику. Хутір треба відбудувати до весни."
+msgstr "Home, Pan Sotnyk. The khutir must be rebuilt before spring."
+
+#: data/advisor/advisor.json
+msgid "Сотничиха Ганна"
+msgstr "Sotnychykha Hanna"
+
+#: data/advisor/advisor.json
+msgid "Слава Богу, пане сотнику, дісталися! Я Ганна, ваша дружина, — господарство на мені. Спершу оберіть місце для Ратуші: потягніть її пальцем на траву й натисніть ✓."
+msgstr "Glory to God, Pan Sotnyk, we made it! I am Hanna, your wife — the household is mine to run. First choose a spot for the Rada Hall: drag it onto the grass with your finger and press ✓."
+
+#: data/advisor/advisor.json
+msgid "Людям треба десь жити. Торкніться порожньої землі — відкриється меню дій."
+msgstr "People need somewhere to live. Touch empty ground — the actions menu opens."
+
+#: data/advisor/advisor.json
+msgid "Оберіть «Будувати» і поставте Хату. У картці видно, що будівля дає і скільки коштує; червоне — того бракує."
+msgstr "Choose “Build” and raise a Khata. The card shows what a building gives and what it costs; red means we are short of it."
+
+#: data/advisor/advisor.json
+msgid "Будують жителі самі: носять матеріали зі складу. Дерево скінчиться швидко — поставте Лісоруба біля лісу."
+msgstr "The townsfolk build by themselves, carrying materials from the stores. Timber will run out fast — put a Woodcutter by the forest."
+
+#: data/advisor/advisor.json
+msgid "У кожній хаті — двоє робітників і господиня, що носить їжу й воду. Почнемо з риби: Рибальську хату ставлять на березі."
+msgstr "Each khata holds two workers and a housewife who carries food and water. Let’s start with fish: a Fisher’s Hut goes on the bank."
+
+#: data/advisor/advisor.json
+msgid "Однієї рибальні на всіх не вистачить: господині прийдуть до порожньої комори, і настрій упаде. Поставте ще Обійстя — там м'ясо: перший працівник доглядає худобу, другий іде в поле."
+msgstr "One fishery won’t feed everyone: the housewives will find an empty larder and spirits will sink. Raise a Farmstead too — it gives meat: the first worker tends the cattle, the second goes to the field."
+
+#: data/advisor/advisor.json
+msgid "Господині носять у хати й воду. Хата без криниці поруч щоразу засмучує людей, тож поставте Криницю між хатами."
+msgstr "The housewives carry water home too. A khata with no well nearby upsets people every time, so put a Well between the khatas."
+
+#: data/advisor/advisor.json
+msgid "Торкніться будь-якої будівлі: там видно, хто працює, що вона робить і чого бракує. Значки над дахом теж підкажуть: «Zzz» — немає працівників, «?» — бракує сировини."
+msgstr "Touch any building: you’ll see who works there, what it makes and what it lacks. The signs over the roof help too: “Zzz” — no workers, “?” — short of raw goods."
+
+#: data/advisor/advisor.json
+msgid "Настрій міста — праворуч угорі. Торкніться його: у книзі видно, що його псує і що робити. Нижче 50 люди кидають роботу."
+msgstr "The town’s spirits are at the top right. Touch them: the book shows what spoils them and what to do. Below 50 people down tools."
+
+#: data/advisor/advisor.json
+msgid "Цілі місії — у книзі, кнопка ліворуч угорі. Хай щастить, пане сотнику!"
+msgstr "The mission’s orders are in the book, the button at the top left. Good luck, Pan Sotnyk!"
+
+#: data/advisor/advisor.json
+msgid "Табір уже стоїть, пане сотнику, — там навчають козаків. Кожному треба зброю, два хліби й золото, і на складі цього вистачить на перших. Коронні застави — з короною над дахом: їх і беремо."
+msgstr "The camp is already up, Sotnyk — that is where Cossacks are trained. Each needs weapons, two loaves of bread and gold, and the storehouse holds enough for the first ones. Crown outposts have a crown over the roof: those are ours to take."
+
+#: data/advisor/advisor.json
+msgid "Коли козаки будуть готові, торкніться коронної будівлі, оберіть, кого послати, і натисніть «Атакувати»."
+msgstr "When the Cossacks are ready, touch a Crown building, choose whom to send and press “Charge!”."
+
+#: data/advisor/advisor.json
+msgid "У бою натисніть «Керувати» на смужці внизу — і ведіть козака самі. Умілий сотник і один упорається з кількома."
+msgstr "In battle press “Control” on the bar at the bottom — and lead a Cossack yourself. A skilful sotnyk can handle several on his own."
+
+#: data/advisor/advisor.json
+msgid "Без захисників будівлю беруть облогою, а кобзарі з Корчми — навіть словом, без жодного пострілу. Та порожня застава б'є на сполох: щойно підходять козаки, вона наймає жовнірів."
+msgstr "Undefended buildings fall to a siege, and kobzars from the Korchma can take them by word alone, without a single shot. But an empty outpost sounds the alarm: as soon as Cossacks approach, it hires soldiers."
+
+#: data/advisor/advisor.json
+msgid "Чигирин, пане сотнику, — гетьманська столиця. Воювати тут не треба: гетьман хоче школу, хліб на столах і добрий настрій. Спершу поставте Ратушу."
+msgstr "Chyhyryn, Pan Sotnyk, is the Hetman’s capital. No fighting here: the Hetman wants a school, bread on the tables and good spirits. First, place the Rada Hall."
+
+#: data/advisor/advisor.json
+msgid "Далі — як на Січі: хати, лісоруб, рибальня, обійстя й криниця. Коли люди матимуть де жити й що їсти, візьмемося за ремесло."
+msgstr "Then, as at the Sich: khatas, a woodcutter, a fishery, a farmstead and a well. Once people have a roof and food, we’ll take up a craft."
+
+#: data/advisor/advisor.json
+msgid "Каменю на школу, вітряк і пекарню піде багато, а на складі його мало. Поставте Каменоломню — її ставлять лише на скелі, а скеля тут на схилі Замкової гори."
+msgstr "The school, the windmill and the bakery need a lot of stone, and there is little in store. Build a Quarry — it goes only on rock, and the rock here is on the slope of Castle Hill."
+
+#: data/advisor/advisor.json
+msgid "Тепер Кузня — ставте її біля криниці, бо ковалеві потрібна вода. З одного заліза й одного дерева коваль кує два інструменти. Вони підуть на школу й покращення будівель, а зайві купить купець."
+msgstr "Now a Smithy — put it near a well, the smith needs water. From one iron and one wood he forges two tools. They go to the school and to upgrades, and the merchant will buy the spare ones."
+
+#: data/advisor/advisor.json
+msgid "Заліза в нас немає, та його привозить купець: коли приїде, торкніться кнопки з возом ліворуч угорі. Залізо коштує 4 золотих, а кожен з двох інструментів, які з нього вийдуть, купець візьме по 8. Купіть заліза — і кузня візьметься до роботи."
+msgstr "We have no iron, but the merchant brings it: when he arrives, tap the cart button at the top left. Iron costs 4 gold, and the merchant pays 8 for each of the two tools made from it. Buy some iron — and the smithy will get to work."
+
+#: data/advisor/advisor.json
+msgid "Ось і заробіток, пане сотнику: залізо й дерево коштують 5 золотих, а інструментів з них — на 16. Продавайте зайві інструменти щоразу, як приїде купець, лише п'ять залиште на школу. Золото знадобиться: наука коштує недешево."
+msgstr "There’s your profit, Pan Sotnyk: iron and wood cost 5 gold, and the tools made from them are worth 16. Sell the spare tools whenever the merchant comes, just keep five for the school. You’ll need the gold: learning isn’t cheap."
+
+#: data/advisor/advisor.json
+msgid "Гетьман хоче десять хлібин на складі, та й для хат хліб — найсмачніша страва. Хліб іде ланцюжком: Обійстя вирощує зерно в полі, Вітряк меле його на борошно. Поставте Вітряк."
+msgstr "The Hetman wants ten loaves in store, and for the khatas bread is the tastiest dish. Bread comes in a chain: the Farmstead grows grain in the field, the Windmill grinds it into flour. Build a Windmill."
+
+#: data/advisor/advisor.json
+msgid "Борошно буде — тепер Пекарня: з борошна й дров пекар пече хліб. Свіжий хліб піде на склад і до хат."
+msgstr "Flour is coming — now a Bakery: the baker bakes bread from flour and firewood. Fresh bread goes to the store and to the khatas."
+
+#: data/advisor/advisor.json
+msgid "А тепер головне — Братська школа. Їй треба 5 інструментів, 10 золотих і багато каменю, а вчитимуть четверо працівників. Кожне очко науки коштує 5 золотих і кухоль питного меду; мед привозить купець."
+msgstr "And now the main thing — the Brotherhood School. It needs 5 tools, 10 gold and plenty of stone, and four workers will teach there. Each point of learning costs 5 gold and a mug of mead; the merchant brings the mead."
+
+#: data/advisor/advisor.json
+msgid "Перший рівень науки, пане сотнику! Тепер Лісоруба й Рибальську хату можна покращити: торкніться будівлі й натисніть зірку — там працюватимуть двоє. А з другим рівнем Каменоломня стане Руднею й сама добуватиме залізо."
+msgstr "The first level of learning, Pan Sotnyk! Now the Woodcutter and the Fisher’s Hut can be upgraded: tap the building and press the star — two will work there. And at the second level the Quarry becomes a Bloomery and mines iron itself."
+
+#: data/advisor/advisor.json
+msgid "Другий рівень науки! Покращте Каменоломню до Рудні: один робітник ламатиме камінь, другий — добуватиме залізо. Тоді кузня не чекатиме купця, а всі інструменти підуть на продаж. Натисніть «Показати», а тоді зірку."
+msgstr "The second level of learning! Upgrade the Quarry to a Bloomery: one worker will break stone, the other will mine iron. Then the smithy won’t wait for the merchant, and all the tools can go for sale. Press “Show”, then the star."
+
+#: data/advisor/advisor.json
+msgid "Тепер місто стоїть на своїх ногах: залізо своє, кузня кує, купець платить. Що лишилось до наказу гетьмана — у книзі цілей. Хай щастить, пане сотнику!"
+msgstr "Now the town stands on its own feet: our own iron, the smithy forging, the merchant paying. What’s left of the Hetman’s order is in the book of goals. Good luck, Pan Sotnyk!"
+
+#: data/advisor/advisor.json
+msgid "Жителям ніде жити — щодня настрій падає. Збудуйте ще хату."
+msgstr "The townsfolk have nowhere to live — spirits sink every day. Build another khata."
+
+#: data/advisor/advisor.json
+msgid "Люди невдоволені й кидають роботу. Торкніться настрою праворуч угорі — в книзі видно, чому."
+msgstr "People are unhappy and downing tools. Touch the spirits at the top right — the book shows why."
+
+#: data/advisor/advisor.json
+msgid "Склад повний — готове нікуди класти, робота стоїть. Комора додає місця, а зайве можна продати купцеві."
+msgstr "The stores are full — nowhere to put the goods, work stands still. A Storehouse adds room, and the surplus can be sold to the merchant."
+
+#: data/advisor/advisor.json
+msgid "Без води робота стоїть, а криниці поруч немає. Поставте криницю."
+msgstr "Without water work stands still, and there is no well nearby. Put up a well."
+
+#: data/advisor/advisor.json
+msgid "Приїхав купець! Кнопка з возом ліворуч угорі — торгувати. Ціна однакова на купівлю й продаж."
+msgstr "A merchant has come! The cart button at the top left — trade. Buying and selling cost the same."
+
+#: data/advisor/advisor.json
+msgid "Будівництво стоїть: усі жителі зайняті. Зніміть когось із роботи в панелі будівлі (−)."
+msgstr "Building has stalled: everyone is busy. Take someone off work in the building’s panel (−)."
+
+#: data/advisor/advisor.json
+msgid "Їжі на всіх не вистачає — господині приходять до порожньої комори, настрій падає. Однієї рибальні замало: поставте Обійстя, там м'ясо."
+msgstr "There isn’t food for everyone — the housewives find an empty larder and spirits sink. One fishery is too little: raise a Farmstead, it gives meat."
+
+#: data/advisor/advisor.json
+msgid "Їжі на всіх не вистачає — господині приходять до порожньої комори, настрій падає. Однієї ферми замало: поставте Рибальську хату на березі."
+msgstr "There isn’t food for everyone — the housewives find an empty larder and spirits sink. One farm is too little: put a Fisher’s Hut on the bank."
+
+#: data/advisor/advisor.json
+msgid "Їжі знову не вистачає на всіх. Поставте ще рибальню чи обійстя (дві ферми теж підійдуть) або покращте їх."
+msgstr "Food is short again. Raise another fishery or farmstead (two farms will do too) or upgrade them."
+
+#: data/advisor/advisor.json
+msgid "Люди щоразу їдять те саме — набридло, настрій падає. Потрібна друга страва: Обійстя дасть м'ясо."
+msgstr "People eat the same thing every time — they’re sick of it, spirits sink. A second dish is wanted: a Farmstead will give meat."
+
+#: data/advisor/advisor.json
+msgid "Люди щоразу їдять те саме — набридло, настрій падає. Потрібна друга страва: Рибальська хата на березі дасть рибу."
+msgstr "People eat the same thing every time — they’re sick of it, spirits sink. A second dish is wanted: a Fisher’s Hut on the bank will give fish."
+
+#: data/advisor/advisor.json
+msgid "Другої страви бракує — хати знову їдять те саме, і настрій падає. Додайте працівників на рибальню чи обійстя або збудуйте ще одну."
+msgstr "The second dish is lacking — the khatas eat the same again, and spirits sink. Add workers to the fishery or farmstead, or build another."
+
+#: data/advisor/advisor.json
+msgid "Курінь навчив характерника! Половину куль його заговорено, та шабля й ядро його беруть — бережіть від гусарів і гармат. У бою торкніться його й натисніть кнопку мороку (на ПК — Q): кілька секунд вороги його не бачать — підкрадіться й рубайте."
+msgstr "The Kurin has trained a kharakternyk! He is charmed against half the bullets, but sabre and cannonball still take him — keep him away from hussars and guns. In battle touch him and press the Mirk button (on PC — Q): for a few seconds the foe can’t see him — creep up and cut them down."
+
+#: data/advisor/advisor.json
+msgid "Чуєте кобзу, пане сотнику? Поки кобзар грає, наші воїни поруч із ним б'ють сильніше й тримаються довше — у них біля смужки золотий значок кобзаря. Беріть кобзарів у кожен похід."
+msgstr "Hear the kobza, Pan Sotnyk? While the Kobzar plays, our warriors beside him strike harder and hold out longer — they carry a golden kobzar mark by their health bar. Take kobzars on every march."
+
+#: data/advisor/advisor.json
+msgid "На нас напали! Воїни поруч захищаються самі, а з панелі будівлі можна послати підмогу."
+msgstr "We are attacked! Warriors nearby defend themselves, and you can send help from the building’s panel."
+
+#: data/advisor/advisor.json
+msgid "Частокіл замкнувся: хтось із людей чи якась будівля лишилися по той бік стіни, і їм не пройти. Поставте браму замість одного з частоколів — своїх вона пропускає."
+msgstr "The palisade has closed in: someone or some building is left on the far side of the wall and can’t get through. Put a Gate in place of one palisade — it lets our own through."

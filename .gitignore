@@ -1,0 +1,23 @@
+# Godot
+.godot/
+*.translation
+export.cfg
+
+# .NET
+bin/
+obj/
+TestResults/
+__art/
+
+gdunit4_testadapter_v5/
+
+# Android: `--install-android-build-template` (look __docs/developer-guide/android.md).
+android/
+build/*
+!build/.gdignore
+*.apk
+*.aab
+
+changes/
+changes.zip
+.claude/

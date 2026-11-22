@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cnsoi88fnwvis"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://nrexqnyppv5g" path="res://assets/models/generated/kobzar.glb" id="2_t3nw7"]
+[ext_resource type="PackedScene" uid="uid://cvwiejfakteki" path="res://assets/models/generated/instrument_kobza.glb" id="3_kobza"]
+[ext_resource type="AnimationLibrary" path="res://scenes/units/props/kobzar.tres" id="9_props"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_50163"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b8wnw"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o8k35"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1nv5e"]
+animation = &"sing_short"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_tbnre"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "act"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = false
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1ff57"]
+nodes/output/position = Vector2(560, 160)
+nodes/idle/node = SubResource("AnimationNodeAnimation_50163")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_b8wnw")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_o8k35")
+nodes/fall/position = Vector2(0, 280)
+nodes/sing/node = SubResource("AnimationNodeAnimation_1nv5e")
+nodes/sing/position = Vector2(0, 420)
+nodes/state/node = SubResource("AnimationNodeTransition_tbnre")
+nodes/state/position = Vector2(260, 140)
+node_connections = [&"output", 0, &"state", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"state", 3, &"sing"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_still"]
+animation = &"still"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_moving"]
+animation = &"moving"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_die"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_props_act"]
+animation = &"act"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_props"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "act"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = false
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_props"]
+nodes/output/position = Vector2(560, 160)
+nodes/idle/node = SubResource("AnimationNodeAnimation_props_still")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_props_moving")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_props_die")
+nodes/fall/position = Vector2(0, 280)
+nodes/sing/node = SubResource("AnimationNodeAnimation_props_act")
+nodes/sing/position = Vector2(0, 420)
+nodes/state/node = SubResource("AnimationNodeTransition_props")
+nodes/state/position = Vector2(260, 140)
+node_connections = [&"output", 0, &"state", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"state", 3, &"sing"]
+
+[node name="UnitView" instance=ExtResource("1_base")]
+
+[node name="Model" parent="." unique_id=1425266281 instance=ExtResource("2_t3nw7")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=501445345]
+tree_root = SubResource("AnimationNodeBlendTree_1ff57")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+
+[node name="Back" type="BoneAttachment3D" parent="Model"]
+bone_name = "mixamorig_Spine2"
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Kobza" parent="Model/Back" instance=ExtResource("3_kobza")]
+transform = Transform3D(-0.081829, -0.020127, -0.420205, 0.396230, -0.147521, -0.070094, -0.141349, -0.401878, 0.046775, -0.157604, -0.009322, -0.058304)
+
+[node name="Chest" type="BoneAttachment3D" parent="Model"]
+bone_name = "mixamorig_Spine2"
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Kobza" parent="Model/Chest" instance=ExtResource("3_kobza")]
+visible = false
+transform = Transform3D(-0.055800, -0.027198, 0.424052, 0.128353, 0.406636, 0.042971, -0.405075, 0.132594, -0.044798, 0.203817, -0.100199, -0.113417)
+
+[node name="Props" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("9_props")}
+
+[node name="PropsTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_props")
+anim_player = NodePath("../Props")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1

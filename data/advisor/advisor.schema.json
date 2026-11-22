@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Порадниця",
+  "description": "data/advisor/advisor.json — читає AdvisorDef (scripts/ui/Advisor.cs). Порадниця — Сотничиха Ганна, дружина сотника. Звертається до гравця на «ви», «пане сотнику»; жест на екрані — «торкніться» (не «тапніть»), супротивник — Корона, коронні (не король), невдоволення — «кидають роботу» (__docs/conventions/texts-and-terms.md). Репліки Ганни після перемоги в кожній місії — outro в data/campaign/campaign.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "name": { "type": "string", "description": "Ім'я порадниці — ключ перекладу." },
+    "missions": {
+      "description": "Навчання в перших місіях кампанії, крок за кроком: id регіону з campaign.json → кроки. Крок закривається сам, коли виконано done або сталася подія event; без done і event — кнопка «Далі».",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/definitions/step" }
+      }
+    },
+    "tips": {
+      "description": "Підказки до ситуації в будь-якій грі, кожна — один раз за гру (хіба що repeat).",
+      "type": "array",
+      "items": { "$ref": "#/definitions/tip" }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "description": "Репліка Ганни українською — ключ перекладу." },
+    "build": {
+      "type": ["string", "null"],
+      "description": "Id будівлі з economy.json: у бульбашці з'являється кнопка «Показати», що відкриває меню будівництва одразу на цій будівлі («нема де жити» → хата). Якщо її зараз не можна ставити (наука, ліміт), меню відкривається й пише чому."
+    },
+    "step": {
+      "description": "Крок навчання: текст і що має статися, щоб він закрився сам.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "$ref": "#/definitions/text" },
+        "done": {
+          "anyOf": [{ "$ref": "../campaign/campaign.schema.json#/definitions/goal" }, { "type": "null" }],
+          "description": "Ціль, як у місіях (build, townies, research…); виконано — крок закривається."
+        },
+        "event": {
+          "type": ["string", "null"],
+          "examples": ["action_menu", "building_panel", "book", "attack", "control"],
+          "description": "Подія інтерфейсу чи бою, що закриває крок (AdvisorDef.Events): action_menu — відкрито меню дій, building_panel — панель будівлі, book — книга, attack — наш загін пішов у бій, control — гравець узяв воїна під керування."
+        },
+        "build": { "$ref": "#/definitions/build" },
+        "select": {
+          "type": ["string", "null"],
+          "description": "Id будівлі: кнопка «Показати» веде камеру до нашої такої будівлі й відкриває її панель (спершу ту, що вже може покращитися): «покращте Каменоломню» → панель Каменоломні, а там зірка."
+        },
+        "after": {
+          "anyOf": [{ "$ref": "../campaign/campaign.schema.json#/definitions/goal" }, { "type": "null" }],
+          "description": "Ціль, як done: крок чекає мовчки, доки її не виконано («наука 1-го рівня» — і тоді Ганна каже, що тепер можна покращити). Поки крок чекає, бувають підказки до ситуації (tips)."
+        }
+      }
+    },
+    "tip": {
+      "description": "Підказка до ситуації.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when"],
+      "properties": {
+        "when": { "type": "string", "description": "Умова в коді — ключ Advisor.Conditions (scripts/ui/Advisor.cs). Нова умова — запис там." },
+        "text": { "$ref": "#/definitions/text" },
+        "build": { "$ref": "#/definitions/build" },
+        "hold": {
+          "type": "number", "minimum": 0, "default": 15,
+          "description": "Скільки ігрових секунд умова має триматися, перш ніж підказка з'явиться; 0 — одразу (як замкнений частокіл)."
+        },
+        "repeat": { "type": "boolean", "description": "Показувати щоразу, коли умова виникає знову (типово — раз за гру)." }
+      }
+    }
+  }
+}

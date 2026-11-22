@@ -1,0 +1,180 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" uid="uid://dtypaju2ljo4y" path="res://scripts/visual/Scaffold.cs" id="1_scaffold"]
+
+[sub_resource type="StandardMaterial3D" id="Log"]
+albedo_color = Color(0.5, 0.36, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Plank"]
+albedo_color = Color(0.7, 0.55, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Pole"]
+top_radius = 0.016
+bottom_radius = 0.02
+height = 1.08
+radial_segments = 6
+rings = 0
+
+[sub_resource type="BoxMesh" id="LedgerX"]
+size = Vector3(1.04, 0.018, 0.018)
+
+[sub_resource type="BoxMesh" id="LedgerZ"]
+size = Vector3(0.018, 0.018, 1.04)
+
+[sub_resource type="BoxMesh" id="PlankX"]
+size = Vector3(1.0, 0.012, 0.07)
+
+[sub_resource type="BoxMesh" id="PlankZ"]
+size = Vector3(0.07, 0.012, 1.0)
+
+[sub_resource type="BoxMesh" id="BraceX"]
+size = Vector3(1.1982, 0.014, 0.014)
+
+[sub_resource type="BoxMesh" id="BraceZ"]
+size = Vector3(0.014, 0.014, 1.1982)
+
+[sub_resource type="BoxMesh" id="Rail"]
+size = Vector3(0.014, 0.42, 0.014)
+
+[sub_resource type="BoxMesh" id="Rung"]
+size = Vector3(0.13, 0.01, 0.012)
+
+[node name="Scaffold" type="Node3D"]
+script = ExtResource("1_scaffold")
+
+[node name="Poles" type="Node3D" parent="."]
+
+[node name="Ledgers" type="Node3D" parent="."]
+
+[node name="Planks" type="Node3D" parent="."]
+
+[node name="Braces" type="Node3D" parent="."]
+
+[node name="Ladder" type="Node3D" parent="."]
+
+[node name="Pole1" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.54, -0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Pole2" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.54, -0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Pole3" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.54, 0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Pole4" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.54, 0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Pole5" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Pole6" type="MeshInstance3D" parent="Poles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, -0.5)
+material_override = SubResource("Log")
+mesh = SubResource("Pole")
+
+[node name="Front1" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.5)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerX")
+
+[node name="Back1" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, -0.5)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerX")
+
+[node name="Left1" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerZ")
+
+[node name="Right1" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.33, 0)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerZ")
+
+[node name="Front2" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.5)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerX")
+
+[node name="Back2" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -0.5)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerX")
+
+[node name="Left2" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.66, 0)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerZ")
+
+[node name="Right2" type="MeshInstance3D" parent="Ledgers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.66, 0)
+material_override = SubResource("Log")
+mesh = SubResource("LedgerZ")
+
+[node name="Front" type="MeshInstance3D" parent="Planks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, 0.56)
+material_override = SubResource("Plank")
+mesh = SubResource("PlankX")
+
+[node name="Left" type="MeshInstance3D" parent="Planks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.675, 0)
+material_override = SubResource("Plank")
+mesh = SubResource("PlankZ")
+
+[node name="Back" type="MeshInstance3D" parent="Planks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, -0.56)
+material_override = SubResource("Plank")
+mesh = SubResource("PlankX")
+
+[node name="Back" type="MeshInstance3D" parent="Braces"]
+transform = Transform3D(0.834609, -0.550842, 0, 0.550842, 0.834609, 0, 0, 0, 1, 0, 0.33, -0.52)
+material_override = SubResource("Log")
+mesh = SubResource("BraceX")
+
+[node name="Right" type="MeshInstance3D" parent="Braces"]
+transform = Transform3D(1, 0, 0, 0, 0.834609, -0.550842, 0, 0.550842, 0.834609, 0.52, 0.33, 0)
+material_override = SubResource("Log")
+mesh = SubResource("BraceZ")
+
+[node name="Rail1" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, -0.42, 0.2, 0.66)
+material_override = SubResource("Log")
+mesh = SubResource("Rail")
+
+[node name="Rail2" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, -0.3, 0.2, 0.66)
+material_override = SubResource("Log")
+mesh = SubResource("Rail")
+
+[node name="Rung1" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.06, 0.705489)
+material_override = SubResource("Plank")
+mesh = SubResource("Rung")
+
+[node name="Rung2" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.15, 0.676246)
+material_override = SubResource("Plank")
+mesh = SubResource("Rung")
+
+[node name="Rung3" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.24, 0.647003)
+material_override = SubResource("Plank")
+mesh = SubResource("Rung")
+
+[node name="Rung4" type="MeshInstance3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.33, 0.61776)
+material_override = SubResource("Plank")
+mesh = SubResource("Rung")

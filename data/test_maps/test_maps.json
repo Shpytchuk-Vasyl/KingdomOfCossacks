@@ -1,0 +1,1248 @@
+{
+  "$schema": "./test_maps.schema.json",
+  "maps": [
+    {
+      "id": "sandbox",
+      "name": "Пісочниця",
+      "description": "Уся наука відкрита, Гетьманський двір, великі склади й багато ресурсів, ворога немає. Будуй що завгодно й дивись, як воно працює.",
+      "days": 2,
+      "seed": 1648,
+      "mission": {
+        "research_level": 12,
+        "start_townies": 6,
+        "prebuilt": [
+          {
+            "building": "guild_hall",
+            "level": 3
+          },
+          {
+            "building": "storage_shed",
+            "level": 3,
+            "count": 3
+          },
+          {
+            "building": "settlement",
+            "level": 2,
+            "count": 2
+          },
+          {
+            "building": "well",
+            "level": 2
+          },
+          {
+            "building": "market"
+          }
+        ],
+        "start_resources": {
+          "wood": 50,
+          "stone": 50,
+          "fish": 20,
+          "bread": 20,
+          "steel": 40,
+          "tools": 40,
+          "weapons": 20,
+          "mead": 20,
+          "gunpowder": 20,
+          "cannon": 6,
+          "horse": 6,
+          "gold": 999
+        },
+        "royal": null
+      },
+      "checks": [
+        {
+          "type": "survive",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "chains",
+      "name": "Ланцюжки",
+      "description": "Усі виробничі ланцюжки вже стоять із працівниками й сировиною: хліб, інструменти, порох, гармати, коні, наука. Видно, де щось застрягає.",
+      "days": 4,
+      "seed": 1648,
+      "mission": {
+        "research_level": 4,
+        "start_townies": 3,
+        "prebuilt": [
+          {
+            "building": "guild_hall",
+            "level": 3
+          },
+          {
+            "building": "settlement",
+            "level": 2,
+            "count": 6
+          },
+          {
+            "building": "storage_shed",
+            "level": 3,
+            "count": 2
+          },
+          {
+            "building": "well",
+            "count": 2
+          },
+          {
+            "building": "lumberman"
+          },
+          {
+            "building": "quarry",
+            "level": 2
+          },
+          {
+            "building": "fishing_hut",
+            "count": 2
+          },
+          {
+            "building": "farm"
+          },
+          {
+            "building": "windmill"
+          },
+          {
+            "building": "bakery"
+          },
+          {
+            "building": "forge"
+          },
+          {
+            "building": "saltpeter_works"
+          },
+          {
+            "building": "powder_mill"
+          },
+          {
+            "building": "foundry"
+          },
+          {
+            "building": "stud_farm"
+          },
+          {
+            "building": "school"
+          }
+        ],
+        "start_resources": {
+          "wood": 30,
+          "stone": 20,
+          "fish": 20,
+          "meat": 30,
+          "grain": 20,
+          "flour": 20,
+          "steel": 30,
+          "saltpeter": 6,
+          "mead": 10,
+          "gold": 300,
+          "horse": 1
+        },
+        "royal": null
+      },
+      "checks": [
+        {
+          "type": "resource",
+          "resource": "bread",
+          "amount": 1
+        },
+        {
+          "type": "resource",
+          "resource": "tools",
+          "amount": 2
+        },
+        {
+          "type": "resource",
+          "resource": "gunpowder",
+          "amount": 2
+        },
+        {
+          "type": "resource",
+          "resource": "cannon",
+          "amount": 1
+        },
+        {
+          "type": "resource",
+          "resource": "horse",
+          "amount": 1
+        },
+        {
+          "type": "research",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "unhappy",
+      "name": "Поганий настрій",
+      "description": "Одна хата на вісім жителів, ні криниці, ні їжі. Настрій має швидко впасти, а жителі — кинути роботу.",
+      "days": 3,
+      "seed": 1648,
+      "mission": {
+        "research_level": 0,
+        "start_townies": 8,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "settlement"
+          }
+        ],
+        "start_resources": {
+          "wood": 5
+        },
+        "royal": null
+      },
+      "checks": [
+        {
+          "type": "happiness",
+          "amount": 30,
+          "max": true
+        }
+      ]
+    },
+    {
+      "id": "one_farm",
+      "name": "Одна ферма",
+      "description": "Чотири хати, криниця й одне обійстя. Однієї харчової будівлі на 4 хати замало: господині застають порожню комору, настрій падає.",
+      "days": 8,
+      "seed": 1648,
+      "mission": {
+        "research_level": 0,
+        "start_townies": 8,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "settlement",
+            "count": 4
+          },
+          {
+            "building": "well",
+            "count": 2
+          },
+          {
+            "building": "storage_shed",
+            "level": 3,
+            "count": 2
+          },
+          {
+            "building": "farm"
+          }
+        ],
+        "start_resources": {
+          "fish": 4,
+          "meat": 4
+        },
+        "royal": null
+      },
+      "checks": [
+        {
+          "type": "happiness",
+          "amount": 79,
+          "max": true
+        }
+      ]
+    },
+    {
+      "id": "farm_and_fish",
+      "name": "Дві ферми й дві рибальні",
+      "description": "Чотири хати й чотири харчові будівлі 1-го рівня: як у референсі, одна будівля годує десь одну-дві хати — так досить, настрій тримається.",
+      "days": 8,
+      "seed": 1648,
+      "mission": {
+        "research_level": 0,
+        "start_townies": 8,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "settlement",
+            "count": 4
+          },
+          {
+            "building": "well",
+            "count": 2
+          },
+          {
+            "building": "storage_shed",
+            "level": 3,
+            "count": 2
+          },
+          {
+            "building": "farm",
+            "count": 2
+          },
+          {
+            "building": "fishing_hut",
+            "count": 2
+          }
+        ],
+        "start_resources": {
+          "fish": 4,
+          "meat": 4
+        },
+        "royal": null
+      },
+      "checks": [
+        {
+          "type": "happiness",
+          "amount": 85
+        }
+      ]
+    },
+    {
+      "id": "field_battle",
+      "name": "Бій за заставу",
+      "description": "Загін з козаків, гармаша й вершників проти коронної застави без частоколу. В автотесті йде в бій сам.",
+      "days": 4,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "cossack": 3,
+          "gunner": 1,
+          "cavalry": 2
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 3,
+          "start_troops": 3,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 2,
+            "hussar": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "capture",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "kharakternyk",
+      "name": "Характерник",
+      "description": "Характерник з двома козаками проти трьох жовнірів: половина куль його не бере, а під мороком вороги губять його з прицілу. В автотесті йде в бій сам; ШІ вмикає морок, коли в нього цілиться двоє.",
+      "days": 3,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "kharakternyk": 1,
+          "cossack": 2
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 3,
+          "start_troops": 3,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "capture",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "alarm",
+      "name": "Сполох",
+      "description": "Коронний шанець (застава 2-го рівня) без залоги — вона полягла раніше. Щойно рушає збройний загін, застава наймає двох воїнів на захист, і заставу доводиться брати боєм. В автотесті йде в бій сам.",
+      "days": 4,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "cossack": 4,
+          "kobzar": 1
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 0,
+          "start_troops": 0,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          },
+          "outpost_levels": [
+            2
+          ]
+        }
+      },
+      "checks": [
+        {
+          "type": "capture",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "siege",
+      "name": "Облога",
+      "description": "Коронний табір за частоколом із брамою й вежами. Армія всіх типів іде на штурм: гармаші мають бити вежі, кобзар — підтримувати. В автотесті — сама.",
+      "days": 8,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "cossack": 7,
+          "gunner": 3,
+          "cavalry": 2,
+          "kobzar": 1
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 4,
+          "start_troops": 4,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "watchtower",
+            "settlement",
+            "watchtower"
+          ],
+          "palisade": true,
+          "recruit": {
+            "royal": 3,
+            "royal_gunner": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "clear"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "name": "Річка й чайки",
+      "description": "Річка, верф, дві чайки й четверо козаків (повна чайка). Козаки сідають на чайку, вона пливе до табору й висаджує їх на березі з боку цілі; друга чайка йде стріляти.",
+      "days": 6,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "map": {
+          "lake": true,
+          "river": true,
+          "rocks": true
+        },
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "shipyard"
+          }
+        ],
+        "army": {
+          "chaika": 2,
+          "cossack": 4
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 2,
+          "start_troops": 2,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "capture",
+          "amount": 1
+        },
+        {
+          "type": "landings",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "kodak",
+      "name": "Кодак: чайкою за Дніпро",
+      "description": "Карта місії «Кодак»: місто на лівому березі, фортеця за Дніпром без бродів. Дві чайки везуть десант униз за течією й висаджують під фортецею — пішки туди не дійти.",
+      "days": 6,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "map": {
+          "size": 34,
+          "height": 64,
+          "seed": 1657,
+          "forest": 0.2,
+          "camp": [
+            0.2,
+            0.74
+          ],
+          "start": [
+            0.8,
+            0.14
+          ],
+          "features": [
+            {
+              "terrain": "water",
+              "path": [
+                [
+                  0.62,
+                  -0.05
+                ],
+                [
+                  0.56,
+                  0.2
+                ],
+                [
+                  0.48,
+                  0.42
+                ],
+                [
+                  0.53,
+                  0.62
+                ],
+                [
+                  0.46,
+                  0.8
+                ],
+                [
+                  0.5,
+                  1.05
+                ]
+              ],
+              "width": 7,
+              "wobble": 1.2
+            },
+            {
+              "terrain": "rock",
+              "path": [
+                [
+                  0.38,
+                  0.86
+                ],
+                [
+                  0.6,
+                  0.89
+                ]
+              ],
+              "width": 2,
+              "density": 0.45,
+              "over": [
+                "water"
+              ]
+            },
+            {
+              "terrain": "rock",
+              "path": [
+                [
+                  0.4,
+                  0.95
+                ],
+                [
+                  0.62,
+                  0.98
+                ]
+              ],
+              "width": 2,
+              "density": 0.45,
+              "over": [
+                "water"
+              ]
+            },
+            {
+              "terrain": "rock",
+              "path": [
+                [
+                  0.3,
+                  0.64
+                ],
+                [
+                  0.34,
+                  0.7
+                ]
+              ],
+              "width": 2,
+              "density": 0.7,
+              "wobble": 1,
+              "over": [
+                "grass",
+                "forest"
+              ]
+            },
+            {
+              "terrain": "rock",
+              "path": [
+                [
+                  0.32,
+                  0.8
+                ],
+                [
+                  0.3,
+                  0.86
+                ]
+              ],
+              "width": 2,
+              "density": 0.7,
+              "wobble": 1,
+              "over": [
+                "grass",
+                "forest"
+              ]
+            },
+            {
+              "hill": 2.0,
+              "at": [
+                0.18,
+                0.74
+              ],
+              "radius": 6,
+              "radius_y": 7
+            },
+            {
+              "terrain": "grass",
+              "at": [
+                0.2,
+                0.74
+              ],
+              "radius": 6,
+              "over": [
+                "forest"
+              ]
+            },
+            {
+              "terrain": "grass",
+              "at": [
+                0.8,
+                0.22
+              ],
+              "radius": 7,
+              "radius_y": 9,
+              "density": 0.85,
+              "over": [
+                "forest"
+              ]
+            },
+            {
+              "terrain": "rock",
+              "at": [
+                0.88,
+                0.42
+              ],
+              "radius": 2.5,
+              "wobble": 1
+            },
+            {
+              "terrain": "forest",
+              "at": [
+                0.92,
+                0.62
+              ],
+              "radius": 4,
+              "radius_y": 10,
+              "density": 0.75,
+              "over": [
+                "grass"
+              ]
+            }
+          ]
+        },
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "shipyard"
+          }
+        ],
+        "army": {
+          "chaika": 2,
+          "cossack": 8
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 2,
+          "start_troops": 2,
+          "keep_home": 2,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": true,
+          "bastions": true,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "landings",
+          "amount": 1
+        },
+        {
+          "type": "capture",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Чайки-перевізники",
+      "description": "Дві чайки везуть десант: козаки й кобзарі по місцю, гармаш — два, вершник іде пішки. Десант висаджується біля табору, бере будівлю, сідає назад, і чайки везуть його додому.",
+      "days": 4,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "map": {
+          "lake": true,
+          "river": true,
+          "rocks": true
+        },
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "shipyard"
+          }
+        ],
+        "army": {
+          "chaika": 2,
+          "cossack": 4,
+          "kobzar": 2,
+          "gunner": 1,
+          "cavalry": 1
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 1,
+          "start_troops": 1,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "capture",
+          "amount": 1
+        },
+        {
+          "type": "landings",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "chaika_word",
+      "name": "Кобзарі на чайці",
+      "description": "Чайка везе трьох кобзарів до беззахисного коронного табору. Чайка — транспорт, а не воїн: висаджені кобзарі беруть будівлі словом.",
+      "days": 4,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "map": {
+          "lake": true,
+          "river": true,
+          "rocks": true
+        },
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "shipyard"
+          }
+        ],
+        "army": {
+          "chaika": 1,
+          "kobzar": 3
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 0,
+          "start_troops": 0,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "settlement",
+            "farm",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "landings",
+          "amount": 1
+        },
+        {
+          "type": "propaganda",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "Оборона",
+      "description": "Корона нападає з першого дня, хвилі ростуть щодня. У місті кам'яні вежі й загін біля Ратуші — місто має вистояти.",
+      "days": 5,
+      "seed": 1648,
+      "mission": {
+        "research_level": 12,
+        "start_townies": 4,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          },
+          {
+            "building": "settlement",
+            "count": 2
+          },
+          {
+            "building": "watchtower",
+            "level": 2,
+            "count": 3
+          }
+        ],
+        "start_resources": {
+          "fish": 20,
+          "bread": 10
+        },
+        "army": {
+          "cossack": 4,
+          "gunner": 1,
+          "cavalry": 1
+        },
+        "royal": {
+          "first_attack_day": 1,
+          "attack_interval_days": 1,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "troop_limit": 8,
+          "spawn_interval_days": 1,
+          "start_troops": 4,
+          "keep_home": 0,
+          "camp": [
+            "royal_barracks",
+            "royal_barracks"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 3,
+            "hussar": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "survive",
+          "amount": 5
+        },
+        {
+          "type": "build",
+          "building": "guild_hall",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "propaganda",
+      "name": "Слово кобзаря",
+      "description": "Три кобзарі проти беззахисних коронних будівель. Захоплення має йти словом, без жодного пострілу.",
+      "days": 5,
+      "seed": 1648,
+      "auto_attack": true,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "kobzar": 3
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 0,
+          "start_troops": 0,
+          "keep_home": 0,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "settlement",
+            "farm",
+            "settlement"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "propaganda",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "crowded",
+      "name": "Тісний екран",
+      "description": "Велике місто, коронний табір і армія всіх типів. Для перевірки інтерфейсу: усе має вміщатися на екрані телефона.",
+      "days": 2,
+      "seed": 1648,
+      "mission": {
+        "research_level": 12,
+        "start_townies": 6,
+        "prebuilt": [
+          {
+            "building": "guild_hall",
+            "level": 3
+          },
+          {
+            "building": "settlement",
+            "level": 3,
+            "count": 6
+          },
+          {
+            "building": "storage_shed",
+            "level": 3,
+            "count": 3
+          },
+          {
+            "building": "well",
+            "level": 3,
+            "count": 2
+          },
+          {
+            "building": "lumberman",
+            "level": 2,
+            "count": 2
+          },
+          {
+            "building": "quarry",
+            "level": 2
+          },
+          {
+            "building": "fishing_hut",
+            "level": 2,
+            "count": 2
+          },
+          {
+            "building": "farm",
+            "level": 2
+          },
+          {
+            "building": "windmill"
+          },
+          {
+            "building": "bakery",
+            "level": 2
+          },
+          {
+            "building": "forge",
+            "level": 2
+          },
+          {
+            "building": "school"
+          },
+          {
+            "building": "market"
+          },
+          {
+            "building": "barracks",
+            "level": 2
+          },
+          {
+            "building": "tavern"
+          },
+          {
+            "building": "shipyard"
+          },
+          {
+            "building": "watchtower",
+            "count": 2
+          }
+        ],
+        "start_resources": {
+          "wood": 40,
+          "stone": 40,
+          "fish": 30,
+          "bread": 30,
+          "steel": 30,
+          "tools": 30,
+          "weapons": 20,
+          "mead": 20,
+          "gold": 500
+        },
+        "army": {
+          "cossack": 3,
+          "gunner": 2,
+          "cavalry": 2,
+          "chaika": 1,
+          "kobzar": 2
+        },
+        "royal": {
+          "first_attack_day": 99,
+          "troop_limit": 4,
+          "start_troops": 4,
+          "keep_home": 1,
+          "attack_interval_days": 4,
+          "attackers_per_wave": 2,
+          "wave_growth": 1,
+          "spawn_interval_days": 1,
+          "camp": [
+            "royal_barracks",
+            "watchtower",
+            "settlement",
+            "farm",
+            "royal_barracks"
+          ],
+          "palisade": true,
+          "recruit": {
+            "royal": 3,
+            "hussar": 1,
+            "royal_gunner": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "survive",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "big_battle",
+      "name": "Велика битва",
+      "description": "Корона одразу веде на Ратушу 56 воїнів, біля неї стоять 66 наших. Для замірів швидкодії бою (--perf) і перевірки, що великий бій доходить до кінця.",
+      "days": 3,
+      "seed": 1648,
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "cossack": 40,
+          "gunner": 12,
+          "cavalry": 12,
+          "kobzar": 2
+        },
+        "royal": {
+          "first_attack_day": 1,
+          "attack_interval_days": 99,
+          "attackers_per_wave": 56,
+          "wave_growth": 0,
+          "troop_limit": 56,
+          "spawn_interval_days": 99,
+          "start_troops": 56,
+          "keep_home": 0,
+          "camp": [
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 3,
+            "hussar": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "survive",
+          "amount": 2
+        },
+        {
+          "type": "build",
+          "building": "guild_hall",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "friendly_fire",
+      "name": "Свої шкодять своїм",
+      "description": "Та сама велика битва, але з правилом вільної гри «Свої шкодять своїм»: ядра б'ють усіх у радіусі, кулі — першого на шляху. Бій має дійти до кінця, а стрільці не мають стояти без діла.",
+      "days": 3,
+      "seed": 1648,
+      "rules": {
+        "friendly_fire": true
+      },
+      "mission": {
+        "research_level": 12,
+        "prebuilt": [
+          {
+            "building": "guild_hall"
+          }
+        ],
+        "army": {
+          "cossack": 40,
+          "gunner": 12,
+          "cavalry": 12,
+          "kobzar": 2
+        },
+        "royal": {
+          "first_attack_day": 1,
+          "attack_interval_days": 99,
+          "attackers_per_wave": 56,
+          "wave_growth": 0,
+          "troop_limit": 56,
+          "spawn_interval_days": 99,
+          "start_troops": 56,
+          "keep_home": 0,
+          "camp": [
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks",
+            "royal_barracks"
+          ],
+          "palisade": false,
+          "recruit": {
+            "royal": 3,
+            "hussar": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "type": "survive",
+          "amount": 2
+        },
+        {
+          "type": "build",
+          "building": "guild_hall",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

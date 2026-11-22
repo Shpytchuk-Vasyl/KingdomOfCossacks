@@ -1,0 +1,765 @@
+{
+  "$schema": "./models.schema.json",
+  "kaykit_root": "res://assets/models/kaykit_medieval_hexagon",
+  "scale": 2.0,
+  "footprint": 1.9,
+  "buildings": {
+    "guild_hall": [
+      "res://assets/models/generated/ratusha_1.glb",
+      "res://assets/models/generated/ratusha_2.glb",
+      "res://assets/models/generated/ratusha_3.glb"
+    ],
+    "settlement": [
+      "res://assets/models/generated/khata_1.glb",
+      "res://assets/models/generated/khata_2.glb",
+      "res://assets/models/generated/khata_3.glb"
+    ],
+    "lumberman": [
+      "res://assets/models/generated/lumberman_1.glb",
+      "res://assets/models/generated/lumberman_2.glb",
+      "res://assets/models/generated/lumberman_3.glb"
+    ],
+    "quarry": [
+      "res://assets/models/generated/quarry_1.glb",
+      "res://assets/models/generated/quarry_2.glb",
+      "res://assets/models/generated/quarry_3.glb"
+    ],
+    "farm": [
+      "res://assets/models/generated/farm_1.glb",
+      "res://assets/models/generated/farm_2.glb",
+      "res://assets/models/generated/farm_3.glb"
+    ],
+    "windmill": [
+      "res://assets/models/generated/windmill_ua.glb"
+    ],
+    "forge": [
+      "res://assets/models/generated/forge_1.glb",
+      "res://assets/models/generated/forge_2.glb",
+      "res://assets/models/generated/forge_3.glb"
+    ],
+    "school": [
+      "res://assets/models/generated/church.glb"
+    ],
+    "market": [
+      "res://assets/models/generated/market.glb"
+    ],
+    "well": [
+      "res://assets/models/generated/well_1.glb",
+      "res://assets/models/generated/well_2.glb",
+      "res://assets/models/generated/well_3.glb"
+    ],
+    "barracks": [
+      "res://assets/models/generated/barracks_1.glb",
+      "res://assets/models/generated/barracks_2.glb",
+      "res://assets/models/generated/barracks_3.glb"
+    ],
+    "powder_mill": [
+      "res://assets/models/generated/powder_mill.glb"
+    ],
+    "foundry": [
+      "res://assets/models/generated/foundry.glb"
+    ],
+    "watchtower": [
+      "res://assets/models/generated/watchtower_1.glb",
+      "res://assets/models/generated/watchtower_2.glb"
+    ],
+    "tavern": [
+      "res://assets/models/generated/tavern_1.glb",
+      "res://assets/models/generated/tavern_2.glb",
+      "res://assets/models/generated/tavern_3.glb"
+    ],
+    "royal_barracks": [
+      "res://assets/models/generated/royal_outpost.glb",
+      "res://assets/models/generated/royal_outpost.glb",
+      "res://assets/models/generated/royal_outpost.glb"
+    ],
+    "fishing_hut": [
+      "res://assets/models/generated/fishing_hut.glb",
+      "res://assets/models/generated/fishing_hut_2.glb",
+      "res://assets/models/generated/fishing_hut_3.glb"
+    ],
+    "bakery": [
+      "res://assets/models/generated/bakery.glb",
+      "res://assets/models/generated/bakery_2.glb",
+      "res://assets/models/generated/bakery_3.glb"
+    ],
+    "storage_shed": [
+      "res://assets/models/generated/storage.glb",
+      "res://assets/models/generated/storage_2.glb",
+      "res://assets/models/generated/storage_3.glb"
+    ],
+    "saltpeter_works": [
+      "res://assets/models/generated/saltpeter.glb"
+    ],
+    "stud_farm": [
+      "res://assets/models/generated/stable.glb"
+    ],
+    "shipyard": [
+      "res://assets/models/generated/shipyard.glb"
+    ]
+  },
+  "building_scale": {
+    "storage_shed": [
+      0.8
+    ],
+    "guild_hall": [
+      1.2,
+      1.1,
+      1.0
+    ],
+    "royal_barracks": [
+      1.0,
+      1.1,
+      1.2
+    ]
+  },
+  "front_yaw": {
+    "fishing_hut": 90,
+    "ratusha_2": 90,
+    "ratusha_3": 90,
+    "farm_3": 90,
+    "quarry": 90,
+    "windmill": 90,
+    "storage_shed": 90,
+    "stud_farm": 90,
+    "tavern_1": 90,
+    "tavern_2": 90,
+    "royal_barracks": 90,
+    "school": -90
+  },
+  "attachments": {
+    "well_1": [
+      {
+        "scene": "res://scenes/buildings/well_water.tscn",
+        "position": [
+          0,
+          0.1,
+          -0.075
+        ],
+        "scale": [
+          0.28,
+          1,
+          0.25
+        ]
+      }
+    ],
+    "well_2": [
+      {
+        "scene": "res://scenes/buildings/well_water.tscn",
+        "position": [
+          0.02,
+          0.2,
+          -0.07
+        ],
+        "scale": [
+          0.42,
+          1,
+          0.36
+        ]
+      }
+    ],
+    "well_3": [
+      {
+        "scene": "res://scenes/buildings/well_water_round.tscn",
+        "position": [
+          0,
+          0.095,
+          0
+        ],
+        "scale": [
+          0.52,
+          1,
+          0.52
+        ]
+      }
+    ]
+  },
+  "spots": {
+    "ratusha_1": {
+      "door": {
+        "position": [
+          0.3,
+          0
+        ],
+        "facing": -90
+      }
+    },
+    "bakery": {
+      "work": [
+        {
+          "position": [
+            -0.68,
+            -0.08
+          ],
+          "facing": 90,
+          "clip": "dig"
+        }
+      ]
+    },
+    "bakery_2": {
+      "work": [
+        {
+          "position": [
+            -0.68,
+            -0.28
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.68,
+            0.02
+          ],
+          "facing": 90,
+          "clip": "dig"
+        }
+      ]
+    },
+    "bakery_3": {
+      "work": [
+        {
+          "position": [
+            -0.7,
+            0
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            0.22,
+            0.55
+          ],
+          "facing": 180
+        },
+        {
+          "position": [
+            0.42,
+            0.55
+          ],
+          "facing": 180
+        }
+      ]
+    },
+    "fishing_hut": {
+      "work": [
+        {
+          "position": [
+            -0.3,
+            0.03,
+            0.05
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "fishing_hut_2": {
+      "work": [
+        {
+          "position": [
+            -0.32,
+            0.03,
+            -0.25
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.32,
+            0.03,
+            0.2
+          ],
+          "facing": -90
+        }
+      ]
+    },
+    "fishing_hut_3": {
+      "work": [
+        {
+          "position": [
+            -0.3,
+            0.03,
+            -0.3
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.3,
+            0.03,
+            0.05
+          ],
+          "facing": -90
+        },
+        {
+          "position": [
+            -0.28,
+            0.03,
+            0.3
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "well_1": {
+      "work": [
+        {
+          "position": [
+            0,
+            0.38
+          ],
+          "facing": 180,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            0.42,
+            0
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.05,
+            -0.45
+          ],
+          "facing": 0,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "well_2": {
+      "work": [
+        {
+          "position": [
+            0.02,
+            -0.45
+          ],
+          "facing": 0,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            0.5,
+            -0.07
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.5,
+            -0.07
+          ],
+          "facing": 90,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "well_3": {
+      "work": [
+        {
+          "position": [
+            0,
+            0.55
+          ],
+          "facing": 180,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            0.55,
+            0
+          ],
+          "facing": -90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.55,
+            0
+          ],
+          "facing": 90,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            0,
+            -0.55
+          ],
+          "facing": 0,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "farm_1": {
+      "work": [
+        {
+          "position": [
+            -0.05,
+            0.22
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            0.2,
+            0.32
+          ],
+          "facing": -90,
+          "clip": "dig"
+        }
+      ]
+    },
+    "farm_2": {
+      "work": [
+        {
+          "position": [
+            0.25,
+            0.6
+          ],
+          "facing": 180,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.25,
+            0.6
+          ],
+          "facing": 180,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            0.58,
+            0.35
+          ],
+          "facing": -90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.58,
+            0.35
+          ],
+          "facing": 90,
+          "clip": "dig"
+        }
+      ]
+    },
+    "farm_3": {
+      "work": [
+        {
+          "position": [
+            -0.1,
+            0.2
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.3,
+            0.32
+          ],
+          "facing": 180,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.35,
+            0.1
+          ],
+          "facing": 0,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.6,
+            -0.2
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            -0.62,
+            0.3
+          ],
+          "facing": 90,
+          "clip": "dig"
+        },
+        {
+          "position": [
+            0,
+            0.62
+          ],
+          "facing": 180,
+          "clip": "dig"
+        }
+      ]
+    },
+    "quarry_1": {
+      "work": [
+        {
+          "position": [
+            0.05,
+            0.3
+          ],
+          "facing": 90,
+          "clip": "chop"
+        }
+      ]
+    },
+    "quarry_2": {
+      "work": [
+        {
+          "position": [
+            -0.45,
+            0.3
+          ],
+          "facing": 90,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            -0.5,
+            0
+          ],
+          "facing": 90,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "quarry_3": {
+      "work": [
+        {
+          "position": [
+            -0.45,
+            0.38
+          ],
+          "facing": 90,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            -0.1,
+            -0.05
+          ],
+          "facing": 0,
+          "clip": "lift_heavy"
+        },
+        {
+          "position": [
+            -0.15,
+            -0.3
+          ],
+          "facing": 180,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            -0.55,
+            0.05
+          ],
+          "facing": 90,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "forge_1": {
+      "work": [
+        {
+          "position": [
+            0.1,
+            0.32
+          ],
+          "facing": 180,
+          "clip": "chop"
+        }
+      ]
+    },
+    "forge_2": {
+      "work": [
+        {
+          "position": [
+            0.3,
+            0.38
+          ],
+          "facing": 180,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            -0.2,
+            0.38
+          ],
+          "facing": 180,
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "forge_3": {
+      "work": [
+        {
+          "position": [
+            -0.05,
+            0.27
+          ],
+          "facing": 90,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            -0.3,
+            0.4
+          ],
+          "facing": 180,
+          "clip": "chop"
+        },
+        {
+          "position": [
+            0.1,
+            0.45
+          ],
+          "facing": 180
+        }
+      ]
+    },
+    "windmill_ua": {
+      "work": [
+        {
+          "position": [
+            -0.42,
+            0.05
+          ],
+          "facing": 90,
+          "clip": "idle"
+        },
+        {
+          "position": [
+            -0.38,
+            0.3
+          ],
+          "facing": 90,
+          "clip": "idle"
+        }
+      ]
+    },
+    "stud_farm": {
+      "work": [
+        {
+          "clip": "lift_heavy"
+        },
+        {
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "shipyard": {
+      "work": [
+        {
+          "clip": "chop"
+        },
+        {
+          "clip": "chop"
+        }
+      ]
+    },
+    "saltpeter_works": {
+      "work": [
+        {
+          "clip": "dig"
+        },
+        {
+          "clip": "dig"
+        }
+      ]
+    },
+    "powder_mill": {
+      "work": [
+        {
+          "clip": "lift_heavy"
+        }
+      ]
+    },
+    "foundry": {
+      "work": [
+        {
+          "clip": "lift_heavy"
+        },
+        {
+          "clip": "lift_heavy"
+        }
+      ]
+    }
+  },
+  "enter": [
+    "guild_hall",
+    "storage_shed",
+    "settlement",
+    "tavern",
+    "school",
+    "barracks_2",
+    "barracks_3",
+    "royal_barracks"
+  ],
+  "character_height": 0.7,
+  "characters": {
+    "townie": "res://assets/models/generated/peasant.glb",
+    "townette": "res://assets/models/generated/peasant_woman.glb"
+  },
+  "carry_size": 0.3,
+  "carry": {
+    "wood": "res://assets/models/generated/carry_wood.glb",
+    "stone": "res://assets/models/generated/carry_stone.glb",
+    "fish": "res://assets/models/generated/carry_fish.glb",
+    "grain": "res://assets/models/generated/carry_grain.glb",
+    "meat": "res://assets/models/generated/carry_meat.glb",
+    "flour": "res://assets/models/generated/carry_flour.glb",
+    "bread": "res://assets/models/generated/carry_bread.glb",
+    "steel": "res://assets/models/generated/carry_steel.glb",
+    "tools": "res://assets/models/generated/carry_tools.glb",
+    "weapons": "res://assets/models/generated/carry_weapons.glb",
+    "mead": "res://assets/models/generated/carry_mead.glb",
+    "saltpeter": "res://assets/models/generated/carry_saltpeter.glb",
+    "gunpowder": "res://assets/models/generated/carry_gunpowder.glb",
+    "gold": "res://assets/models/generated/carry_gold.glb",
+    "water": "res://assets/models/generated/carry_water.glb",
+    "cannon": "res://assets/models/generated/carry_cannon_barrel.glb"
+  },
+  "trees": {
+    "oak": {
+      "model": "res://assets/models/kaykit_forest/Tree_1_A_Color1.gltf",
+      "height": 2.7,
+      "width": 0.9
+    },
+    "birch": {
+      "model": "res://assets/models/kaykit_forest/Tree_2_B_Color1.gltf",
+      "height": 3.1,
+      "width": 0.65
+    },
+    "pine": {
+      "model": "res://assets/models/kaykit_forest/Tree_4_B_Color1.gltf",
+      "height": 3.4
+    },
+    "spruce": {
+      "model": "res://assets/models/kaykit_forest/Tree_4_A_Color1.gltf",
+      "height": 2.9,
+      "width": 1.25
+    }
+  },
+  "stump": "decoration/nature/tree_single_A_cut",
+  "rocks": [
+    "decoration/nature/rock_single_C",
+    "decoration/nature/rock_single_E",
+    "decoration/nature/rock_single_D"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "./free_play.schema.json",
+  "map_sizes": { "small": 32, "medium": 40, "large": 52 },
+
+  "difficulty": {
+    "easy":   { "days": 1.5, "troops": 0.6 },
+    "normal": { "days": 1.0, "troops": 1.0 },
+    "hard":   { "days": 0.7, "troops": 1.5, "outpost_level": 2 }
+  },
+
+  "big_battles": { "troops": 3, "camp": 2, "garrison": 2, "max_per_attack": 3 },
+
+  "rich_start": {
+    "research_level": 12,
+    "townies": 36,
+    "buildings": [
+      { "building": "settlement", "count": 6 }, { "building": "storage_shed", "count": 6 },
+      { "building": "well", "count": 2 }, { "building": "farm", "count": 2 }, { "building": "fishing_hut", "count": 2 },
+      { "building": "lumberman", "count": 2 }, { "building": "quarry", "count": 2 },
+      { "building": "windmill" }, { "building": "bakery" }, { "building": "forge" }, { "building": "school" },
+      { "building": "market" }, { "building": "tavern" }, { "building": "barracks", "count": 2 },
+      { "building": "saltpeter_works" }, { "building": "powder_mill" }, { "building": "foundry" },
+      { "building": "stud_farm" }, { "building": "shipyard" }, { "building": "watchtower", "count": 2 }
+    ],
+    "army": { "cossack": 10, "gunner": 4, "cavalry": 6, "kharakternyk": 2, "kobzar": 3, "chaika": 2 },
+    "resources": {
+      "wood": 100, "stone": 100, "fish": 100, "grain": 100, "meat": 100, "flour": 100, "bread": 100, "steel": 100,
+      "tools": 100, "weapons": 100, "mead": 100, "saltpeter": 100, "gunpowder": 100, "cannon": 100, "horse": 100,
+      "gold": 5000
+    }
+  }
+}

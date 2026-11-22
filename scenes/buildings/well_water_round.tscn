@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://scenes/buildings/well_water.tres" id="1_water"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_water"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.002
+radial_segments = 24
+rings = 0
+cap_bottom = false
+
+[node name="WellWater" type="MeshInstance3D"]
+material_override = ExtResource("1_water")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_water")

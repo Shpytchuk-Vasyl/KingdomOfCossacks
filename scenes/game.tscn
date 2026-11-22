@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/StrategyCamera.cs" id="1_cam"]
+[ext_resource type="Script" path="res://scripts/economy/WorldMap.cs" id="2_map"]
+[ext_resource type="Script" path="res://scripts/economy/Colony.cs" id="3_colony"]
+[ext_resource type="PackedScene" path="res://scenes/sun.tscn" id="4_sun"]
+[ext_resource type="PackedScene" path="res://scenes/rain.tscn" id="5_rain"]
+[ext_resource type="Script" path="res://scripts/campaign/GameLoader.cs" id="6_loader"]
+
+[node name="Game" type="Node3D"]
+
+[node name="Sun" parent="." instance=ExtResource("4_sun")]
+
+[node name="StrategyCamera" type="Camera3D" parent="."]
+script = ExtResource("1_cam")
+Distance = 20.0
+
+[node name="WorldMap" type="Node3D" parent="."]
+script = ExtResource("2_map")
+
+[node name="Colony" type="Node3D" parent="." node_paths=PackedStringArray("Camera", "Map")]
+script = ExtResource("3_colony")
+Camera = NodePath("../StrategyCamera")
+Map = NodePath("../WorldMap")
+
+[node name="GameLoader" type="Node" parent="." node_paths=PackedStringArray("Colony")]
+script = ExtResource("6_loader")
+Colony = NodePath("../Colony")
+
+[node name="Rain" parent="." node_paths=PackedStringArray("Colony", "Sun") instance=ExtResource("5_rain")]
+Colony = NodePath("../Colony")
+Sun = NodePath("../Sun")

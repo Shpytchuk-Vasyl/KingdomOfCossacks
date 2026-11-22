@@ -1,0 +1,7 @@
+{
+  // Дані гри — JSON з коментарями (DataJson дозволяє //), а поруч зі схемою: data/<тека>/<назва>.schema.json.
+  // Схему VS Code бере з "$schema" на початку файлу. Див. __docs/architecture/data-files.md.
+  "files.associations": {
+    "**/data/**/*.json": "jsonc"
+  }
+}

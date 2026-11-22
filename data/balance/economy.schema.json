@@ -1,0 +1,471 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Баланс економіки й війська",
+  "description": "data/balance/economy.json — читає EconomyBalance (scripts/economy/BalanceData.cs) на старті кожної гри. Цифри — за референсом (__docs/game-design/reference.md), тривалості переведено з внутрішніх одиниць оригіналу в секунди наближено. У кожної будівлі — список рівнів; research рівня — рівень науки, що відкриває покращення. Темп: доба 72 с, жителі ходять 1,8 м/с (Walker.Speed); робота (work_seconds) і будівництво (build_seconds) підібрані під цю добу (див. day_seconds і __docs/game-design/economy.md, «Темп»). Невідоме поле чи значення переліку — помилка розбору, як і пропущене обов'язкове поле (числа балансу типового значення в коді не мають).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "day_seconds", "base_storage_cap", "forest_radius", "max_builders", "meal_interval_seconds", "well_reach", "horses",
+    "max_research_level", "research_points_per_level", "research_cost_max_level", "start", "happiness", "weather",
+    "merchant", "military", "royal", "king", "categories", "build_first", "buildings"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "day_seconds": {
+      "type": "number", "exclusiveMinimum": 0,
+      "description": "Тривалість ігрової доби, с. Робота (work_seconds) і будівництво (build_seconds) — у секундах і підібрані під 72 с: з коротшими циклами за добу виходить на третину більше, ніж у референсі, і за 4 хв місто впирається в склад. Подовжиш добу — подовж і цикли. Поле відростає 2 дні (field_regrow_seconds 144 с). Див. __docs/game-design/economy.md, «Темп»."
+    },
+    "base_storage_cap": {
+      "type": "integer", "minimum": 0,
+      "description": "Місткість Ратуші на кожен товар; комори додають свою (storage_bonus). Від неї ж рахується прогрес торгівлі (merchant.volume_per_storage)."
+    },
+    "forest_radius": {
+      "type": "integer", "minimum": 0,
+      "description": "У клітинках: як далеко лісоруб шукає ліс і де ще можна ставити будівлю near_forest."
+    },
+    "max_builders": {
+      "type": "integer", "minimum": 0,
+      "description": "Скільки жителів водночас будує одну будівлю."
+    },
+    "meal_interval_seconds": {
+      "type": "number", "minimum": 0,
+      "description": "Відпочинок господині між трапезами, с. 36 с: хата їсть ~1 раз на добу, як у референсі (заміряно там: хата з'їла 6 риб за ~5 днів). При 27 с новачок падає в бунти, при 54 с — залегко. Скільки годує будівля — рибалка й м'ясо в buildings."
+    },
+    "well_reach": {
+      "type": "integer", "minimum": 0,
+      "description": "У клітинках: далі цього криниця для хати (і для стайні) «не поруч»."
+    },
+    "horses": {
+      "description": "Стайня не робить коней, а тримає їх: конюхи ловлять диких у полі (рецепт із source wild і chance_per_day — шанс за день на одного конюха, 10 %; стайня повна — ловити нікуди, 0), або коня купують у купця. Щодня кожен кінь з'їдає grain_per_horse зерна, і поруч зі стайнею (well_reach клітинок) має бути криниця; голодний чи без води кінь тікає з шансом runaway_chance за добу. Інші склади коней не беруть: без стайні купити коня нікуди, а стартові коні чекають, поки її збудують.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grain_per_horse", "runaway_chance"],
+      "properties": {
+        "grain_per_horse": { "type": "integer", "minimum": 0, "description": "Скільки зерна щодня з'їдає кожен кінь у стайні." },
+        "runaway_chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Шанс за добу, що голодний чи без води кінь утече." }
+      }
+    },
+    "max_research_level": { "type": "integer", "minimum": 0, "description": "Найвищий рівень науки." },
+    "research_points_per_level": {
+      "type": "integer", "minimum": 0,
+      "description": "Рівень науки n коштує n × research_points_per_level очок, але не більше, ніж рівень research_cost_max_level: 7-й…12-й — по 12 очок, як 6-й (без межі 12-й коштував би 24)."
+    },
+    "research_cost_max_level": {
+      "type": "integer", "minimum": 0,
+      "description": "Вище цього рівня наука не дорожчає: кожен наступний рівень коштує, як він (6: з 7-го — як 6-й)."
+    },
+    "start": {
+      "description": "З чим місто починає вільну гру; resources — ще й місію без start_resources.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resources", "townies"],
+      "properties": {
+        "resources": { "$ref": "#/definitions/counts", "description": "Стартові запаси: id ресурсу → скільки." },
+        "townies": { "type": "integer", "minimum": 0, "description": "Скільки жителів на старті." }
+      }
+    },
+    "happiness": {
+      "description": "Настрій міста: з чого починається і що його міняє. Опис — __docs/game-design/economy.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start", "homeless_per_day", "no_food", "monotonous_meal", "no_well", "sunny", "rain", "storm", "strike_threshold",
+        "strike_seconds_per_point", "strike_food_factor", "strike_rest_seconds"
+      ],
+      "properties": {
+        "start": { "type": "number", "description": "Настрій на старті." },
+        "homeless_per_day": { "type": "number", "description": "Зміна настрою щодня за кожного безхатного (у пільгові дні місії, gentle_days, — нуль)." },
+        "no_food": { "type": "number", "description": "Зміна настрою, коли господиня прийшла до порожньої комори." },
+        "monotonous_meal": {
+          "type": ["number", "null"],
+          "description": "Правило «хата хоче різної їжі»: число — скільки дає та сама страва двічі поспіль (бо іншої в місті немає), замість радості за таблицею хати; null — правила немає, будь-яка страва радує за таблицею. Вимкнено: у референсі такого правила немає, хаті важить кількість їжі, а не різноманітність. Мінімум — дві харчові будівлі будь-які (дві ферми теж); опис — __docs/game-design/economy.md, «Їжа»."
+        },
+        "no_well": { "type": "number", "description": "Зміна настрою, коли поруч хати немає криниці." },
+        "sunny": { "type": "number", "description": "Зміна настрою за ясний день." },
+        "rain": { "type": "number", "description": "Зміна настрою за дощовий день." },
+        "storm": { "type": "number", "description": "Зміна настрою за бурю." },
+        "strike_threshold": { "type": "number", "description": "Житель страйкує, якщо настрій ≤ випадкового числа від 0 до цього." },
+        "strike_seconds_per_point": { "type": "number", "minimum": 0, "description": "Страйк триває (100 − настрій) × стільки секунд." },
+        "strike_food_factor": {
+          "type": "number", "minimum": 0,
+          "description": "Вихід з бунту: хто робить їжу (рибалка, обійстя, пекар — риба, м'ясо, хліб), бунтує рідше — поріг × це (0,5 — удвічі рідше), щоб їжа таки доходила до хат і настрій підводився."
+        },
+        "strike_rest_seconds": {
+          "type": "number", "minimum": 0,
+          "description": "Після бунту будь-який житель стільки секунд працює без нового: проміжки, коли їжа таки носиться до хат, і настрій підводиться."
+        }
+      }
+    },
+    "weather": {
+      "description": "Погода дня.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rain_chance", "storm_chance"],
+      "properties": {
+        "rain_chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Шанс дощового дня." },
+        "storm_chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Шанс бурі." }
+      }
+    },
+    "merchant": {
+      "description": "Купець приїздить на stay_days днів кожні interval_min–interval_max днів (зараз — на два дні кожні 3–5). Ціни однакові на купівлю й продаж.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_day", "interval_min", "interval_max", "stay_days", "volume_per_storage", "goods"],
+      "properties": {
+        "first_day": { "type": "number", "minimum": 0, "description": "День першого приїзду." },
+        "interval_min": { "type": "number", "minimum": 0, "description": "Щонайменше стільки днів між приїздами." },
+        "interval_max": { "type": "number", "minimum": 0, "description": "Щонайбільше стільки днів між приїздами." },
+        "stay_days": { "type": "number", "minimum": 0, "description": "Скільки днів купець стоїть у місті." },
+        "volume_per_storage": {
+          "type": "number", "minimum": 0,
+          "description": "Прогрес торгівлі: до обсягу купця (trade_volume Ратуші) додається стільки за кожну одиницю місткості складів понад базову (base_storage_cap): при 0,03 дві комори (+10) → +30 %, три великі склади (+45) → ще +135 %. Комори — більше торгівлі."
+        },
+        "goods": {
+          "description": "Товари купця: id ресурсу → ціна й обсяг. Порядок — як у файлі: у цьому порядку купець щоразу кидає, скільки чого привіз.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/tradeGood" }
+        }
+      }
+    },
+    "military": {
+      "description": "Бої: справжні постріли в реальному часі; пари 1 на 1, зайві чекають. Опис — __docs/game-design/military.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defense_radius", "arrive_radius", "engage_radius", "siege_seconds", "propaganda_siege_seconds", "kobzar_damage_bonus",
+        "kobzar_health_bonus", "persuade_chance", "persuade_interval", "max_per_attack", "landing_reach", "boarding_seconds",
+        "chaika_names", "cossack_strength", "royal_strength", "units", "happiness"
+      ],
+      "properties": {
+        "defense_radius": { "type": "number", "minimum": 0, "description": "У метрах: вільні воїни, приписані ближче за це до будівлі під атакою, стають на захист." },
+        "arrive_radius": { "type": "number", "minimum": 0, "description": "У метрах: воїн ближче за це до будівлі, за яку бій, — уже на місці (чайці додається її дальність)." },
+        "engage_radius": {
+          "type": "number", "minimum": 0,
+          "description": "Радіус сутички, м: воїн у бою, що шукає ціль, бачить і ворогів з інших боїв ближче за це, а нападник в облозі кидається на них. Без нього кожен бачить лише свій бій: коли б'ються за кілька будівель поруч, захисники одної стоять біля тих, хто бере сусідню, і не чіпають їх (і навпаки)."
+        },
+        "siege_seconds": {
+          "type": "number", "minimum": 0,
+          "description": "Скільки секунд облоги, щоб узяти будівлю без захисників. Темп бою повільний навмисно: гравець має встигнути розібратися між «Атакувати» і захопленням, прислати підмогу чи відкликати загін. Тому облога 24 с, словом 12 с, кобзар переконує раз на 10 с."
+        },
+        "propaganda_siege_seconds": {
+          "type": "number", "minimum": 0,
+          "description": "Облога словом: самі кобзарі «переконують» мешканців будівлі без захисників за стільки секунд (швидше за звичайну облогу; чому темп повільний — див. siege_seconds)."
+        },
+        "kobzar_damage_bonus": {
+          "type": "number", "minimum": 0,
+          "description": "Підтримка кобзаря: свій воїн у колі його пісні — у межах дальності кобзаря (range, те саме коло, що видно довкола керованого кобзаря) — б'є на стільки сильніше (0,15 — +15 %). Кілька кобзарів поруч не складаються."
+        },
+        "kobzar_health_bonus": {
+          "type": "number", "minimum": 0,
+          "description": "Підтримка кобзаря: свій воїн у колі його пісні тримає на стільки більше — шкода по ньому ділиться на 1 + це (Unit.TakeDamage). Кілька кобзарів поруч не складаються."
+        },
+        "persuade_chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Шанс, що кобзар без своїх воїнів переконає ворожого воїна скласти зброю за одну спробу." },
+        "persuade_interval": { "type": "number", "minimum": 0, "description": "Раз на стільки секунд кобзарі без своїх воїнів пробують переконати ворога (чому темп повільний — див. siege_seconds)." },
+        "max_per_attack": { "type": "integer", "minimum": 0, "description": "Скільки воїнів можна послати в один напад (з «Великими боями» — більше, free_play.json → big_battles)." },
+        "landing_reach": {
+          "type": "number", "minimum": 0,
+          "description": "Чайка-перевізник: гравець сам садить воїнів на чайку (торкнувся чайки → «Посадити»), і вони сидять там, поки їх не висадять. Послана в напад чайка пливе з тими, хто вже на борту, і висаджує їх на березі, найближчому до цілі, якщо вода є в межах стількох метрів від неї. Хто ще йшов до чайки — іде в бій пішки."
+        },
+        "boarding_seconds": { "type": "number", "minimum": 0, "description": "Після бою десант вертається на чайку; хто не дійшов за стільки секунд — іде додому пішки." },
+        "chaika_names": {
+          "type": "array", "items": { "type": "string" }, "minItems": 1,
+          "description": "Імена чайок. Історичних імен окремих чайок джерела (Боплан, Саричев) не знають — ці вигадані, у дусі часу: свята й покровителі, птахи, вітри, річки Запорожжя, ватажки морських походів (Байда, Кішка, Сагайдачний) і самі походи (Синоп 1614, Кафа 1616, Трапезунт). Нова чайка бере вільне ім'я навмання; усі зайняті — «Покрова II». Кожне ім'я — ключ перекладу (англійською — транслітерація в locale/en.po)."
+        },
+        "cossack_strength": {
+          "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 1,
+          "description": "Сила козака (у % від базового здоров'я max_hp) за рівнем табору: 100 / 150 / 200 %."
+        },
+        "royal_strength": {
+          "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 1,
+          "description": "Сила жовніра (у % від базового здоров'я max_hp) за рівнем коронної застави."
+        },
+        "units": {
+          "description": "Типи воїнів: id → характеристики. Id — у UnitIds (scripts/core/Ids.cs), сцена — scenes/units/<id>.tscn.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/unit" }
+        },
+        "happiness": {
+          "description": "Настрій від боїв: перемоги словом радують місто, загибель козаків — засмучує.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["royal_killed", "cossack_died", "kobzar_died", "converted", "propaganda_capture"],
+          "properties": {
+            "royal_killed": { "type": "number", "description": "Убито коронного воїна." },
+            "cossack_died": { "type": "number", "description": "Загинув козак." },
+            "kobzar_died": { "type": "number", "description": "Загинув кобзар." },
+            "converted": { "type": "number", "description": "Кобзар переконав ворога скласти зброю." },
+            "propaganda_capture": { "type": "number", "description": "Будівлю взято словом." }
+          }
+        }
+      }
+    },
+    "king": {
+      "description": "Похід короля — у всіх режимах: щоразу на every_days-й день (60, 120…) на кожне живе місто (людей і ботів) іде коронне військо, у army_factor раза більше за воїнів цього міста (не менше min_army, не більше max_army), одразу на кілька будівель — до max_targets різних видів з targets (за чергою; Ратушу не чіпає). Склад — як набір застав (royal.recruit). Приходить з краю карти й туди ж вертається; напередодні — гонець. Окремого воїна-короля немає.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["every_days", "army_factor", "min_army", "max_army", "max_targets", "targets"],
+      "properties": {
+        "every_days": { "type": "integer", "minimum": 1, "description": "Похід — на кожен день, кратний цьому." },
+        "army_factor": { "type": "number", "minimum": 0, "description": "У скільки разів коронне військо більше за воїнів міста." },
+        "min_army": { "type": "integer", "minimum": 0, "description": "Щонайменше стільки коронних воїнів у поході на місто." },
+        "max_army": { "type": "integer", "minimum": 0, "description": "Щонайбільше стільки коронних воїнів у поході на місто." },
+        "max_targets": { "type": "integer", "minimum": 0, "description": "На скільки будівель різних видів іде військо одразу." },
+        "targets": { "type": "array", "items": { "type": "string" }, "description": "Id будівель-цілей за чергою (Ратушу похід не чіпає)." }
+      }
+    },
+    "royal": {
+      "$ref": "#/definitions/royal",
+      "description": "Коронний табір і напади у вільній грі (місії кампанії задають свої — mission.royal). Спершу Корона лише спостерігає: перший напад пізно, хвилі ростуть повільно."
+    },
+    "categories": {
+      "description": "Розділи меню будівництва в порядку показу.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/category" }
+    },
+    "build_first": {
+      "type": "array", "items": { "type": "string" },
+      "description": "Базові будівлі — першими в смузі будівництва, у порядку навчання Ганни; решта — за розділами categories."
+    },
+    "buildings": {
+      "description": "Будівлі гравця й Корони. Як додати — __docs/extending/add-a-building.md.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/building" }
+    }
+  },
+  "definitions": {
+    "counts": {
+      "description": "Словник id → кількість. Порядок ключів важить там, де про це сказано (ціна будівлі, ваги набору).",
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "tradeGood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["price", "supply", "demand"],
+      "properties": {
+        "price": { "type": "integer", "minimum": 0, "description": "Ціна в золоті — однакова на купівлю й продаж." },
+        "supply": { "type": "integer", "minimum": -1, "description": "Найбільше, що купець привозить на продаж за один візит; −1 — без обмежень." },
+        "demand": { "type": "integer", "minimum": -1, "description": "Найбільше, що купець готовий купити за один візит; −1 — купець бере скільки завгодно." }
+      }
+    },
+    "unit": {
+      "description": "Тип воїна. Як додати — __docs/extending/add-a-unit.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "max_hp", "damage", "range", "reload_time", "move_speed", "bullet_speed", "ai_spread_degrees"],
+      "properties": {
+        "name": { "type": "string", "description": "Назва українською — ключ перекладу." },
+        "role": {
+          "enum": ["soldier", "kobzar"],
+          "description": "soldier — б'ється: стріляє, рубає або гатить з гармати; kobzar — не стріляє: поруч зі своїми воїнами підсилює їх, сам — переконує ворогів скласти зброю."
+        },
+        "max_hp": { "type": "number", "minimum": 0, "description": "Базове здоров'я (сила за рівнем — military.cossack_strength / royal_strength)." },
+        "damage": { "type": "number", "minimum": 0, "description": "Шкода за постріл чи удар." },
+        "range": { "type": "number", "minimum": 0, "description": "Дальність, м. Для кобзаря — ще й коло його пісні (kobzar_damage_bonus)." },
+        "reload_time": { "type": "number", "minimum": 0, "description": "Секунд між пострілами чи ударами." },
+        "move_speed": { "type": "number", "minimum": 0, "description": "Швидкість, м/с (житель ходить 1,8)." },
+        "bullet_speed": { "type": "number", "minimum": 0, "description": "Швидкість кулі чи ядра, м/с; 0 — б'є впритул." },
+        "ai_spread_degrees": { "type": "number", "minimum": 0, "description": "Розкид пострілу ШІ, градуси; гравець у Контролі стріляє точно туди, куди цілиться." },
+        "melee": { "type": "boolean", "description": "Б'є впритул (кіннота)." },
+        "artillery": { "type": "boolean", "description": "Стріляє ядрами по дузі (гармаші)." },
+        "splash_radius": { "type": "number", "minimum": 0, "description": "Радіус ураження ядра, м." },
+        "structure_multiplier": { "type": "number", "minimum": 0, "default": 0.25, "description": "Множник шкоди проти стін і веж." },
+        "bonus_vs": {
+          "type": "object", "additionalProperties": { "type": "number", "minimum": 0 },
+          "description": "Множник шкоди проти типів воїнів: { \"gunner\": 2.5 }."
+        },
+        "domain": { "enum": ["land", "water"], "default": "land", "description": "water — пливе лише водою (чайка)." },
+        "volley": { "type": "integer", "minimum": 1, "default": 1, "description": "Скільки куль за постріл, віялом (бортовий залп чайки)." },
+        "capacity": { "type": "integer", "minimum": 0, "description": "Скільки місць для десанту (чайка)." },
+        "boat_slots": { "type": "integer", "minimum": 0, "description": "Скільки місць у чайці займає цей воїн; 0 — не сідає (кіннота)." },
+        "steer_by_movement": {
+          "type": "boolean",
+          "description": "Воїн дивиться лише за рухом, а не за прицілом: кінь не біжить задом, на чайці крутять гармати, а не човен."
+        },
+        "turn_speed": { "type": "number", "minimum": 0, "description": "Швидкість повороту, °/с; 0 — миттєво (гармату крутять повільно)." },
+        "aim_arc": { "type": "number", "minimum": 0, "description": "Стріляє лише в межах ± стільки градусів від напрямку погляду (гармати); 0 — куди завгодно." },
+        "bullet_ward": { "type": "number", "minimum": 0, "maximum": 1, "description": "Частка куль, що воїна не беруть (характерник); ядро й шабля б'ють повністю." },
+        "melee_range": { "type": "number", "minimum": 0, "description": "Відстань, з якої стрілець рубає шаблею замість пострілу (характерник); 0 — ні." },
+        "melee_damage": { "type": "number", "minimum": 0, "description": "Шкода шаблею впритул (з melee_range)." },
+        "ability": {
+          "enum": ["morok", null],
+          "description": "Особливе вміння (кнопка дії в Контролі); null чи немає — без вміння. morok — морок: ability_seconds воїн невидимий (вороги губять його з прицілу), перезарядка ability_cooldown; удар чи постріл знімає морок. Нове вміння — гілка в Unit.UseAbility, і допиши його сюди."
+        },
+        "ability_seconds": { "type": "number", "minimum": 0, "description": "Скільки секунд діє вміння." },
+        "ability_cooldown": { "type": "number", "minimum": 0, "description": "Перезарядка вміння, с." }
+      }
+    },
+    "royal": {
+      "description": "Корона: табір і напади (RoyalDef). Складність і «Великі бої» вільної гри масштабують ці числа (free_play.json).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first_attack_day", "attack_interval_days", "attackers_per_wave", "wave_growth", "troop_limit", "spawn_interval_days",
+        "start_troops", "keep_home", "camp", "recruit"
+      ],
+      "properties": {
+        "first_attack_day": { "type": "number", "minimum": 0, "description": "День першого нападу." },
+        "attack_interval_days": { "type": "number", "minimum": 0, "description": "Днів між нападами." },
+        "attackers_per_wave": { "type": "integer", "minimum": 0, "description": "Нападників у першій хвилі." },
+        "wave_growth": { "type": "integer", "minimum": 0, "description": "На скільки воїнів більша кожна наступна хвиля." },
+        "troop_limit": { "type": "integer", "minimum": 0, "description": "Найбільше коронних воїнів на карті (без походу короля): більше застави не набирають." },
+        "spawn_interval_days": { "type": "number", "minimum": 0, "description": "Раз на стільки днів застава, де є місце в залозі, набирає воїна." },
+        "start_troops": { "type": "integer", "minimum": 0, "description": "Скільки воїнів застави мають на старті." },
+        "keep_home": { "type": "integer", "minimum": 0, "description": "Скільки жовнірів Корона завжди лишає вдома: у хвилю їх не посилає." },
+        "camp": { "type": "array", "items": { "type": "string" }, "description": "Будівлі коронного табору (id з buildings)." },
+        "palisade": { "type": "boolean", "description": "Обнести табір частоколом із брамою в бік міста гравця." },
+        "bastions": {
+          "type": "boolean",
+          "description": "Разом із palisade: не прямокутник частоколу, а бастіонна фортеця — вал із частоколом, бастіони, над рікою «кліщі» (FortPlan, Кодак)."
+        },
+        "recruit": {
+          "$ref": "#/definitions/counts",
+          "description": "Кого набирають застави й похід короля і з якою вагою: { \"royal\": 4, \"hussar\": 1 }. Порядок — як у файлі: за ним кидок обирає тип (RoyalAi.PickRecruit)."
+        },
+        "garrison_scale": { "type": "number", "minimum": 0, "default": 1, "description": "У скільки разів більша залога кожної застави, ніж у її рівні (вільна гра, «Великі бої»)." },
+        "outpost_levels": {
+          "type": "array", "items": { "type": "integer", "minimum": 1 }, "default": [1],
+          "description": "Рівні коронних застав табору по черзі: [2, 1] — перша застава 2-го рівня, решта 1-го; бракує — як останній."
+        }
+      }
+    },
+    "category": {
+      "description": "Розділ меню будівництва.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Id розділу — на нього посилається category будівлі." },
+        "name": { "type": "string", "description": "Назва українською — ключ перекладу." },
+        "icon": { "type": "string", "description": "Файл значка з assets/icons без розширення." }
+      }
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_count", "levels"],
+      "properties": {
+        "id": { "type": "string", "description": "Id будівлі. На ті, що бере код, — константи в BuildingIds (scripts/core/Ids.cs)." },
+        "category": { "type": "string", "description": "Розділ меню будівництва (id з categories)." },
+        "placement": {
+          "enum": ["grass", "rock", "shore", "near_forest"], "default": "grass",
+          "description": "Де можна ставити: на траві, на скелі, на березі, біля лісу (у межах forest_radius)."
+        },
+        "max_count": {
+          "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1,
+          "description": "Скільки таких будівель можна мати при рівні Ратуші 1 / 2 / 3; бракує рівня — як останній."
+        },
+        "is_storage": { "type": "boolean", "description": "Склад: туди несуть товари (місткість — base_storage_cap для Ратуші й storage_bonus рівня)." },
+        "keeps": {
+          "type": ["string", "null"],
+          "description": "Склад лише для одного товару (стайня — коні): інші склади цей товар не беруть. Місткість — storage_bonus."
+        },
+        "is_well": { "type": "boolean", "description": "Криниця: вода для хат і рецептів з needs_water." },
+        "is_market": { "type": "boolean", "description": "Ринок: дає торгувати будь-коли, але запас купця поповнюється лише з його приїздом." },
+        "royal_only": { "type": "boolean", "description": "Лише королівська: стоїть у королівському таборі, гравець збудувати не може." },
+        "production_mode": {
+          "enum": ["split", "choice"], "default": "split",
+          "description": "Як працівники будівлі з кількома рецептами діляться між ними: split — працівники діляться між рецептами (ферма: зерно й м'ясо); choice — гравець обирає один рецепт для всіх (кузня: інструменти або зброя)."
+        },
+        "color": { "type": "string", "format": "color-hex", "default": "#ffffff", "description": "Колір моделі з коду (BuildingModels): коробка, поки файлу моделі немає." },
+        "levels": {
+          "type": "array", "items": { "$ref": "#/definitions/buildingLevel" }, "minItems": 1,
+          "description": "Рівні будівлі по черзі; назва будівлі — name першого рівня."
+        }
+      }
+    },
+    "buildingLevel": {
+      "description": "Один рівень будівлі. Покращення до нього відкривається рівнем науки research.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["height"],
+      "properties": {
+        "name": { "type": "string", "description": "Назва українською — ключ перекладу." },
+        "research": { "type": "integer", "minimum": 0, "description": "Рівень науки, що відкриває цей рівень (покращення до нього)." },
+        "cost": {
+          "$ref": "#/definitions/counts",
+          "description": "Ціна: id ресурсу → скільки. Порядок — як у файлі: у цьому порядку будівельники несуть матеріали."
+        },
+        "build_seconds": { "type": "number", "minimum": 0, "description": "Скільки секунд будувати (підібрано під day_seconds)." },
+        "workers": { "type": "integer", "minimum": 0, "description": "Скільки працівників." },
+        "housing": { "type": "integer", "minimum": 0, "description": "Скільки жителів-робітників живе в хаті." },
+        "townettes": { "type": "integer", "minimum": 0, "description": "Скільки господинь у хаті: носять їжу й воду." },
+        "meals": {
+          "type": "array", "items": { "$ref": "#/definitions/meal" },
+          "description": "Порядок, у якому мешканці хати беруть їжу, і скільки щастя дає кожна страва. Господиня несе першу наявну страву (з happiness.monotonous_meal — не ту, що їли минулого разу)."
+        },
+        "storage_bonus": { "type": "integer", "minimum": 0, "description": "Місткість складу на кожен товар (комора; для keeps — лише того товару)." },
+        "trade_volume": {
+          "type": "number", "minimum": 0, "default": 1,
+          "description": "Обсяг торгівлі: купець привозить і купує в стільки разів більше, поки стоїть Ратуша цього рівня. 1 — як є."
+        },
+        "mead_chance": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "Повна корчма: коли всі кобзарі вдома (не в поході) і всі працівники на місці, корчма з цим шансом на день варить mead_amount меду сама — єдине джерело меду, крім купця."
+        },
+        "mead_amount": { "type": "integer", "minimum": 0, "default": 1, "description": "Скільки меду варить повна корчма (mead_chance)." },
+        "garrison": { "type": "integer", "minimum": 0, "description": "Скільки воїнів може бути приписано до будівлі (табір, корчма, верф, застава). Рецепт з unit працює, лише поки в залозі є місце." },
+        "emergency": {
+          "type": "integer", "minimum": 0,
+          "description": "Коронна застава: скільки воїнів наймає на сполох, коли збройний загін іде на неї чи на коронну будівлю поруч (у радіусі захисту), а захисників немає — залога полягла в попередньому бою чи пішла в похід (RoyalAi.CallToArms). Без сполоху, вигравши один бій, можна взяти всі коронні будівлі довкола."
+        },
+        "structure_hp": { "type": "number", "minimum": 0, "description": "Міцність споруди (частокіл, брама, вежа). 0 — звичайна будівля, яку захоплюють, а не руйнують." },
+        "blocking": { "type": "boolean", "description": "Перекриває прохід усім (частокіл, вежа)." },
+        "gate": { "type": "boolean", "description": "Брама: пропускає своїх, зупиняє чужих." },
+        "tower": { "anyOf": [{ "$ref": "#/definitions/tower" }, { "type": "null" }], "description": "Вежа: сама стріляє по найближчому ворогу в межах дальності." },
+        "drink": { "type": "number", "description": "Криниця: щастя за кожне пиття." },
+        "pump_seconds": { "type": "number", "minimum": 0, "default": 3, "description": "Криниця: скільки секунд качати воду." },
+        "field_capacity": { "type": "integer", "minimum": 0, "description": "Скільки зерна дає поле, доки не спустошиться (рецепт із source field)." },
+        "field_regrow_seconds": { "type": "number", "minimum": 0, "description": "За скільки секунд поле після спустошення відростає (144 с — 2 дні)." },
+        "height": { "type": "number", "minimum": 0, "description": "Висота будівлі, м: над нею стоять значки й смужка облоги (модель з файлу може задати свою)." },
+        "productions": {
+          "type": "array", "items": { "$ref": "#/definitions/production" },
+          "description": "Рецепти рівня. У режимі split кожен новий працівник бере рецепт, на якому найменше людей, за рівності — перший у списку."
+        }
+      }
+    },
+    "meal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["food"],
+      "properties": {
+        "food": { "type": "string", "description": "Id ресурсу-страви." },
+        "happiness": { "type": "integer", "description": "Скільки щастя дає страва в цій хаті." }
+      }
+    },
+    "tower": {
+      "description": "Вежа сама стріляє по найближчому ворогу в межах дальності.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["range", "damage", "reload_time"],
+      "properties": {
+        "range": { "type": "number", "minimum": 0, "description": "Дальність, м." },
+        "damage": { "type": "number", "minimum": 0, "description": "Шкода за постріл." },
+        "reload_time": { "type": "number", "minimum": 0, "description": "Секунд між пострілами." }
+      }
+    },
+    "production": {
+      "description": "Рецепт: з чого (inputs) і що робить будівля — ресурс (output), науку (output research) або воїна (unit).",
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["output"] }, { "required": ["unit"] }],
+      "properties": {
+        "inputs": { "$ref": "#/definitions/counts", "description": "Що бере рецепт: id ресурсу → скільки." },
+        "needs_water": { "type": "boolean", "description": "Потрібна вода з криниці поруч." },
+        "output": { "type": "string", "description": "Id ресурсу або research — тоді результат іде в науку, а не на склад." },
+        "unit": { "type": ["string", "null"], "description": "Якщо задано — будівля навчає воїна цього типу (id з military.units), а не робить ресурс." },
+        "max_per_home": { "type": "integer", "minimum": 0, "description": "Скільки таких воїнів може бути приписано до однієї будівлі (характерник — один на Курінь); 0 — без межі." },
+        "amount": { "type": "integer", "minimum": 0, "description": "Скільки виходить за один цикл." },
+        "work_seconds": { "type": "number", "minimum": 0, "description": "Тривалість циклу, с (підібрано під day_seconds)." },
+        "source": {
+          "enum": ["site", "forest", "field", "wild"], "default": "site",
+          "description": "Звідки працівник бере продукт: site — працює просто в будівлі; forest — іде рубати найближчий ліс; field — збирає з поля ферми, яке після спустошення відростає; wild — іде в поле ловити диких (стайня)."
+        },
+        "chance": { "type": "number", "minimum": 0, "maximum": 1, "default": 1, "description": "Шанс, що вихід у поле щось дасть; 1 — завжди. Для ловлі коней натомість задають chance_per_day." },
+        "chance_per_day": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "Шанс за ігровий день на одного працівника (конюх ловить коня з шансом 10 % на день). Задано — шанс одного виходу рахується як частка дня, яку той триває (work_seconds / day_seconds), і chance не діє."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://b1v8xtxfboxs7"]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://b607wr0j3jxnd" path="res://assets/models/generated/horse.glb" id="2_n8gyl"]
+[ext_resource type="PackedScene" uid="uid://btosg26ulf6ge" path="res://assets/models/generated/cavalry.glb" id="3_7mb57"]
+[ext_resource type="PackedScene" uid="uid://ciwg5824dck68" path="res://assets/models/generated/weapon_sabre.glb" id="4_sabre"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nprq2"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g4lb2"]
+animation = &"gallop"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_g4lb2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d4lb2"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_du5rn"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_4lb2d"]
+nodes/output/position = Vector2(700, 60)
+nodes/idle/node = SubResource("AnimationNodeAnimation_nprq2")
+nodes/idle/position = Vector2(220, 0)
+nodes/gallop/node = SubResource("AnimationNodeAnimation_g4lb2")
+nodes/gallop/position = Vector2(0, 140)
+nodes/gallop_speed/node = SubResource("AnimationNodeTimeScale_g4lb2")
+nodes/gallop_speed/position = Vector2(220, 140)
+nodes/death/node = SubResource("AnimationNodeAnimation_d4lb2")
+nodes/death/position = Vector2(220, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_du5rn")
+nodes/state/position = Vector2(460, 60)
+node_connections = [&"output", 0, &"state", &"gallop_speed", 0, &"gallop", &"state", 0, &"idle", &"state", 1, &"gallop_speed", &"state", 2, &"death"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_gctdq"]
+fadein_time = 0.1
+fadeout_time = 0.2
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_shjc3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5bup8"]
+animation = &"ride_slash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uofdp"]
+animation = &"ride_death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2ibc"]
+animation = &"ride_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a0bwx"]
+animation = &"ride_trot"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_3ufw8"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y8qho"]
+nodes/output/position = Vector2(760, 200)
+nodes/ride_idle/node = SubResource("AnimationNodeAnimation_x2ibc")
+nodes/ride_idle/position = Vector2(0, 0)
+nodes/ride_trot/node = SubResource("AnimationNodeAnimation_a0bwx")
+nodes/ride_trot/position = Vector2(0, 140)
+nodes/ride_death/node = SubResource("AnimationNodeAnimation_uofdp")
+nodes/ride_death/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_3ufw8")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_5bup8")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_shjc3")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_gctdq")
+nodes/action/position = Vector2(520, 200)
+node_connections = [&"output", 0, &"action", &"state", 0, &"ride_idle", &"state", 1, &"ride_trot", &"state", 2, &"ride_death", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed"]
+
+[node name="UnitView" instance=ExtResource("1_base")]
+EyeHeight = 1.05
+
+[node name="Bar" parent="."]
+Height = 2.9
+
+[node name="RiderFall" type="Marker3D" parent="." unique_id=1739025611]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 0)
+
+[node name="Horse" parent="." unique_id=418233420 instance=ExtResource("2_n8gyl")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Horse" unique_id=807019501]
+tree_root = SubResource("AnimationNodeBlendTree_4lb2d")
+anim_player = NodePath("../AnimationPlayer")
+parameters/gallop_speed/scale = 1.2
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+
+[node name="Saddle" type="BoneAttachment3D" parent="Horse" unique_id=1503371921]
+bone_name = "Torso2"
+bone_idx = 3
+use_external_skeleton = true
+external_skeleton = NodePath("../RootNode/AnimalArmature/Skeleton3D")
+
+[node name="Seat" type="Node3D" parent="Horse/Saddle" unique_id=640211934]
+transform = Transform3D(-0.0045454544, 0, 0, 0, -4.2737516e-05, 0.0045452537, 0, 0.0045452546, 4.273806e-05, 0, 0.00054998026, -0.004350025)
+
+[node name="Rider" parent="Horse/Saddle/Seat" unique_id=1704810135 instance=ExtResource("3_7mb57")]
+unique_name_in_owner = true
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0.83, -0.19)
+
+[node name="AnimationTree" type="AnimationTree" parent="Horse/Saddle/Seat/Rider" unique_id=532954723]
+tree_root = SubResource("AnimationNodeBlendTree_y8qho")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 0.5
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0
+
+[node name="RightHand" type="BoneAttachment3D" parent="Horse/Saddle/Seat/Rider" unique_id=1290485557]
+bone_name = "mixamorig_RightHand"
+bone_idx = 44
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Sabre" parent="Horse/Saddle/Seat/Rider/RightHand" unique_id=383911702 instance=ExtResource("4_sabre")]
+transform = Transform3D(-0.0464035, -0.225168, 0.440677, 0.484692, -0.109986, -0.00515985, 0.0998506, 0.429246, 0.229842, 0.010518, 0.312713, -0.00743464)

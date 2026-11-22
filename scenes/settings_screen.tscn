@@ -1,0 +1,146 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SettingsScreen.cs" id="1_settings"]
+
+[node name="SettingsScreen" type="PanelContainer"]
+process_mode = 3
+offset_right = 760.0
+offset_bottom = 420.0
+script = ExtResource("1_settings")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="General" type="VBoxContainer" parent="Box/Columns"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SoundHeading" type="Label" parent="Box/Columns/General"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Music" type="CheckButton" parent="Box/Columns/General"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MusicVolumeRow" type="HBoxContainer" parent="Box/Columns/General"]
+layout_mode = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="Box/Columns/General/MusicVolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="MusicVolume" type="HSlider" parent="Box/Columns/General/MusicVolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 1.0
+step = 0.05
+
+[node name="SoundVolumeRow" type="HBoxContainer" parent="Box/Columns/General"]
+layout_mode = 2
+
+[node name="SoundVolumeLabel" type="Label" parent="Box/Columns/General/SoundVolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="SoundVolume" type="HSlider" parent="Box/Columns/General/SoundVolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 1.0
+step = 0.05
+
+[node name="GameHeading" type="Label" parent="Box/Columns/General"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Advisor" type="CheckButton" parent="Box/Columns/General"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Graphics" type="VBoxContainer" parent="Box/Columns"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GraphicsHeading" type="Label" parent="Box/Columns/Graphics"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Quality" type="HSlider" parent="Box/Columns/Graphics"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+rounded = true
+scrollable = false
+tick_count = 4
+ticks_on_borders = true
+
+[node name="QualityNames" type="HBoxContainer" parent="Box/Columns/Graphics"]
+layout_mode = 2
+
+[node name="VeryLow" type="Label" parent="Box/Columns/Graphics/QualityNames"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Low" type="Label" parent="Box/Columns/Graphics/QualityNames"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="Medium" type="Label" parent="Box/Columns/Graphics/QualityNames"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="High" type="Label" parent="Box/Columns/Graphics/QualityNames"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="PresetInfo" type="Label" parent="Box/Columns/Graphics"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0

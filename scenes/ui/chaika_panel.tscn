@@ -1,0 +1,220 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ChaikaPanel.cs" id="1_panel"]
+[ext_resource type="Texture2D" path="res://assets/icons/cossack.svg" id="2_cossack"]
+[ext_resource type="Texture2D" path="res://assets/icons/kobzar.svg" id="3_kobzar"]
+[ext_resource type="Texture2D" path="res://assets/icons/cannon.svg" id="4_cannon"]
+[ext_resource type="Texture2D" path="res://assets/icons/confirm.svg" id="5_confirm"]
+[ext_resource type="Texture2D" path="res://assets/icons/kharakternyk.svg" id="6_kharakternyk"]
+
+[node name="ChaikaPanel" type="PanelContainer"]
+offset_right = 440.0
+offset_bottom = 360.0
+script = ExtResource("1_panel")
+CrestIcon = "chaika"
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+
+[node name="Seats" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SeatsBar" type="HBoxContainer" parent="Content/Seats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="SeatsLabel" type="Label" parent="Content/Seats"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Rows" type="GridContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="CossackIcon" type="TextureRect" parent="Content/Rows"]
+self_modulate = Color(0.4, 0.55, 0.95, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_cossack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CossackLabel" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="CossackMinus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "−"
+
+[node name="CossackPlus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="KharakternykIcon" type="TextureRect" parent="Content/Rows"]
+self_modulate = Color(0.4, 0.55, 0.95, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_kharakternyk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KharakternykLabel" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="KharakternykMinus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "−"
+
+[node name="KharakternykPlus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="KobzarIcon" type="TextureRect" parent="Content/Rows"]
+self_modulate = Color(0.4, 0.55, 0.95, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_kobzar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KobzarLabel" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="KobzarMinus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "−"
+
+[node name="KobzarPlus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="GunnerIcon" type="TextureRect" parent="Content/Rows"]
+self_modulate = Color(0.4, 0.55, 0.95, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_cannon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GunnerLabel" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="GunnerMinus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "−"
+
+[node name="GunnerPlus" type="Button" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="CavalryNote" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UnloadAll" type="Button" parent="Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Spacer" type="Control" parent="Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/icon_max_width = 34
+icon = ExtResource("5_confirm")
+icon_alignment = 1
+expand_icon = true

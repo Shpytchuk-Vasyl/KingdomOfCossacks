@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/Sun.cs" id="1_sun"]
+
+[node name="Sun" type="DirectionalLight3D"]
+rotation = Vector3(-0.7, 0.52, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 2.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.5
+directional_shadow_max_distance = 50.0
+script = ExtResource("1_sun")

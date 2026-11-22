@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://piptzmwxx40k" path="res://scenes/units/unit_view.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bde4rw7vlx5hf" path="res://assets/models/generated/kharakternyk.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://dyhg1at3rk7sm" path="res://assets/models/generated/weapon_pistol.glb" id="3_pistol"]
+[ext_resource type="PackedScene" uid="uid://ciwg5824dck68" path="res://assets/models/generated/weapon_sabre.glb" id="4_sabre"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_walk"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fall"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_shoot"]
+animation = &"shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_slash"]
+animation = &"slash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cast"]
+animation = &"cast"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_state"]
+xfade_time = 0.2
+allow_transition_to_self = true
+input_0/name = "still"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_action"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_action"]
+fadein_time = 0.1
+fadeout_time = 0.3
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_melee"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_melee"]
+fadein_time = 0.1
+fadeout_time = 0.3
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_cast"]
+fadein_time = 0.15
+fadeout_time = 0.3
+break_loop_at_end = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_root"]
+nodes/output/position = Vector2(1040, 200)
+nodes/idle/node = SubResource("AnimationNodeAnimation_idle")
+nodes/idle/position = Vector2(0, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_walk")
+nodes/walk/position = Vector2(0, 140)
+nodes/fall/node = SubResource("AnimationNodeAnimation_fall")
+nodes/fall/position = Vector2(0, 280)
+nodes/state/node = SubResource("AnimationNodeTransition_state")
+nodes/state/position = Vector2(260, 100)
+nodes/attack/node = SubResource("AnimationNodeAnimation_shoot")
+nodes/attack/position = Vector2(0, 440)
+nodes/action_speed/node = SubResource("AnimationNodeTimeScale_action")
+nodes/action_speed/position = Vector2(260, 440)
+nodes/action/node = SubResource("AnimationNodeOneShot_action")
+nodes/action/position = Vector2(520, 200)
+nodes/slash/node = SubResource("AnimationNodeAnimation_slash")
+nodes/slash/position = Vector2(260, 600)
+nodes/melee_speed/node = SubResource("AnimationNodeTimeScale_melee")
+nodes/melee_speed/position = Vector2(520, 600)
+nodes/melee/node = SubResource("AnimationNodeOneShot_melee")
+nodes/melee/position = Vector2(700, 200)
+nodes/cast_clip/node = SubResource("AnimationNodeAnimation_cast")
+nodes/cast_clip/position = Vector2(700, 600)
+nodes/cast/node = SubResource("AnimationNodeOneShot_cast")
+nodes/cast/position = Vector2(880, 200)
+node_connections = [&"output", 0, &"cast", &"state", 0, &"idle", &"state", 1, &"walk", &"state", 2, &"fall", &"action_speed", 0, &"attack", &"action", 0, &"state", &"action", 1, &"action_speed", &"melee_speed", 0, &"slash", &"melee", 0, &"action", &"melee", 1, &"melee_speed", &"cast", 0, &"melee", &"cast", 1, &"cast_clip"]
+
+[node name="UnitView" instance=ExtResource("1_base")]
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Model"]
+tree_root = SubResource("AnimationNodeBlendTree_root")
+anim_player = NodePath("../AnimationPlayer")
+parameters/state/current_state = ""
+parameters/state/transition_request = ""
+parameters/state/current_index = -1
+parameters/action_speed/scale = 1.0
+parameters/action/active = false
+parameters/action/internal_active = false
+parameters/action/request = 0
+parameters/melee_speed/scale = 1.0
+parameters/melee/active = false
+parameters/melee/internal_active = false
+parameters/melee/request = 0
+parameters/cast/active = false
+parameters/cast/internal_active = false
+parameters/cast/request = 0
+
+[node name="RightHand" type="BoneAttachment3D" parent="Model"]
+bone_name = "mixamorig_RightHand"
+bone_idx = 45
+use_external_skeleton = true
+external_skeleton = NodePath("../Armature/Skeleton3D")
+
+[node name="Pistol" parent="Model/RightHand" instance=ExtResource("3_pistol")]
+unique_name_in_owner = true
+transform = Transform3D(0.0984, -0.0834, 0.2708, 0.1327, 0.2669, 0.034, -0.2504, 0.1086, 0.1244, 0.0427, 0.0114, -0.135)
+
+[node name="Sabre" parent="Model/RightHand" instance=ExtResource("4_sabre")]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(-0.0464035, -0.225168, 0.440677, 0.484692, -0.109986, -0.00515985, 0.0998506, 0.429246, 0.229842, 0.010518, 0.312713, -0.00743464)

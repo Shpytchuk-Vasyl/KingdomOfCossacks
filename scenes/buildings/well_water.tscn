@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://scenes/buildings/well_water.tres" id="1_water"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+size = Vector2(1, 1)
+
+[node name="WellWater" type="MeshInstance3D"]
+material_override = ExtResource("1_water")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_water")

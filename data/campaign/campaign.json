@@ -1,0 +1,421 @@
+{
+  "$schema": "./campaign.schema.json",
+  "regions": [
+    {
+      "id": "sich", "name": "Запорозька Січ", "year": "січень 1648", "lonlat": [34.4, 47.6],
+      "start": true, "neighbors": ["zhovti_vody"],
+      "briefing": "Підстароста Чаплинський відібрав у Хмельницького Суботів, а у вас, пане сотнику, — хутір. Богдан утік на Запорожжя, і на Микитиному Розі козаки обрали його гетьманом. Повстання починається тут. Облаштуйте табір: війську потрібен тил — хати, дерево, риба й м'ясо.",
+      "outro": "Хутір ми втратили, пане. Зате тут — наше.",
+      "bonus": { "fish": 2 },
+      "mission": {
+        "map": {
+          // Острів у широкому Дніпрі нижче порогів (як Хортиця чи Чортомлик): місто на острові, плавні за протокою.
+          "size": 36, "seed": 1648, "forest": 0.35,
+          "features": [
+            // Плавні за протокою: озерця й верболіз
+            { "terrain": "water", "at": [0.06, 0.5], "radius": 5, "radius_y": 18, "density": 0.45, "wobble": 2 },
+            { "terrain": "forest", "at": [0.06, 0.5], "radius": 5, "radius_y": 18, "density": 0.5, "over": ["grass"] },
+            // Дніпро — широке річище на сході
+            { "terrain": "water", "path": [[0.82, -0.1], [0.78, 0.3], [0.82, 0.7], [0.77, 1.1]], "width": 8, "wobble": 1.5 },
+            // Протока — вузьке річище обходить острів із заходу
+            { "terrain": "water", "path": [[0.8, -0.02], [0.5, 0.06], [0.24, 0.22], [0.18, 0.52], [0.26, 0.84], [0.5, 0.95], [0.8, 1.02]], "width": 3, "wobble": 1 },
+            // Пороги вище по річці — каміння в річищі
+            { "terrain": "rock", "path": [[0.62, 0.0], [0.98, 0.1]], "width": 3, "density": 0.3, "over": ["water"] },
+            // Скелястий північний мис острова
+            { "terrain": "rock", "at": [0.44, 0.17], "radius": 3, "radius_y": 2, "wobble": 1, "over": ["grass", "forest"] },
+            // Діброви в балках на півдні острова
+            { "terrain": "forest", "at": [0.45, 0.76], "radius": 7, "radius_y": 5, "density": 0.7, "over": ["grass"] },
+            // Ліс на лівому березі за Дніпром
+            { "terrain": "forest", "at": [0.98, 0.5], "radius": 3, "radius_y": 25, "density": 0.8, "over": ["grass"] }
+          ]
+        },
+        "start_resources": { "wood": 6, "stone": 4, "fish": 6, "gold": 5 },
+        "gentle_days": 4,
+        "royal": null,
+        "goals": [
+          { "type": "build", "building": "settlement", "amount": 2 },
+          { "type": "build", "building": "lumberman", "amount": 1 },
+          { "type": "build", "building": "fishing_hut", "amount": 1 },
+          // Дві харчові будівлі — мінімум, щоб хати не голодували: риба й м'ясо.
+          { "type": "build", "building": "farm", "amount": 1 },
+          { "type": "townies", "amount": 5 }
+        ]
+      }
+    },
+    {
+      "id": "zhovti_vody", "name": "Жовті Води", "year": "квітень–травень 1648", "lonlat": [33.5, 48.35],
+      "neighbors": ["sich", "korsun"],
+      "briefing": "Назустріч нам іде авангард коронного війська під проводом Стефана Потоцького. Під Жовтими Водами ми взяли його в облогу, а реєстрові козаки, що пливли Дніпром проти нас, повернули шаблі й перейшли до гетьмана. Табір уже стоїть: навчіть козаків і візьміть коронну заставу — силою або словом.",
+      "outro": "Кажуть, реєстровці перейшли без єдиного пострілу. Слово — теж зброя.",
+      "bonus": { "weapons": 1 },
+      "mission": {
+        "map": {
+          // Відкритий степ: річечка Жовта з бродами, ставок, байраки (балки з лісом); коронний табір — за річкою.
+          "size": 34, "seed": 1649, "forest": 0.5, "camp": [0.88, 0.3],
+          "features": [
+            // Жовта — з півночі на південь, два броди
+            { "terrain": "water", "path": [[0.7, -0.05], [0.74, 0.25], [0.69, 0.5], [0.75, 0.75], [0.71, 1.05]], "width": 2, "wobble": 0.7, "fords": [0.32, 0.68] },
+            // Ставок на Жовтій
+            { "terrain": "water", "at": [0.7, 0.6], "radius": 3, "radius_y": 2.2, "wobble": 1 },
+            // Байраки — балки, зарослі лісом
+            { "terrain": "forest", "path": [[-0.05, 0.12], [0.18, 0.25], [0.36, 0.2]], "width": 2.5, "wobble": 1, "over": ["grass"] },
+            { "terrain": "forest", "path": [[0.06, 0.95], [0.22, 0.74], [0.4, 0.7]], "width": 2.5, "wobble": 1, "over": ["grass"] },
+            { "terrain": "forest", "path": [[0.42, 1.05], [0.5, 0.86], [0.62, 0.82]], "width": 2, "wobble": 1, "over": ["grass"] },
+            { "terrain": "forest", "path": [[1.05, 0.62], [0.92, 0.66], [0.84, 0.58]], "width": 2, "wobble": 1, "over": ["grass"] },
+            // Каміння у верхів'ї балки
+            { "terrain": "rock", "at": [0.33, 0.7], "radius": 2.5, "wobble": 1 }
+          ]
+        },
+        "start_resources": { "wood": 8, "stone": 6, "fish": 6, "bread": 6, "weapons": 3, "gold": 20 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" } ],
+        "royal": {
+          "camp": ["royal_barracks", "settlement"], "palisade": false,
+          "first_attack_day": 12, "attack_interval_days": 6, "attackers_per_wave": 1, "wave_growth": 0,
+          "troop_limit": 3, "spawn_interval_days": 3, "start_troops": 2, "keep_home": 1,
+          "recruit": { "royal": 1 }
+        },
+        "goals": [ { "type": "clear" } ]
+      }
+    },
+    {
+      "id": "korsun", "name": "Корсунь", "year": "травень 1648", "lonlat": [31.25, 49.4],
+      "neighbors": ["zhovti_vody", "chyhyryn", "uman", "bila_tserkva"],
+      "briefing": "Під Корсунем ми з кіннотою Тугай-бея розбили коронне військо; ціна союзу з ордою — ясир, який женуть у Крим. Коронні гетьмани Потоцький і Калиновський у полоні, король Владислав помер — у Короні безкоролів'я. Шляхта тікає, кидаючи маєтки, а князь Ярема Вишневецький збирає нове військо за Дніпром. Візьміть три коронні будівлі, щоб округа стала нашою.",
+      "outro": "Короля нема, а шляхта є. Боюсь, це тільки початок.",
+      "bonus": { "bread": 2 },
+      "mission": {
+        "map": {
+          // Рось із заходу на схід, гранітні береги; лісисті пагорби на півдні; коронний табір нижче за течією — і чайкам дістати.
+          "size": 34, "seed": 1650, "forest": 0.15, "camp": [0.82, 0.42],
+          "features": [
+            // Граніт уздовж берегів Росі
+            { "terrain": "rock", "path": [[-0.05, 0.3], [0.3, 0.22], [0.6, 0.3], [1.05, 0.22]], "width": 7, "density": 0.6, "wobble": 1 },
+            // Рось, брід вище за течією
+            { "terrain": "water", "path": [[-0.05, 0.3], [0.3, 0.22], [0.6, 0.3], [1.05, 0.22]], "width": 3, "wobble": 0.8, "fords": [0.15] },
+            // Лісисті пагорби
+            { "terrain": "forest", "at": [0.18, 0.74], "radius": 8, "radius_y": 6, "density": 0.75, "over": ["grass"] },
+            { "terrain": "forest", "at": [0.52, 0.94], "radius": 7, "radius_y": 4, "density": 0.7, "over": ["grass"] },
+            // Ліс за Россю
+            { "terrain": "forest", "at": [0.5, 0.04], "radius": 20, "radius_y": 3, "density": 0.75, "over": ["grass"] },
+            // Поле під коронним табором
+            { "terrain": "grass", "at": [0.84, 0.44], "radius": 5, "over": ["forest", "rock"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 8, "fish": 5, "bread": 8, "weapons": 4, "gold": 30 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" } ],
+        "royal": {
+          "camp": ["royal_barracks", "settlement", "farm", "royal_barracks", "settlement"], "palisade": false,
+          "first_attack_day": 10, "attack_interval_days": 5, "attackers_per_wave": 1, "wave_growth": 1,
+          "troop_limit": 5, "spawn_interval_days": 2, "start_troops": 3, "keep_home": 1,
+          "recruit": { "royal": 4, "hussar": 1 }
+        },
+        "goals": [ { "type": "capture", "amount": 3 } ]
+      }
+    },
+    {
+      "id": "chyhyryn", "name": "Чигирин", "year": "червень 1648", "lonlat": [32.66, 49.08],
+      "neighbors": ["korsun", "pyliavtsi"],
+      "briefing": "Чигирин — гетьманська столиця, сюди вже їдуть перші посольства. Гетьман каже: шаблями держави не збудуєш — потрібні школа, хліб і спокій у містах. Розбудуйте місто, нагодуйте людей і відкрийте Братську школу.",
+      "outro": "Школа, пане сотнику. Наші діти вчитимуться читати універсали.",
+      "bonus": { "mead": 2 },
+      "mission": {
+        "map": {
+          // Тясмин з південного заходу на північний схід, над ним Замкова гора; плавні на тому березі, лісостеп.
+          "size": 34, "seed": 1651, "forest": 0.15,
+          "features": [
+            // Замкова гора — висота над містом; скеля — на її західному схилі, решта горба трав'яна:
+            // гора з суцільного каменю неприродна
+            { "terrain": "rock", "at": [0.42, 0.31], "radius": 2.2, "radius_y": 1.9, "wobble": 1 },
+            { "hill": 2.4, "at": [0.46, 0.3], "radius": 5, "radius_y": 4.5 },
+            // Тясмин
+            { "terrain": "water", "path": [[0.1, 1.05], [0.2, 0.62], [0.36, 0.3], [0.5, 0.12], [0.62, -0.05]], "width": 3, "wobble": 0.8 },
+            // Плавні на тому березі
+            { "terrain": "water", "at": [0.1, 0.3], "radius": 5, "radius_y": 8, "density": 0.4, "wobble": 1.5 },
+            // Чорний ліс на сході
+            { "terrain": "forest", "at": [0.92, 0.6], "radius": 5, "radius_y": 14, "density": 0.75, "over": ["grass"] },
+            // Поля довкола міста
+            { "terrain": "grass", "at": [0.55, 0.62], "radius": 8, "density": 0.85, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 10, "fish": 6, "gold": 40, "mead": 4, "tools": 5 },
+        "royal": null,
+        "goals": [
+          { "type": "research", "amount": 2 },
+          { "type": "happiness", "amount": 75 },
+          { "type": "resource", "resource": "bread", "amount": 10 }
+        ]
+      }
+    },
+    {
+      "id": "uman", "name": "Умань", "year": "червень 1648", "lonlat": [30.22, 48.75], "optional": true,
+      "neighbors": ["korsun", "pyliavtsi"],
+      "briefing": "Умань — багате торгове місто на шляху до Дикого Поля. Полковник Ганжа вже тут, але скарбниця порожня, а купці бояться їхати: місто пам'ятає різанину, і тут нас не всі раді бачити. Налагодьте торгівлю й зберіть скарбницю для війська, поки шляхта не отямилась.",
+      "outro": "Золото зібрали. Дай Боже, щоб воно пішло на хліб, а не на помсту.",
+      "defeat": "Умань так і не дала грошей на військо.",
+      "bonus": { "steel": 2 },
+      "mission": {
+        "map": {
+          // Лісостеп: річечка Уманка зі ставками й греблею, Софіївка (граніт і ставок), поля довкола міста.
+          "size": 34, "seed": 1652, "forest": 0.2, "camp": [0.85, 0.8],
+          "features": [
+            // Уманка — гребля посередині
+            { "terrain": "water", "path": [[-0.05, 0.32], [0.25, 0.28], [0.5, 0.18], [0.75, 0.24], [1.05, 0.16]], "width": 1.5, "wobble": 0.6, "fords": [0.52] },
+            // Ставки на Уманці
+            { "terrain": "water", "at": [0.25, 0.29], "radius": 3.5, "radius_y": 2.5 },
+            { "terrain": "water", "at": [0.74, 0.24], "radius": 2.5, "radius_y": 2 },
+            // Софіївка: гранітні скелі над ставком
+            { "terrain": "rock", "at": [0.22, 0.7], "radius": 3, "radius_y": 2.5, "wobble": 1.2 },
+            { "terrain": "water", "at": [0.3, 0.8], "radius": 2.5, "radius_y": 2 },
+            // Гаї по ярах
+            { "terrain": "forest", "at": [0.06, 0.55], "radius": 4, "radius_y": 9, "density": 0.75, "over": ["grass"] },
+            { "terrain": "forest", "at": [0.55, 0.96], "radius": 8, "radius_y": 3, "density": 0.75, "over": ["grass"] },
+            // Поля довкола міста
+            { "terrain": "grass", "at": [0.6, 0.55], "radius": 7, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 6, "fish": 6, "gold": 10 },
+        "royal": {
+          "camp": ["royal_barracks", "settlement"], "palisade": false,
+          "first_attack_day": 14, "attack_interval_days": 7, "attackers_per_wave": 1, "wave_growth": 0,
+          "troop_limit": 3, "spawn_interval_days": 3, "start_troops": 2, "keep_home": 1,
+          "recruit": { "royal": 1 }
+        },
+        "goals": [ { "type": "resource", "resource": "gold", "amount": 200 } ],
+        // 200 золота за 35 днів: бот, що лише продає надлишки, збирає до 35-го дня ~117 і програє. Без іншого заробітку
+        // (кузня, продаж інструментів) місію не пройти.
+        "time_limit_days": 35
+      }
+    },
+    {
+      "id": "bila_tserkva", "name": "Біла Церква", "year": "червень–липень 1648", "lonlat": [30.11, 49.8],
+      "neighbors": ["korsun", "kyiv"],
+      "briefing": "Гетьман видав із Білої Церкви універсал: міщани й селяни готові стати до нас — потрібне лише слово. Тут не стріляють: табір заборонено. Хай кобзарі переконають коронні залоги, і місто стане нашим без крові.",
+      "outro": "Без крові. Запам'ятайте цей день, пане, — таких буде мало.",
+      "bonus": { "flour": 2 },
+      "mission": {
+        "map": {
+          // Рось петлею обходить місто із заходу й півночі, скелі Замкової гори над нею; довкола ліси.
+          "size": 34, "seed": 1653, "forest": 0.0, "camp": [0.82, 0.8],
+          "features": [
+            // Скелі Замкової гори над Россю
+            { "terrain": "rock", "at": [0.37, 0.38], "radius": 3.2, "radius_y": 2.5, "wobble": 1 },
+            // Гранітні брили в лісі на сході
+            { "terrain": "rock", "at": [0.72, 0.6], "radius": 1.8, "wobble": 1 },
+            // Рось
+            { "terrain": "water", "path": [[-0.05, 0.78], [0.25, 0.72], [0.32, 0.4], [0.55, 0.2], [0.82, 0.32], [1.05, 0.28]], "width": 3, "wobble": 0.8 },
+            // Поля довкола міста й перед коронним табором
+            { "terrain": "grass", "at": [0.55, 0.55], "radius": 7, "density": 0.85, "over": ["forest"] },
+            { "terrain": "grass", "at": [0.82, 0.8], "radius": 5, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 8, "fish": 5, "bread": 10, "mead": 6, "gold": 30 },
+        "disabled": ["barracks"],
+        "royal": {
+          "camp": ["royal_barracks", "settlement", "settlement", "farm"], "palisade": false,
+          "first_attack_day": 30, "attack_interval_days": 8, "attackers_per_wave": 1, "wave_growth": 0,
+          "troop_limit": 2, "spawn_interval_days": 4, "start_troops": 1, "keep_home": 1,
+          "recruit": { "royal": 1 }
+        },
+        "goals": [ { "type": "propaganda", "amount": 3 } ]
+      }
+    },
+    {
+      "id": "pyliavtsi", "name": "Пилявці", "year": "вересень 1648", "lonlat": [27.6, 49.7],
+      "neighbors": ["chyhyryn", "uman", "lviv", "kyiv"],
+      "briefing": "Під Пилявцями стало нове коронне військо — пишне, з гусарією й гарматами, а на чолі три регіментарі, яких козаки прозвали «перина, латина й дитина». З ними й князь Вишневецький. Вони втечуть, кинувши обози, — але спершу треба зламати частокіл. Без гармашів не обійтися.",
+      "outro": "Втекли, покинувши навіть сідла. А князь Ярема — знову вислизнув.",
+      "bonus": { "gunpowder": 2 },
+      "mission": {
+        "map": {
+          // Долина Ікви: заболочена заплава, млинові ставки й греблі-броди; лісисті схили; коронний табір за річкою.
+          "size": 34, "seed": 1654, "forest": 0.1, "camp": [0.84, 0.5],
+          "features": [
+            // Заплава — болото плямами
+            { "terrain": "water", "path": [[0.6, -0.05], [0.62, 0.35], [0.57, 0.65], [0.62, 1.05]], "width": 7, "density": 0.3, "wobble": 1.5, "fords": [0.3, 0.7] },
+            // Млинові ставки
+            { "terrain": "water", "at": [0.62, 0.16], "radius": 2.5, "radius_y": 3.5 },
+            { "terrain": "water", "at": [0.59, 0.86], "radius": 2.2, "radius_y": 3 },
+            // Іква, дві греблі
+            { "terrain": "water", "path": [[0.6, -0.05], [0.62, 0.35], [0.57, 0.65], [0.62, 1.05]], "width": 2.5, "wobble": 0.7, "fords": [0.3, 0.7] },
+            // Лісисті схили долини
+            { "terrain": "forest", "at": [0.1, 0.5], "radius": 6, "radius_y": 16, "density": 0.75, "over": ["grass"] },
+            { "hill": 1.6, "at": [0.08, 0.5], "radius": 7, "radius_y": 16 },
+            { "terrain": "forest", "at": [0.97, 0.1], "radius": 4, "radius_y": 6, "density": 0.75, "over": ["grass"] },
+            // Каміння на схилі
+            { "terrain": "rock", "at": [0.26, 0.18], "radius": 2.5, "wobble": 1 },
+            // Поле перед табором
+            { "terrain": "grass", "at": [0.84, 0.5], "radius": 5, "radius_y": 8, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 10, "fish": 6, "bread": 10, "steel": 6, "tools": 6, "weapons": 6, "gunpowder": 6, "cannon": 2, "horse": 2, "gold": 60 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" } ],
+        "royal": {
+          "camp": ["royal_barracks", "watchtower", "settlement", "farm", "royal_barracks", "watchtower", "settlement"], "palisade": true,
+          "first_attack_day": 10, "attack_interval_days": 5, "attackers_per_wave": 1, "wave_growth": 1,
+          "troop_limit": 7, "spawn_interval_days": 2, "start_troops": 3, "keep_home": 1,
+          "recruit": { "royal": 3, "hussar": 2, "royal_gunner": 1 },
+          // Рівні застав: головна — шанець (жовніри 125 %), друга — звичайна.
+          "outpost_levels": [2, 1]
+        },
+        "goals": [ { "type": "clear" } ]
+      }
+    },
+    {
+      "id": "kodak", "name": "Кодак", "year": "вересень 1648", "lonlat": [35.13, 48.45], "optional": true,
+      "neighbors": ["chyhyryn"],
+      "briefing": "Кодак — фортеця над першим порогом. Корона звела її 1635 року, щоб замкнути Дніпро: ні чайці на Січ, ні втікачеві на Низ. Того ж літа Сулима з козаками взяв її вночі, та фортецю відбудували — ще міцнішу. Тепер полковник Нестеренко тримає її в облозі, але бродів тут немає: мури — на тому березі, на скелі. Верф уже стоїть: посадіть козаків на чайки, спустіться Дніпром і висадіться під Кодаком, поки пороги не перепинили дорогу.",
+      "outro": "Кодак відчинив ворота. Відтепер Дніпро від Києва до Лиману — наш, і жодна фортеця не спитає козака, куди пливе його чайка.",
+      "bonus": { "cannon": 1 },
+      "mission": {
+        "map": {
+          // Довга карта вздовж Дніпра (34 × 64): місто — на лівому березі вгорі за течією, фортеця — на скелі правого
+          // берега нижче, під нею починаються пороги. Бродів немає: до фортеці — лише чайкою.
+          "size": 34, "height": 64, "seed": 1657, "forest": 0.2, "camp": [0.2, 0.74], "start": [0.8, 0.14],
+          "features": [
+            // Дніпро — без бродів
+            { "terrain": "water", "path": [[0.62, -0.05], [0.56, 0.2], [0.48, 0.42], [0.53, 0.62], [0.46, 0.8], [0.5, 1.05]], "width": 7, "wobble": 1.2 },
+            // Кодацький поріг — скелі в руслі нижче фортеці, між ними протоки
+            { "terrain": "rock", "path": [[0.38, 0.86], [0.6, 0.89]], "width": 2, "density": 0.45, "over": ["water"] },
+            { "terrain": "rock", "path": [[0.4, 0.95], [0.62, 0.98]], "width": 2, "density": 0.45, "over": ["water"] },
+            // Скеля під фортецею — кручі над водою, а поміж них пляж, де можна пристати
+            { "terrain": "rock", "path": [[0.3, 0.64], [0.34, 0.7]], "width": 2, "density": 0.7, "wobble": 1, "over": ["grass", "forest"] },
+            { "terrain": "rock", "path": [[0.32, 0.8], [0.3, 0.86]], "width": 2, "density": 0.7, "wobble": 1, "over": ["grass", "forest"] },
+            { "hill": 2.0, "at": [0.18, 0.74], "radius": 6, "radius_y": 7 },
+            // Майдан фортеці
+            { "terrain": "grass", "at": [0.2, 0.74], "radius": 6, "over": ["forest"] },
+            // Поля довкола міста
+            { "terrain": "grass", "at": [0.8, 0.22], "radius": 7, "radius_y": 9, "density": 0.85, "over": ["forest"] },
+            // Камінь на своєму березі (каменоломня)
+            { "terrain": "rock", "at": [0.88, 0.42], "radius": 2.5, "wobble": 1 },
+            // Ліс на лівому березі
+            { "terrain": "forest", "at": [0.92, 0.62], "radius": 4, "radius_y": 10, "density": 0.75, "over": ["grass"] }
+          ]
+        },
+        // Наука щонайменше 2 — верф; три гармати й порох — на три чайки ще до ливарні.
+        "research_level": 2,
+        "start_resources": { "wood": 12, "stone": 10, "fish": 6, "bread": 10, "steel": 6, "tools": 6, "weapons": 6, "gunpowder": 6, "cannon": 3, "gold": 60 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" }, { "building": "shipyard" } ],
+        "royal": {
+          // Фортеця обороняється, а не ходить хвилями: перейти Дніпро коронні не можуть.
+          // bastions — не прямокутник частоколу, а Кодак за планом 1639 року: вал із частоколом, з боку степу
+          // два бастіони, над Дніпром — два напівбастіони й «кліщі»; вежі — ближче до кручі.
+          "camp": ["royal_barracks", "watchtower", "settlement", "royal_barracks", "watchtower", "farm"], "palisade": true, "bastions": true,
+          "first_attack_day": 99, "attack_interval_days": 99, "attackers_per_wave": 1, "wave_growth": 0,
+          "troop_limit": 6, "spawn_interval_days": 3, "start_troops": 4, "keep_home": 6,
+          "recruit": { "royal": 2, "royal_gunner": 1 },
+          // Обидві застави — шанці: десант чайками малий, тож не фортеця.
+          "outpost_levels": [2]
+        },
+        "goals": [
+          { "type": "landings", "amount": 1 },
+          { "type": "clear" }
+        ]
+      }
+    },
+    {
+      "id": "lviv", "name": "Львів", "year": "жовтень 1648", "lonlat": [24.03, 49.84], "optional": true,
+      "neighbors": ["pyliavtsi"],
+      "briefing": "Полк Кривоноса взяв Високий Замок, і місто, щоб уникнути штурму, заплатило великий викуп. Гетьман не хоче другого Замку й не хоче руйнувати Львів: візьміть дві коронні позиції за муром і зберіть скарбницю для війська. Кривоніс хворий — мор іде за військом.",
+      "outro": "Максим Кривоніс помер від мору. Війну виграють живі, пане, — бережіть людей.",
+      "bonus": { "cannon": 1 },
+      "mission": {
+        "map": {
+          // Львів у долині Полтви між пагорбами: Полтва тече з південного заходу на північний схід повз місто,
+          // Високий Замок — скеля на північному сході від Ринку, Знесіння й Кайзервальд — лісисті пагорби на сході,
+          // Розточчя — ліси на півночі й заході, ставок на Полтві.
+          "size": 34, "seed": 1655, "forest": 0.05, "camp": [0.8, 0.78],
+          "features": [
+            // Полтва
+            { "terrain": "water", "path": [[0.05, 1.05], [0.22, 0.72], [0.3, 0.42], [0.5, 0.22], [0.78, 0.1], [1.05, -0.02]], "width": 1.5, "wobble": 0.5, "fords": [0.3, 0.62] },
+            // Високий Замок — найвищий пагорб над містом; скеля — лише на його північно-східному схилі:
+            // гора з суцільного каменю неприродна
+            { "terrain": "rock", "at": [0.69, 0.26], "radius": 2.4, "radius_y": 2, "wobble": 1.5 },
+            { "hill": 3.6, "at": [0.66, 0.3], "radius": 6, "radius_y": 5.5 },
+            // Знесіння й Кайзервальд на сході, Розточчя на заході — пологі лісисті пагорби
+            { "hill": 1.6, "at": [0.92, 0.38], "radius": 6, "radius_y": 8 },
+            { "hill": 1.4, "at": [0.06, 0.28], "radius": 6, "radius_y": 9 },
+            // Кам'яні пагорби
+            { "terrain": "rock", "at": [0.74, 0.16], "radius": 2.5, "wobble": 1.2 },
+            { "terrain": "rock", "at": [0.12, 0.84], "radius": 2.5, "wobble": 1.2 },
+            // Ставок
+            { "terrain": "water", "at": [0.24, 0.6], "radius": 2.2, "radius_y": 1.8 },
+            // Розточчя — густі ліси на пагорбах
+            { "terrain": "forest", "at": [0.08, 0.28], "radius": 6, "radius_y": 9, "density": 0.85, "over": ["grass"] },
+            { "terrain": "forest", "at": [0.92, 0.36], "radius": 5, "radius_y": 7, "density": 0.8, "over": ["grass"] },
+            // Місто на рівнині й поле перед табором
+            { "terrain": "grass", "at": [0.5, 0.55], "radius": 7, "density": 0.85, "over": ["forest"] },
+            { "terrain": "grass", "at": [0.8, 0.8], "radius": 5, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 10, "fish": 6, "bread": 10, "steel": 4, "tools": 4, "weapons": 4, "gunpowder": 6, "cannon": 2, "gold": 40 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" } ],
+        "royal": {
+          "camp": ["royal_barracks", "watchtower", "settlement", "settlement"], "palisade": true,
+          "first_attack_day": 12, "attack_interval_days": 6, "attackers_per_wave": 1, "wave_growth": 1,
+          "troop_limit": 5, "spawn_interval_days": 2, "start_troops": 3, "keep_home": 1,
+          "recruit": { "royal": 3, "royal_gunner": 1 },
+          "outpost_levels": [2]
+        },
+        "goals": [
+          { "type": "capture", "amount": 2 },
+          { "type": "resource", "resource": "gold", "amount": 150 }
+        ]
+      }
+    },
+    {
+      "id": "kyiv", "name": "Київ", "year": "грудень 1648", "lonlat": [30.52, 50.45], "final": true,
+      "neighbors": ["bila_tserkva", "pyliavtsi"],
+      "briefing": "Київ наш ще з літа: воєвода пішов, а місто чекає гетьмана — дзвонять дзвони Софії, спудеї колегії готують промови. Але за Ірпенем ще стоять недобиті хоругви Вишневецького й шарпають околиці. Відкиньте їх, зустріньте гетьмана й покажіть, що козацька держава вміє не лише воювати, а й жити.",
+      "outro": "Дзвонять дзвони Софії. Спудеї звуть його Мойсеєм. А я думаю про хутір — і про весну.",
+      "bonus": {},
+      "mission": {
+        "map": {
+          // Широкий Дніпро з островами, круті скелясті кручі правого берега, Поділ біля води, бір на лівому березі;
+          // хоругви Вишневецького — за Ірпенем на північному заході (Ірпінь впадає в Дніпро — чайки допливуть).
+          "size": 34, "seed": 1656, "forest": 0.15, "camp": [0.14, 0.13],
+          "features": [
+            // Дніпро
+            { "terrain": "water", "path": [[0.8, -0.05], [0.78, 0.35], [0.82, 0.7], [0.78, 1.05]], "width": 8, "wobble": 1.2 },
+            // Острови з лісом
+            { "terrain": "grass", "at": [0.8, 0.2], "radius": 1.8, "radius_y": 4, "over": ["water"] },
+            { "terrain": "forest", "at": [0.8, 0.2], "radius": 1.4, "radius_y": 3.4, "density": 0.75, "over": ["grass"] },
+            { "terrain": "grass", "at": [0.82, 0.62], "radius": 1.5, "radius_y": 3, "over": ["water"] },
+            // Бір на лівому березі
+            { "terrain": "forest", "at": [1.0, 0.5], "radius": 3.5, "radius_y": 25, "density": 0.8, "over": ["grass"] },
+            // Кручі правого берега з ярами
+            { "terrain": "rock", "path": [[0.66, 0.42], [0.64, 0.7], [0.66, 1.05]], "width": 3, "density": 0.75, "wobble": 1, "over": ["grass", "forest"] },
+            // Гори правого берега (Старокиївська, Замкова) — Верхнє місто на пагорбах над Подолом
+            { "hill": 2.2, "path": [[0.5, 0.3], [0.58, 0.5], [0.56, 0.9]], "width": 7 },
+            // Поділ — низина під горами
+            { "terrain": "grass", "at": [0.6, 0.18], "radius": 6, "radius_y": 5, "over": ["forest"] },
+            // Ірпінь: від верхів'я на заході (обійти пішки) до гирла в Дніпрі
+            { "terrain": "water", "path": [[0.2, 0.34], [0.3, 0.2], [0.5, 0.1], [0.8, 0.06]], "width": 2.2, "wobble": 0.4 },
+            // Ліси на заході, поле перед коронним табором
+            { "terrain": "forest", "at": [0.12, 0.7], "radius": 6, "radius_y": 9, "density": 0.75, "over": ["grass"] },
+            { "terrain": "grass", "at": [0.14, 0.13], "radius": 5, "over": ["forest"] }
+          ]
+        },
+        "start_resources": { "wood": 10, "stone": 10, "fish": 8, "meat": 4, "bread": 10, "steel": 6, "tools": 6, "weapons": 6, "gunpowder": 6, "cannon": 2, "horse": 2, "gold": 60 },
+        "prebuilt": [ { "building": "guild_hall" }, { "building": "settlement", "count": 2 }, { "building": "barracks" } ],
+        "royal": {
+          "camp": ["royal_barracks", "watchtower", "settlement", "farm", "royal_barracks", "settlement"], "palisade": true,
+          "first_attack_day": 12, "attack_interval_days": 5, "attackers_per_wave": 2, "wave_growth": 1,
+          "troop_limit": 7, "spawn_interval_days": 2, "start_troops": 3, "keep_home": 1,
+          "recruit": { "royal": 3, "hussar": 1, "royal_gunner": 1 },
+          // Фінал: головна застава — фортеця (жовніри 150 %), друга — шанець.
+          "outpost_levels": [3, 2]
+        },
+        "goals": [
+          { "type": "clear" },
+          { "type": "happiness", "amount": 80 },
+          { "type": "townies", "amount": 12 }
+        ]
+      }
+    }
+  ],
+  "epilogue": {
+    "heading": "КОЗАЦЬКА ДЕРЖАВА ПОСТАЛА!",
+    "text": "Грудень 1648-го. Гетьман в'їжджає в Київ через Золоті ворота; його зустрічають патріарх Паїсій, митрополит Косів і спудеї колегії. За один рік козацька держава постала від Дніпра до Случі.\nАле війна не скінчилась. Попереду — Збараж і Зборів. А позаду лишились спалені містечка, ясир, погроми, у яких гинули євреї, поляки й русини. Це теж наша історія — і її треба пам'ятати, коли дзвонять дзвони Софії.",
+    "farewell": "Додому, пане сотнику. Хутір треба відбудувати до весни."
+  }
+}

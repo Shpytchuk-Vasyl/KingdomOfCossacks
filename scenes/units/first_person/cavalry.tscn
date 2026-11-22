@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/generated/weapon_sabre.glb" id="1_weapon"]
+
+[node name="ViewModel" type="Node3D"]
+
+[node name="Weapon" parent="." instance=ExtResource("1_weapon")]
+transform = Transform3D(-0.0300, -0.0300, 0.2200, -0.0020, 0.2220, 0.0300, -0.2220, 0.0020, -0.0300, 0.1550, -0.1610, -0.3510)

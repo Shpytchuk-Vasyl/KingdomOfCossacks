@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Вільна гра",
+  "description": "data/balance/free_play.json — читає FreePlayDef (scripts/campaign/GameRules.cs) раз за запуск. Що означають вибори на сторінці «Вільна гра» (scenes/free_play_setup.tscn). Коронне військо береться з royal в economy.json і масштабується тут. Опис — __docs/game-design/free-play.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["map_sizes", "difficulty", "big_battles", "rich_start"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Шлях до цієї схеми (для редактора; гра поле пропускає)." },
+    "map_sizes": {
+      "description": "Сторона квадратної карти в клітинках (клітинка 2 м) для кожного розміру. Середня — як у кампанії. Розміру немає — 40.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "small": { "type": "integer", "minimum": 1, "description": "Мала карта." },
+        "medium": { "type": "integer", "minimum": 1, "description": "Середня карта — як у кампанії." },
+        "large": { "type": "integer", "minimum": 1, "description": "Велика карта." }
+      }
+    },
+    "difficulty": {
+      "description": "Складність ворога: як вона міняє коронне військо (множники до royal з economy.json).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "easy": { "$ref": "#/definitions/difficulty" },
+        "normal": { "$ref": "#/definitions/difficulty" },
+        "hard": { "$ref": "#/definitions/difficulty" }
+      }
+    },
+    "big_battles": {
+      "description": "«Великі бої» (лише разом з необмеженим будівництвом): Корона теж велика.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["troops", "camp", "garrison", "max_per_attack"],
+      "properties": {
+        "troops": { "type": "number", "minimum": 0, "description": "Ще один множник кількості коронних воїнів (поверх складності)." },
+        "camp": { "type": "integer", "minimum": 1, "description": "Скільки разів повторити коронний табір (більше застав, веж, хат)." },
+        "garrison": { "type": "number", "minimum": 0, "description": "У скільки разів більша залога кожної коронної застави." },
+        "max_per_attack": { "type": "number", "minimum": 0, "description": "У скільки разів більше воїнів можна послати в один напад (і гравцеві)." }
+      }
+    },
+    "rich_start": {
+      "description": "«Багатий старт» (--rich-start; у мережевій грі хост передає його всім гравцям) — для перевірок, щоб не будувати годину перед боєм. Кожне місто, і людини, і штучного гравця, одразу має науку, Ратушу найвищого рівня, жителів, будівлі довкола Ратуші (найвищого рівня, що дозволяє наука; на розділеній карті — на своєму березі), загін і запаси.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "research_level": { "type": "integer", "minimum": 0, "description": "Рівень науки на старті." },
+        "townies": { "type": "integer", "minimum": 0, "description": "Скільки жителів." },
+        "buildings": {
+          "description": "Будівлі довкола Ратуші по черзі (хати першими: їхні мешканці стають працівниками наступних); рівень — найвищий, що дозволяє наука.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["building"],
+            "properties": {
+              "building": { "type": "string", "description": "Id будівлі з economy.json." },
+              "count": { "type": "integer", "minimum": 0, "default": 1, "description": "Скільки таких будівель." }
+            }
+          }
+        },
+        "army": {
+          "$ref": "../balance/economy.schema.json#/definitions/counts",
+          "description": "Воїни: id воїна → скільки. Кожен приписаний до будівлі, що його вчить; чайки — лише коли стала верф."
+        },
+        "resources": {
+          "$ref": "../balance/economy.schema.json#/definitions/counts",
+          "description": "Запаси: id ресурсу → скільки. Товари — скільки вмістять склади, золото — у скарбницю (до 9999)."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "mapSize": { "enum": ["small", "medium", "large"], "description": "Розмір карти (MapSize)." },
+    "difficultyLevel": { "enum": ["easy", "normal", "hard"], "description": "Складність ворога (Difficulty)." },
+    "difficulty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "type": "number", "minimum": 0, "default": 1,
+          "description": "Множник днів: перший напад, проміжок між нападами й набір нових воїнів. Більше — повільніше."
+        },
+        "troops": {
+          "type": "number", "minimum": 0, "default": 1,
+          "description": "Множник кількості: ліміт війська, стартові воїни, нападники в хвилі й ріст хвилі."
+        },
+        "outpost_level": {
+          "type": "integer", "minimum": 1, "default": 1,
+          "description": "Коронні застави щонайменше цього рівня: на важкій — 2-го, шанець (жовніри 125 %)."
+        }
+      }
+    }
+  }
+}

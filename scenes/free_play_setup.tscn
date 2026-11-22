@@ -1,0 +1,211 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/FreePlaySetup.cs" id="1_setup"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_size"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_difficulty"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_rivals"]
+
+[node name="FreePlaySetup" type="PanelContainer"]
+offset_right = 760.0
+offset_bottom = 420.0
+script = ExtResource("1_setup")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="World" type="VBoxContainer" parent="Box/Columns"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SizeHeading" type="Label" parent="Box/Columns/World"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Sizes" type="HBoxContainer" parent="Box/Columns/World"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Small" type="Button" parent="Box/Columns/World/Sizes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_size")
+
+[node name="Medium" type="Button" parent="Box/Columns/World/Sizes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_size")
+
+[node name="Large" type="Button" parent="Box/Columns/World/Sizes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_size")
+
+[node name="DifficultyHeading" type="Label" parent="Box/Columns/World"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Difficulties" type="HBoxContainer" parent="Box/Columns/World"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Easy" type="Button" parent="Box/Columns/World/Difficulties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_difficulty")
+
+[node name="Normal" type="Button" parent="Box/Columns/World/Difficulties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_difficulty")
+
+[node name="Hard" type="Button" parent="Box/Columns/World/Difficulties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_difficulty")
+
+[node name="RivalsHeading" type="Label" parent="Box/Columns/World"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Rivals" type="HBoxContainer" parent="Box/Columns/World"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Rivals0" type="Button" parent="Box/Columns/World/Rivals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_rivals")
+
+[node name="Rivals1" type="Button" parent="Box/Columns/World/Rivals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_rivals")
+
+[node name="Rivals2" type="Button" parent="Box/Columns/World/Rivals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_rivals")
+
+[node name="Rivals3" type="Button" parent="Box/Columns/World/Rivals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_rivals")
+
+[node name="WorldInfo" type="Label" parent="Box/Columns/World"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Rules" type="VBoxContainer" parent="Box/Columns"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RulesHeading" type="Label" parent="Box/Columns/Rules"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Unlimited" type="CheckButton" parent="Box/Columns/Rules"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="BigBattles" type="CheckButton" parent="Box/Columns/Rules"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Royals" type="CheckButton" parent="Box/Columns/Rules"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="RulesInfo" type="Label" parent="Box/Columns/Rules"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+
+[node name="Start" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+focus_mode = 0

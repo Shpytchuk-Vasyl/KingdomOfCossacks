@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dwvp2lmasj2j6" path="res://assets/models/generated/cannon_field.glb" id="1_cannon"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 0.79, 0.76, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff"]
+radius = 0.12
+height = 0.24
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.25, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+radius = 0.07
+height = 0.14
+radial_segments = 8
+rings = 4
+
+[node name="Cannon" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Model" parent="Body" instance=ExtResource("1_cannon")]
+transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, 0, 0, 0)
+
+[node name="Smoke" type="Node3D" parent="."]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0.36, 0.44)
+
+[node name="Puff" type="MeshInstance3D" parent="Smoke"]
+cast_shadow = 0
+transparency = 1.0
+material_override = SubResource("StandardMaterial3D_smoke")
+mesh = SubResource("SphereMesh_puff")
+
+[node name="Puff2" type="MeshInstance3D" parent="Smoke"]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.06, 0.05, 0.14)
+cast_shadow = 0
+transparency = 1.0
+material_override = SubResource("StandardMaterial3D_smoke")
+mesh = SubResource("SphereMesh_puff")
+
+[node name="Puff3" type="MeshInstance3D" parent="Smoke"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -0.05, 0.1, 0.3)
+cast_shadow = 0
+transparency = 1.0
+material_override = SubResource("StandardMaterial3D_smoke")
+mesh = SubResource("SphereMesh_puff")
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0.36, 0.44)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_flash")
+mesh = SubResource("SphereMesh_flash")

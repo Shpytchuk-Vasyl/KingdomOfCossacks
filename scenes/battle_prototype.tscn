@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/StrategyCamera.cs" id="1_cam"]
+[ext_resource type="Script" path="res://scripts/battle/BattleManager.cs" id="2_battle"]
+[ext_resource type="PackedScene" path="res://scenes/sun.tscn" id="3_sun"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(60, 60)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.45, 0.6, 0.3, 1)
+
+[node name="BattlePrototype" type="Node3D"]
+
+[node name="Sun" parent="." instance=ExtResource("3_sun")]
+
+[node name="StrategyCamera" type="Camera3D" parent="."]
+script = ExtResource("1_cam")
+Distance = 20.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Mat_ground")
+
+[node name="BattleManager" type="Node3D" parent="." node_paths=PackedStringArray("Camera")]
+script = ExtResource("2_battle")
+Camera = NodePath("../StrategyCamera")

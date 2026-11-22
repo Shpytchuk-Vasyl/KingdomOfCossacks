@@ -1,0 +1,14 @@
+diff --git a/drivers/vulkan/rendering_device_driver_vulkan.cpp b/drivers/vulkan/rendering_device_driver_vulkan.cpp
+index 4b1bd9f..90c9768 100644
+--- a/drivers/vulkan/rendering_device_driver_vulkan.cpp
++++ b/drivers/vulkan/rendering_device_driver_vulkan.cpp
+@@ -1555,6 +1555,9 @@ Error RenderingDeviceDriverVulkan::_initialize_allocator() {
+ 	allocator_info.physicalDevice = physical_device;
+ 	allocator_info.device = vk_device;
+ 	allocator_info.instance = context_driver->instance_get();
++	// kingdom_of_cossacks: блоки по 64 МБ замість типових 256. На телефоні відеопам'ять — це RAM застосунку,
++	// а VMA тримає щонайменше один порожній блок, тож крок у 256 МБ коштував до +250 МБ PSS.
++	allocator_info.preferredLargeHeapBlockSize = 64ull * 1024 * 1024;
+ 	const bool use_1_3_features = physical_device_properties.apiVersion >= VK_API_VERSION_1_3;
+ 	if (use_1_3_features) {
+ 		allocator_info.flags |= VMA_ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT;
