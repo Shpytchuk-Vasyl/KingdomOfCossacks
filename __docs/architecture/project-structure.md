@@ -69,11 +69,12 @@
 | `android/` | шаблон Gradle-збірки Android | `--install-android-build-template` під час експорту |
 | `build/` | логи й знімки `check.ps1`, APK | `check.ps1`, експорт; у git лише `build/.gdignore` |
 | `__art/` | картинки для генерації 3D (`generated/`) і референси з Wikimedia Commons (`refs/`, CC BY-SA) | переносимо архівом |
+| `__keys/` | ключ завантаження Google Play ([android.md](../developer-guide/android.md#ключі)) | `keytool`, один раз; у git лише `__keys/.gdignore` |
 
-Також не комітимо `*.translation`, `*.apk` і `*.aab`.
+Також не комітимо `*.translation`, `*.apk`, `*.aab`, `*.keystore` і `*.jks`.
 
 **Теки, які Godot не сканує** — з порожнім `.gdignore`: `build/` (інакше PNG-знімки отримують `.import` і UID, що
-дублюються між копіями в `check/` і `check-last-failure/`) і `__art/`. `gdunit4_testadapter_v5/` **не** ховаємо: там
+дублюються між копіями в `check/` і `check-last-failure/`), `__art/` і `__keys/` (ключ не має потрапити в збірку). `gdunit4_testadapter_v5/` **не** ховаємо: там
 сцена запуску тестів, і Godot має її бачити.
 
 ## Що не йде в збірку

@@ -18,6 +18,11 @@ build/*
 *.apk
 *.aab
 
+__keys/*
+!__keys/.gdignore
+*.keystore
+*.jks
+
 changes/
 changes.zip
 .claude/

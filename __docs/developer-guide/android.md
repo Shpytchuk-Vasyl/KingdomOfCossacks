@@ -1,7 +1,7 @@
 # Android
 
-Як зібрати APK, чим його підписати, навіщо полегшений рушій, як поставити гру на телефон чи в емулятор і передати
-їй прапорці. Що потрібно для Google Play (власний ключ, AAB) — у [стратегії випуску](../release/release-strategy.md).
+Як зібрати APK і AAB для Google Play, чим їх підписати, навіщо полегшений рушій, як поставити гру на телефон чи в
+емулятор і передати їй прапорці. Що ще потрібно для Google Play — у [стратегії випуску](../release/release-strategy.md).
 
 **Правило:** не ставити гру на телефон і не запускати емулятор, поки про це не попросить користувач. Телефони —
 його, і на них лежать його збереження.
@@ -15,6 +15,7 @@
 | Шаблони експорту Godot 4.7.2 mono | `%APPDATA%\Godot\export_templates\4.7.2.stable.mono` |
 | Полегшений рушій для релізу | `build/godot_template/android_source.zip` у проєкті (не в git; зібрати — [Полегшений рушій](#полегшений-рушій)) |
 | Debug-ключ підпису | `%APPDATA%\Godot\keystores\debug.keystore` |
+| Ключ завантаження Google Play | `__keys/kingdom_upload.keystore` у проєкті, не в git ([Ключі](#ключі)) |
 
 Шляхи до JDK, SDK і debug-ключа прописано в налаштуваннях редактора (`%APPDATA%\Godot\editor_settings-4.7.tres`:
 `export/android/java_sdk_path`, `export/android/android_sdk_path`, `export/android/debug_keystore`). На іншому ПК їх
@@ -75,9 +76,52 @@ $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = "android"
 Після Gradle-експорту Godot чекає демона Gradle і не виходить, хоча APK уже готовий: закрий Godot і виконай
 `android\build\gradlew --stop`.
 
-**Ключі й паролі.** Паролі, введені в редакторі (Project → Export), Godot тримає не в `export_presets.cfg`, а в
+**Google Play** — AAB, підписаний ключем завантаження ([Ключі](#ключі)). Формат задає пресет, а з командного рядка його
+не перемкнути, тож на час збірки в пресеті `Android` ставимо `gradle_build/export_format=1` (у редакторі: Project →
+Export → Android → Gradle Build → Export Format → Export AAB), а після збірки повертаємо `0`: на телефони через `adb`
+ставиться лише APK.
+
+```powershell
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = "$PWD\__keys\kingdom_upload.keystore"
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = "upload"
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'Пароль ключа')).Password
+& $env:GODOT_BIN --headless --path . --install-android-build-template --export-release "Android" build/android/kingdom_of_cossacks.aab
+& "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\bin\keytool.exe" -printcert -jarfile build/android/kingdom_of_cossacks.aab
+```
+
+Останній рядок показує, чим підписано AAB: власник має бути `CN=Shpak Studio`, а не `CN=Android Debug`. Пароль
+`Read-Host` не потрапляє в історію PowerShell.
+
+## Ключі
+
+| Ключ | Де | Чим підписує |
+|---|---|---|
+| Debug-ключ Godot | `%APPDATA%\Godot\keystores\debug.keystore`, однаковий у всіх, хто має Godot | APK для телефонів розробника |
+| Ключ завантаження | `__keys/kingdom_upload.keystore` у проєкті, псевдонім `upload` | AAB, який заливаємо в Google Play |
+| Ключ підпису застосунку | у Google (Play App Signing) | гру, яку гравці ставлять з Google Play |
+
+Google Play перевіряє, що AAB підписано зареєстрованим ключем завантаження, знімає цей підпис і ставить свій. Ключ,
+яким підписано перший AAB, і стає ключем завантаження. Загублений ключ завантаження підтримка Google замінює новим, а
+ключ підпису застосунку лежить лише в Google, тож його не втратити.
+
+Ключ завантаження створюється один раз, з кореня проєкту. `keytool` двічі питає пароль:
+
+```powershell
+& "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\bin\keytool.exe" -genkeypair -v -keystore __keys\kingdom_upload.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Shpak Studio, O=Shpak Studio, C=UA"
+```
+
+**Де лежить ключ.** Тека `__keys/` — у проєкті, щоб ключ мав одне відоме місце. У git з неї йде лише порожній
+`.gdignore`: Godot теки не бачить, тож у збірку ключ не потрапить, а `.gitignore` не пускає в git ні її вміст, ні
+файли `*.keystore` і `*.jks` деінде. Копія ключа й пароль — ще й у менеджері паролів і на окремому носії: `git clean -x`
+стирає ігноровані файли разом з ключем.
+
+**Підписи не змішуються.** Android ставить оновлення лише з тим самим підписом. Гра з Google Play (ключ Google) не
+стане поверх APK, підписаного debug-ключем, і навпаки: спершу `adb uninstall com.cossacks.kingdom`, а це стирає
+збереження.
+
+**Паролі.** Паролі, введені в редакторі (Project → Export), Godot тримає не в `export_presets.cfg`, а в
 `.godot/export_credentials.cfg`, а тека `.godot/` не в git. З командного рядка зручніше змінні
-`GODOT_ANDROID_KEYSTORE_RELEASE_*`, як вище. Для Google Play знадобиться власний ключ замість налагоджувального.
+`GODOT_ANDROID_KEYSTORE_RELEASE_*`, як вище.
 
 ## Полегшений рушій
 
