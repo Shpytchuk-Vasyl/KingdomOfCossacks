@@ -48,35 +48,31 @@
 
 ### Опис
 
-Тексти взято з сайту; нові тут лише рядки про стан гри, вимоги й зворотний зв'язок. Англійська частина перша, бо
-більшість відвідувачів itch.io — не з України. У редакторі назви особливостей — жирним, заголовок «Українською» —
-стилем Header 2. Тире — коротке «–», як на сайті.
+Опис — лист гетьмана, той самий, що в [Google Play](../google-play.md#опис); нові тут лише рядки про стан гри, вимоги й
+зворотний зв'язок. Англійська частина перша, бо більшість відвідувачів itch.io — не з України. У редакторі
+заголовок «Українською» — стилем Header 2. Тире — коротке «–», як на сайті.
 
 ```text
-Ukraine, 1648. Cossacks and peasants rise against the Crown, and you are a Sotnyk the Hetman has trusted with his people. Build your town, raise an army and free your homeland.
+Pan Sotnyk!
 
-“A state is not built with sabres”
-Everyone has a job: felling timber, grinding flour, brewing mead. And when life turns hard, they down tools and riot.
+I write from the Sich. Snow up to the knees, wind off the Dnipro, and a few hundred Cossacks who for some reason believe I know what I'm doing.
 
-“We are attacked!”
-Don’t wait for the squad to sort it out: take over any warrior and lead him yourself.
+Chaplynsky took Subotiv from me, and your khutir from you. The szlachta are sure that's the end of it. Let them think so. For now.
 
-“No king – but the szlachta are still here”
-Ten missions based on the real events of 1648, each opening with a letter from the Hetman.
+The Crown has hussars with wings on their backs, cannons, and magnates on feather beds. We have axes, sabres and one year.
 
-“Without blood”
-A kobzar takes an enemy building by word – without a single shot.
+If we pull it off, come December the bells of St Sophia will ring for us. If not, no one will remember we were ever here.
 
-“No fortress will ask a Cossack where his chaika is bound”
-Chaikas fire broadsides from the river and land Cossacks right under the walls.
+Don't ask me how. I don't know myself. All I know is that it starts with the first khata.
 
-“Good luck, Pan Sotnyk!”
-Free play against rival towns – or with friends over Wi-Fi, phones and PCs in one game.
+Come. And bring Hanna – without her you couldn't so much as pitch a camp. I know you.
 
-“Our children will learn to read”
-In Ukrainian and English.
+Bohdan Khmelnytsky
+The Sich, January 1648
 
-No ads. Plays offline.
+P.S. Burn this letter. If the Crown's men find it, we're both dead.
+
+No ads. Plays offline. In Ukrainian and English.
 
 The game is in development: this is an early Windows build, and the Android version is on its way to Google Play. Bugs and ideas – in the comments below or at shpakstudio.ua@gmail.com.
 
@@ -86,30 +82,26 @@ One Cossack, one laptop and the whole of 1648.
 
 Українською
 
-Україна, 1648 рік. Козаки й селяни повстають проти Корони, а ти – сотник, якому гетьман довірив людей. Збудуй своє місто, збери військо й звільни рідний край.
+Пане сотнику!
 
-«Шаблями держави не збудуєш»
-Кожен житель при ділі: рубає ліс, меле борошно, варить мед. А як людям зле – кидають роботу й бунтують.
+Пишу з Січі. Тут сніг по коліна, вітер з Дніпра і кількасот козаків, які чомусь вірять, що я знаю, що роблю.
 
-«На нас напали!»
-Не чекай, поки загін розбереться: візьми будь-якого воїна на себе й веди його сам.
+Чаплинський забрав у мене Суботів, а у вас – хутір. Шляхта певна, що на цьому все. Хай поки так і думає.
 
-«Короля нема, а шляхта є»
-Десять місій за справжніми подіями 1648 року, і перед кожною – лист гетьмана.
+У Корони є гусарія з крилами за плечима, гармати й магнати на перинах. У нас – сокири, шаблі й один рік.
 
-«Без крові»
-Кобзар бере ворожу будівлю словом – без жодного пострілу.
+Якщо вийде, у грудні нам дзвонитимуть дзвони Софії. Якщо ні – ніхто й не згадає, що ми були.
 
-«Жодна фортеця не спитає козака, куди пливе його чайка»
-Чайки бʼють бортовим залпом з річки й висаджують козаків під самі мури.
+Як це зробити, не питайте: я й сам не знаю. Знаю тільки, що починати треба з першої хати.
 
-«Хай щастить, пане сотнику!»
-Вільна гра проти міст-суперників – або з друзями по Wi-Fi, телефони й ПК в одній грі.
+Приїжджайте. І Ганну беріть – без неї ви й табору не поставите, я вас знаю.
 
-«Наші діти вчитимуться читати»
-Гра українською й англійською.
+Богдан Хмельницький
+Січ, січня 1648 року
 
-Без реклами. Без інтернету.
+P. S. Листа спаліть. Знайдуть коронні – не жити нам обом.
+
+Без реклами. Без інтернету. Українською й англійською.
 
 Гра в розробці: це рання збірка для Windows, а версія для Android готується до Google Play. Помилки й ідеї – у коментарях нижче або на shpakstudio.ua@gmail.com.
 

@@ -57,16 +57,52 @@ Contact: shpakstudio.ua@gmail.com
 VS Code), обкладинки — `__art/promo/youtube/<мова>/thumbnail.jpg`. Посилання на ролик своєї мови йде в Play Console
 (Store listing → Video), а id — на сайт (`links.json` → `trailerYoutubeId`, [Сайт](site.md)).
 
-Назва: «Держава Козаків – трейлер» / «Kingdom of Cossacks – Trailer». Опис:
+Назва: «Держава Козаків – трейлер» / «Kingdom of Cossacks – Trailer». Опис — лист гетьмана, той самий, що в
+[Google Play](google-play.md#опис): YouTube показує під роликом перші два рядки, і «Пане сотнику! Пишу з Січі…»
+тягне розгорнути решту.
 
 ```text
-Україна, 1648 рік. Козаки й селяни повстають проти Корони, а ти – сотник, якому гетьман довірив людей. Збудуй своє місто, збери військо й звільни рідний край.
+Пане сотнику!
+
+Пишу з Січі. Тут сніг по коліна, вітер з Дніпра і кількасот козаків, які чомусь вірять, що я знаю, що роблю.
+
+Чаплинський забрав у мене Суботів, а у вас – хутір. Шляхта певна, що на цьому все. Хай поки так і думає.
+
+У Корони є гусарія з крилами за плечима, гармати й магнати на перинах. У нас – сокири, шаблі й один рік.
+
+Якщо вийде, у грудні нам дзвонитимуть дзвони Софії. Якщо ні – ніхто й не згадає, що ми були.
+
+Як це зробити, не питайте: я й сам не знаю. Знаю тільки, що починати треба з першої хати.
+
+Приїжджайте. І Ганну беріть – без неї ви й табору не поставите, я вас знаю.
+
+Богдан Хмельницький
+Січ, січня 1648 року
+
+P. S. Листа спаліть. Знайдуть коронні – не жити нам обом.
 
 #ДержаваКозаків #стратегія #містобудівник
 ```
 
 ```text
-Ukraine, 1648. Cossacks and peasants rise against the Crown, and you are the Cossack Sotnyk the Hetman trusted with his people. Build your town, raise an army and free your homeland.
+Pan Sotnyk!
+
+I write from the Sich. Snow up to the knees, wind off the Dnipro, and a few hundred Cossacks who for some reason believe I know what I'm doing.
+
+Chaplynsky took Subotiv from me, and your khutir from you. The szlachta are sure that's the end of it. Let them think so. For now.
+
+The Crown has hussars with wings on their backs, cannons, and magnates on feather beds. We have axes, sabres and one year.
+
+If we pull it off, come December the bells of St Sophia will ring for us. If not, no one will remember we were ever here.
+
+Don't ask me how. I don't know myself. All I know is that it starts with the first khata.
+
+Come. And bring Hanna – without her you couldn't so much as pitch a camp. I know you.
+
+Bohdan Khmelnytsky
+The Sich, January 1648
+
+P.S. Burn this letter. If the Crown's men find it, we're both dead.
 
 #KingdomOfCossacks #strategy #citybuilder
 ```
