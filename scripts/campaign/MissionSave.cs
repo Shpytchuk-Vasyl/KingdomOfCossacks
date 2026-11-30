@@ -53,6 +53,11 @@ public sealed class MissionSave
 	public int Seed { get; set; }
 	public int MapWidth { get; set; }
 	public int MapHeight { get; set; }
+	/// <summary>
+	/// Відбиток рельєфу (<see cref="WorldMap.TerrainHash"/>): карта відтворюється із зерна, і так видно, чи після
+	/// оновлення гри вийшла та сама. 0 — збереження старше за це поле.
+	/// </summary>
+	public uint MapHash { get; set; }
 	/// <summary>Правила гри (вільна гра: розмір карти, складність, ліміти, шкода своїм); null — старе збереження, звичайні правила.</summary>
 	public GameRules? Rules { get; set; }
 

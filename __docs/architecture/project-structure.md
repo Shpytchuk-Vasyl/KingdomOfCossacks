@@ -45,16 +45,18 @@
 | `assets/` | `fonts/` (Rubik, Kurale, ліцензії OFL), `icons/` (SVG з game-icons.net, автори в `CREDITS.md`), `models/` (`generated/` — наші моделі, `kaykit_forest/`, `kaykit_medieval_hexagon/`), `ui/` (карта кампанії, фон меню, іконки застосунку), `advisor/` (портрет Ганни); див. [art/README.md](../art/README.md) |
 | `shaders/` | `ground`, `water`, `foliage`, `construction`, `well_water` і спільний `terrain_mask.gdshaderinc` |
 | `ui/` | `theme.tres` — тема всього інтерфейсу, див. [ui.md](ui.md) |
-| `tests/` | юніт-тести gdUnit4Net, файл на тему; підтеки дзеркалять `scripts/` (`core/`, `economy/`, `battle/`, `campaign/`, `net/`, `ui/`, `visual/`), спільні помічники — у `support/`; див. [testing.md](../conventions/testing.md#де-лежать-тести) |
+| `addons/android_export/` | плагін редактора на GDScript: дописує в маніфест Android те, чого немає серед опцій пресету (Wi-Fi не обов'язковий); у збірку не йде, див. [android.md](../developer-guide/android.md#шаблон-gradle-збірки) |
+| `tests/` | юніт-тести gdUnit4Net, файл на тему; підтеки дзеркалять `scripts/` (`core/`, `economy/`, `battle/`, `campaign/`, `net/`, `ui/`, `visual/`), спільні помічники — у `support/`; `campaign/saves/<версія>/` — збереження випущених версій для `ReleasedSavesTest`; див. [testing.md](../conventions/testing.md#де-лежать-тести) |
 
 ## Інструменти: `tools/`
 
 | Що | Навіщо |
 |---|---|
 | `tools/check.ps1` | повна перевірка однією командою: збірка, імпорт, формат, переклади, тести, сценарії в Godot; див. [checks.md](../developer-guide/checks.md) |
+| `tools/release_saves.ps1` | перед випуском знімає збереження цієї версії (кожна місія й вільна гра) у `tests/campaign/saves/<версія>/`, див. [saves.md](saves.md#оновлення-гри) |
 | `tools/locale/update_po.py` | збирає ключі перекладу з коду й даних і оновлює `locale/*.po`, див. [localization.md](localization.md) |
 | `tools/art/` | скрипти Python для правки GLB (кліпи, уламки й виступи сітки, чайка з веслами, кінь), сцени зброї від першої особи, пошук і порівняння референсів з Commons, портрет порадниці в рамці; `unit_props.gd` — анімації зброї воїнів; див. [generating-models.md](../art/generating-models.md) |
-| `tools/godot_template/` | рецепт полегшеного рушія Godot для релізу під Android: профіль SCons, вимкнені класи, перевірка методів для GodotSharp; див. [android.md](../developer-guide/android.md) |
+| `tools/godot_template/` | рецепт полегшеного рушія Godot для релізу під Android: профіль SCons, вимкнені класи, перевірка методів для GodotSharp, два патчі рушія; див. [android.md](../developer-guide/android.md#полегшений-рушій) |
 
 ## Чого немає в git
 
@@ -83,7 +85,7 @@
 ресурсів за обчисленими шляхами (`scenes/units/{тип}.tscn`, моделі з `models.json`, значки за назвою). `include_filter="*.json"` додає дані.
 `exclude_filter` викидає:
 
-- `__docs/`, `tests/`, `gdunit4_testadapter_v5/`, `tools/`, `build/`;
+- `__docs/`, `tests/`, `gdunit4_testadapter_v5/`, `tools/`, `build/`, плагін редактора `addons/android_export/`;
 - сцени й дані для розробки: `battle_prototype.tscn`, `units/target.tscn`, `model_showcase.tscn`,
   `model_gallery.tscn`, `data/test_maps/*`. Кнопок на них у меню тоді немає (`ResourceLoader.Exists`,
   `TestMapsDef.Available`), а збереження тест-карти відкидається;

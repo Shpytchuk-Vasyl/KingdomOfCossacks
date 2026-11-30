@@ -53,6 +53,20 @@ Android 7.0 (`gradle_build/min_sdk="24"`: без нього Gradle бере ви
 Тека `android/` — згенерована, у `.gitignore`. Її відтворює прапорець `--install-android-build-template` у команді
 експорту; `android/.build_version` пам'ятає, з якого шаблону її зроблено. Руками в `android/` нічого не правимо.
 
+**Маніфест.** Маніфести `android/build/src/debug` і `src/release` Godot переписує на кожному експорті з опцій пресету.
+Те, чого серед опцій немає, дописує плагін редактора `addons/android_export/` (увімкнено в `project.godot`,
+`[editor_plugins]`): `<uses-feature android:name="android.hardware.wifi" android:required="false" />`. Без цього рядка
+Google Play з дозволів `ACCESS_WIFI_STATE` і `CHANGE_WIFI_MULTICAST_STATE` вважає Wi-Fi обов'язковим і не показує гру
+пристроям без нього (частина ПК з Google Play Games, Chromebook, Android XR). Плагін діє лише з Gradle-збіркою, тобто в
+пресеті `Android`. Плагін — на GDScript: редактор вмикає плагіни до збірки C#, і C#-плагін на свіжому клоні вимкнувся б
+сам. Перевірити зібраний APK:
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.1.0\aapt2.exe" dump badging build/android/kingdom_of_cossacks_release.apk | Select-String wifi
+```
+
+Має бути `uses-feature-not-required: name='android.hardware.wifi'`, а не `uses-implied-feature`.
+
 ## Зібрати
 
 **Реліз** — так гру ставимо на телефони. Підписується тим самим debug-ключем, щоб нова версія ставилась поверх старої
@@ -131,7 +145,8 @@ APK майже вдвічі менший, а відеопам'ять він бе
 
 | Файл | Що це |
 |---|---|
-| `vma_block_size.patch` | єдина зміна вихідного коду рушія: блоки відеопам'яті по 64 МБ замість 256 |
+| `vma_block_size.patch` | зміна рушія на C++: блоки відеопам'яті по 64 МБ замість 256 |
+| `no_wifi_startup.patch` | зміна Java-частини рушія: гра не падає на старті на пристрої без Wi-Fi |
 | `kingdom_of_cossacks_profile.py` | прапорці SCons і вимкнені модулі, кожен з причиною; у шапці — команди збирання |
 | `kingdom_of_cossacks.gdbuild` | профіль збірки: вимкнені класи |
 | `make_source_zip.py` | складає `android_source.zip`: наш release-рушій плюс офіційний debug-AAR |
@@ -151,6 +166,17 @@ APK майже вдвічі менший, а відеопам'ять він бе
 `RenderingDeviceDriverVulkan::_initialize_allocator`: сходинки — по 64 МБ. Накладати на чистий тег перед SCons:
 `git apply <проєкт>/tools/godot_template/vma_block_size.patch` у теці вихідного коду Godot. Debug-APK і збірка для
 Windows беруть офіційний рушій, тож там блоки — 256 МБ; як це міряти — [performance.md](performance.md#память).
+
+**Патч старту без Wi-Fi.** З дозволом `CHANGE_WIFI_MULTICAST_STATE` (без нього частина телефонів не пропускає
+широкомовних пакетів, і «Мережева гра» не бачить хоста) Godot ще до першого кадру бере `WifiManager` і просить у нього
+`MulticastLock` (`GodotNetUtils`). На пристрої без Wi-Fi Android замість `WifiManager` дає `null`, і гра падала б на
+старті — а саме такі пристрої відкриває рядок маніфесту з розділу [Маніфест](#шаблон-gradle-збірки).
+`no_wifi_startup.patch` додає перевірку на `null`: замка тоді немає, а гра працює.
+Патч — у Java, тож `.so` перезбирати не треба: у вихідному коді `git apply <проєкт>/tools/godot_template/no_wifi_startup.patch`,
+далі лише `gradlew generateGodotMonoTemplates` (Gradle шукає `scons` у `PATH`, хоч і не запускає його) і
+`make_source_zip.py`. Перед `make_source_zip.py` з архіву Gradle прибирають `libs/debug/`, якщо там лишився старий
+debug-AAR: debug має бути офіційним. Debug-APK бере офіційний рушій без цього патча, тож на пристрої без Wi-Fi
+ставиться лише реліз.
 
 **Пастка:** якщо гра почне брати щось із вимкненого (модуль чи клас), у редакторі й debug-APK усе працюватиме, а в
 релізі — ні. Тоді рушій перезбирають за рецептом, так само після оновлення Godot. Повернути звичайний рушій —

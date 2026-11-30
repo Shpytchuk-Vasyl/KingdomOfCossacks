@@ -63,7 +63,9 @@ kingdom_of_cossacks|<ім'я хоста>|<скільки гравців>|<міт
 і чи є Корона — `SetupGame`; карта й складність — зі сторінки «Вільна гра» (`FreePlayOptions.Rules`).
 
 Дозволи Android — в `export_presets.cfg`: `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`,
-`CHANGE_WIFI_MULTICAST_STATE`.
+`CHANGE_WIFI_MULTICAST_STATE`. Сам Wi-Fi гра не вимагає: маніфест оголошує його необов'язковим, і на пристрої без
+Wi-Fi (ПК з Google Play Games, Chromebook) гра ставиться й працює, а мережева — лише якщо пристрій у локальній мережі
+іншим шляхом ([android.md](../developer-guide/android.md#шаблон-gradle-збірки)).
 
 ## Перевірка збірки
 

@@ -181,6 +181,23 @@ public partial class WorldMap : Node3D, ISettingsListener
 		return wood;
 	}
 
+	/// <summary>
+	/// Відбиток рельєфу — FNV-1a над типом кожної клітинки. Збереження карти не пише, а відтворює її з того самого зерна;
+	/// відбиток у збереженні показує, чи після оновлення гри вийшла та сама карта. Рельєф змінюється лише при
+	/// генерації, тож відбиток однаковий усю гру.
+	/// </summary>
+	public uint TerrainHash()
+	{
+		uint hash = 2166136261;
+		for (int y = 0; y < Height; y++)
+			for (int x = 0; x < Width; x++)
+			{
+				hash ^= (uint)_terrain[x, y];
+				hash *= 16777619;
+			}
+		return hash;
+	}
+
 	/// <summary>Ліс зі збереження: карту вже згенеровано з того самого зерна, змінюється лише запас дерева.</summary>
 	public void RestoreWood(int[] wood)
 	{

@@ -97,6 +97,7 @@ public partial class Colony
 			Seed = World.Seed,
 			MapWidth = Map.Width,
 			MapHeight = Map.Height,
+			MapHash = Map.TerrainHash(),
 			Rules = Rules,
 			Day = Day,
 			DayTimer = World.DayTimer,
@@ -161,6 +162,8 @@ public partial class Colony
 	/// </summary>
 	internal IEnumerable<object?> RestoreSave(MissionSave save)
 	{
+		if (save.MapHash != 0 && save.MapHash != Map.TerrainHash())
+			GD.PushWarning($"[збереження] карта із зерна {save.Seed} вже інша, ніж при збереженні: відбиток {save.MapHash:x8}, тепер {Map.TerrainHash():x8}");
 		// Бонуси кампанії, нараховані на старті, уже є в збереженні.
 		Stock.Clear();
 		World.Day = save.Day;

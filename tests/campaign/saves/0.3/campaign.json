@@ -1,0 +1,15 @@
+{
+  "Version": 1,
+  "Conquered": [
+    "sich",
+    "zhovti_vody",
+    "korsun"
+  ],
+  "ResearchLevel": 3,
+  "ResearchPoints": 14,
+  "BonusGold": 10,
+  "RoyalReinforcements": {
+    "chyhyryn": 1
+  },
+  "Reserve": 2
+}

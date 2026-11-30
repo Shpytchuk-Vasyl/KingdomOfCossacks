@@ -47,9 +47,13 @@
 3. Підняти версію: `application/config/version` у `project.godot`, а в Android-пресетах — `version/name` і
    `version/code`. Код — лише більший за попередній: Android не ставить поверх збірку з меншим кодом, а Google Play
    не приймає такий, що вже був.
-4. Зібрати: Android — за [посібником](../developer-guide/android.md), Windows — як нижче.
-5. Поставити тег `vX.Y` у git.
-6. Залити: itch.io — [butler](itch/README.md#2-нова-версія), Steam — [SteamPipe](steam.md#53-кожна-версія).
+4. Зняти збереження цієї версії: `powershell -File tools/release_saves.ps1` (версію бере з `project.godot`). Прогрес
+   кампанії `campaign.json` скрипт копіює з попередньої версії — мінявся його формат, перепиши руками. Файли йдуть у
+   той самий коміт і далі не міняються: `ReleasedSavesTest` перевіряє, що наступні версії їх відкривають
+   ([Збереження](../architecture/saves.md#оновлення-гри)).
+5. Зібрати: Android — за [посібником](../developer-guide/android.md), Windows — як нижче.
+6. Поставити тег `vX.Y` у git.
+7. Залити: itch.io — [butler](itch/README.md#2-нова-версія), Steam — [SteamPipe](steam.md#53-кожна-версія).
 
 ## Збірка для Windows
 

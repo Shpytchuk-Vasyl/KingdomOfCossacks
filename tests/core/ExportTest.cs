@@ -18,8 +18,8 @@ public class ExportTest
 	private const string PresetsPath = "res://export_presets.cfg";
 
 	/// <summary>
-	/// Сцени й дані лише для розробки (кнопки меню з game/debug/menu_tools) і схеми JSON для редактора — у збірку не
-	/// йдуть.
+	/// Сцени й дані лише для розробки (кнопки меню з game/debug/menu_tools), схеми JSON і плагіни редактора — у збірку
+	/// не йдуть.
 	/// </summary>
 	private static readonly string[] DebugOnly =
 	{
@@ -30,6 +30,7 @@ public class ExportTest
 		Debug.TestMapsDef.DefaultPath,
 		"res://data/balance/economy.schema.json",
 		"res://.vscode/settings.json",
+		"res://addons/android_export/manifest_export.gd",
 	};
 
 	[TestCase]
@@ -92,6 +93,24 @@ public class ExportTest
 		if (codes.Count != 1 || codes.First() < 1)
 			problems.Add($"version/code має бути один для всіх пресетів і не менший за 1: {string.Join(", ", codes)}");
 		AssertThat(string.Join("\n", problems)).IsEmpty();
+	}
+
+	/// <summary>
+	/// Wi-Fi не обов'язковий для Google Play: рядок маніфесту дописує плагін експорту, тож плагін мусить бути ввімкнений
+	/// (редактор вимикає плагін, що не завантажився, і рядок мовчки зник би), а пресет «Android» — з Gradle-збіркою:
+	/// без неї Godot плагінів про маніфест не питає.
+	/// </summary>
+	[TestCase]
+	public void AndroidManifestMakesWifiOptional()
+	{
+		AssertThat(ProjectSettings.GetSetting("editor_plugins/enabled").AsStringArray()).Contains("res://addons/android_export/plugin.cfg");
+		AssertThat(FileAccess.GetFileAsString("res://addons/android_export/manifest_export.gd"))
+			.Contains("android:name=\"android.hardware.wifi\" android:required=\"false\"");
+		var presets = new ConfigFile();
+		AssertThat(presets.Load(PresetsPath)).IsEqual(Error.Ok);
+		string? android = presets.GetSections().FirstOrDefault(s => presets.GetValue(s, "name", "").AsString() == "Android");
+		AssertThat(android).IsNotNull();
+		AssertThat(presets.GetValue($"{android}.options", "gradle_build/use_gradle_build", false).AsBool()).IsTrue();
 	}
 
 	/// <summary>

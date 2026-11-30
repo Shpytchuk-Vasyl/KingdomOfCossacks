@@ -44,6 +44,21 @@ public class MissionSaveTest
 		AssertThat(MissionSave.Load(TestPath)).IsNull();
 	}
 
+	/// <summary>
+	/// Запис поверх наявного збереження: на місці старого — новий, а тимчасового «.tmp» не лишилося, навіть якщо там
+	/// лежав недописаний від запису, який обірвала смерть процесу.
+	/// </summary>
+	[TestCase]
+	public void WriteReplacesOldFileWithoutLeftovers()
+	{
+		new MissionSave { Day = 3 }.Write(TestPath);
+		using (var stale = FileAccess.Open(TestPath + ".tmp", FileAccess.ModeFlags.Write))
+			stale.StoreString("{ \"day\": ");
+		new MissionSave { Day = 4 }.Write(TestPath);
+		AssertThat(MissionSave.Load(TestPath)!.Day).IsEqual(4);
+		AssertThat(FileAccess.FileExists(TestPath + ".tmp")).IsFalse();
+	}
+
 	[TestCase]
 	public void SaveForAnotherBalanceIsInvalid()
 	{

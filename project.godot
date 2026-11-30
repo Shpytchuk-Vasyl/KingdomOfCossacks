@@ -40,6 +40,10 @@ window/handheld/orientation=4
 
 project/assembly_name="kingdom_of_cossacks"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/android_export/plugin.cfg")
+
 [game]
 
 campaign/unlock_all=false

@@ -1,0 +1,19 @@
+diff --git a/platform/android/java/lib/src/main/java/org/godotengine/godot/utils/GodotNetUtils.java b/platform/android/java/lib/src/main/java/org/godotengine/godot/utils/GodotNetUtils.java
+index dca190a..07fdde5 100644
+--- a/platform/android/java/lib/src/main/java/org/godotengine/godot/utils/GodotNetUtils.java
++++ b/platform/android/java/lib/src/main/java/org/godotengine/godot/utils/GodotNetUtils.java
+@@ -54,8 +54,12 @@ public class GodotNetUtils {
+ 	public GodotNetUtils(Context context) {
+ 		if (PermissionsUtil.hasManifestPermission(context, "android.permission.CHANGE_WIFI_MULTICAST_STATE")) {
+ 			WifiManager wifi = (WifiManager)context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+-			multicastLock = wifi.createMulticastLock("GodotMulticastLock");
+-			multicastLock.setReferenceCounted(true);
++			// kingdom_of_cossacks: на пристрої без Wi-Fi (Google Play Games на ПК, частина Chromebook, Android XR)
++			// getSystemService повертає null, і без цієї перевірки гра падала б ще до першого кадру.
++			if (wifi != null) {
++				multicastLock = wifi.createMulticastLock("GodotMulticastLock");
++				multicastLock.setReferenceCounted(true);
++			}
+ 		}
+ 	}
+ 
