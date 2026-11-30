@@ -28,7 +28,7 @@
 | Uploads | канал `windows`, файл `kingdom-of-cossacks-windows.zip` | Заливає butler (розділ 2), руками не додавати |
 | Genre | Strategy | |
 | Tags | `3D`, `Base Building`, `City Builder`, `Economy`, `Godot`, `Historical`, `Management`, `Real time strategy`, `Singleplayer`, `Ukraine` | До 10; «Strategy» уже є в жанрі |
-| App store links | Google Play і Steam — коли з'являться | |
+| App store links | Google Play; Steam — коли з'явиться сторінка | Кнопка на сторінці гри; значка Android у пошуку itch.io не дає — його дають лише файли з позначкою Android в Uploads |
 | Community | Comments | Відгуки гравців під сторінкою |
 | Visibility & access | Public | |
 | Cover image | `__art/promo/itch/en/cover.png` (630×500; з українською назвою — `uk/`) | |
@@ -185,3 +185,4 @@ itch у гравців сам докачує оновлення.
 |---|---|---|
 | 1 | [01_first_build.md](devlog/01_first_build.md) | Version 0.1 – the first public build |
 | 2 | [02_version_0_2.md](devlog/02_version_0_2.md) | Version 0.2 – no more freezing on Windows (ще не опубліковано) |
+| 3 | [03_google_play_pre_registration.md](devlog/03_google_play_pre_registration.md) | Kingdom of Cossacks on Google Play – pre-registration is open (ще не опубліковано) |
